@@ -1,0 +1,67 @@
+-- Stable icon IDs: notes, placements and wire messages share this catalog.
+-- Retired palette IDs remain readable; never renumber existing icons.
+local addonName, private = ...
+if private.disabled then return end
+local folder = "Interface\\AddOns\\" .. addonName .. "\\media\\"
+private.iconTextures = {
+    [1]="Interface\\TargetingFrame\\UI-RaidTargetingIcon_1",
+    [2]="Interface\\TargetingFrame\\UI-RaidTargetingIcon_2",
+    [3]="Interface\\TargetingFrame\\UI-RaidTargetingIcon_3",
+    [4]="Interface\\TargetingFrame\\UI-RaidTargetingIcon_4",
+    [5]="Interface\\TargetingFrame\\UI-RaidTargetingIcon_5",
+    [6]="Interface\\TargetingFrame\\UI-RaidTargetingIcon_6",
+    [7]="Interface\\TargetingFrame\\UI-RaidTargetingIcon_7",
+    [8]="Interface\\TargetingFrame\\UI-RaidTargetingIcon_8",
+    [9]={"Interface\\LFGFrame\\UI-LFG-ICON-ROLES",0,0.26171875,0.26171875,0.5234375},
+    [10]={"Interface\\LFGFrame\\UI-LFG-ICON-ROLES",0.26171875,0.5234375,0,0.26171875},
+    [11]={"Interface\\LFGFrame\\UI-LFG-ICON-ROLES",0.26171875,0.5234375,0.26171875,0.5234375},
+    [12]=UnitFactionGroup("player") == "Alliance" and "Interface\\FriendsFrame\\PlusManz-Alliance" or "Interface\\FriendsFrame\\PlusManz-Horde",
+    [13]="Interface\\Icons\\INV_Sword_27",
+    [14]="Interface\\Icons\\Ability_ThunderBolt",
+    [15]="Interface\\Icons\\inv_weapon_bow_07",
+    [16]="Interface\\Icons\\inv_throwingknife_04",
+    [17]="Interface\\Icons\\inv_staff_30",
+    [18]="Interface\\Icons\\Spell_Deathknight_ClassIcon",
+    [19]="Interface\\Icons\\Spell_Nature_BloodLust",
+    [20]="Interface\\Icons\\inv_staff_13",
+    [21]="Interface\\Icons\\Spell_Nature_Drowsy",
+    [22]={"Interface\\GLUES\\CHARACTERCREATE\\UI-CHARACTERCREATE-CLASSES",0.5,0.73828125,0.5,0.75},
+    [23]="Interface\\Icons\\inv_misc_monsterclaw_04",
+    [24]={"Interface\\GLUES\\CHARACTERCREATE\\UI-CHARACTERCREATE-CLASSES",0.7421875,0.98828125,0.5,0.75},
+    [25]=folder .. "roles\\tank.tga",
+    [26]=folder .. "roles\\rdps.tga",
+    [27]=folder .. "roles\\mdps.tga",
+    [28]=folder .. "roles\\heal.tga",
+    [29]=folder .. "icons\\boss.tga",
+}
+private.iconGroups = {
+    {name="Roles / Boss",25,26,27,28,29},
+    {name="Classes",13,14,15,16,17,18,19,20,21,23},
+    {name="Raid markers",1,2,3,4,5,6,7,8},
+}
+private.iconInfo = {
+    [1]={name="Star", group=3, visible=true},
+    [2]={name="Circle", group=3, visible=true},
+    [3]={name="Diamond", group=3, visible=true},
+    [4]={name="Triangle", group=3, visible=true},
+    [5]={name="Moon", group=3, visible=true},
+    [6]={name="Square", group=3, visible=true},
+    [7]={name="Cross", group=3, visible=true},
+    [8]={name="Skull", group=3, visible=true},
+    [13]={name="Warrior", group=2, visible=true},
+    [14]={name="Paladin", group=2, visible=true},
+    [15]={name="Hunter", group=2, visible=true},
+    [16]={name="Rogue", group=2, visible=true},
+    [17]={name="Priest", group=2, visible=true},
+    [18]={name="Death Knight", group=2, visible=true},
+    [19]={name="Shaman", group=2, visible=true},
+    [20]={name="Mage", group=2, visible=true},
+    [21]={name="Warlock", group=2, visible=true},
+    [23]={name="Druid", group=2, visible=true},
+    [25]={name="Tank", group=1, visible=true},
+    [26]={name="RDPS", group=1, visible=true},
+    [27]={name="MDPS", group=1, visible=true},
+    [28]={name="Heal", group=1, visible=true},
+    [29]={name="BOSS", group=1, visible=true},
+}
+private.iconSize = {default=32, minimum=12, maximum=128, wheelStep=4}

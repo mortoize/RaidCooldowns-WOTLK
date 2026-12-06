@@ -1,0 +1,17 @@
+## Interface: 30300
+## Title: Mortoize's Raid Cooldowns - Visual Plan
+## Notes: Room plans, private library and PARTY/RAID sharing.
+## Author: Mortoize; map/icon catalogs derived from Ilja / ExoJdi (GPL-3.0)
+## Version: 0.1.6-RC2
+## Dependencies: Mortoizes_RaidCooldowns
+## LoadOnDemand: 1
+## SavedVariables: MortoizesRaidCooldownsVisualDB, VMTR_WotLK_Visual_Plan, VMRT_VICC
+Core.lua
+MapCatalog.lua
+IconCatalog.lua
+Model.lua
+Renderer.lua
+Editor.lua
+Workspace.lua
+NativeEditor.lua
+Transport.lua

@@ -1,0 +1,706 @@
+{
+  "description": "Local-only inputs excluded from Git; hashes identify existing fixtures, not download permissions. Existing research scripts and provenance documents describe origins.",
+  "files": [
+    {
+      "path": "Development/TEST_beta44.log",
+      "bytes": 5771,
+      "sha256": "c58d6c6a2cdac8af4b0a8b48c47e096c19de3e2ec14d68297fa9ac0ab99a1e45"
+    },
+    {
+      "path": "Development/TEST_beta45.log",
+      "bytes": 5989,
+      "sha256": "4056290ac99c4c8f366de8109f1b4afa9709a4f6641b8577ab09de847569fbfa"
+    },
+    {
+      "path": "Development/TEST_beta46.log",
+      "bytes": 6179,
+      "sha256": "bb446192009123b8c8798bf1a2bb8253a6861a9bd3fd3efc0117cffacfdc2e87"
+    },
+    {
+      "path": "Development/TEST_beta47.log",
+      "bytes": 6420,
+      "sha256": "190608582fe06ac182f7318f5aaaff1deba10563adcdcabd6d6c04586d7db693"
+    },
+    {
+      "path": "Development/TEST_beta48.log",
+      "bytes": 6623,
+      "sha256": "fd3ce8aa1653ebac3cbfdc895b6f758a201965e7e141b9cd192bd760027c16ba"
+    },
+    {
+      "path": "Development/TEST_beta49.log",
+      "bytes": 6624,
+      "sha256": "149c2cd67b5dec35b553f0b7e2bf95407a05300f148e02312894fd1c1197d571"
+    },
+    {
+      "path": "Development/TEST_beta50.log",
+      "bytes": 6795,
+      "sha256": "bb1e901461449fa50f3eb3689db615201f4e101cc893d4da5ef13b3ed9f1f93e"
+    },
+    {
+      "path": "Development/TEST_beta51.log",
+      "bytes": 6978,
+      "sha256": "94a18e6d2d448239c252640e2963240af716298cc0d1f173ce6b9341576504d1"
+    },
+    {
+      "path": "Development/TEST_beta52.log",
+      "bytes": 7182,
+      "sha256": "2a1e9e7cfa58edb62d08f219cc0c4fc8c5df56a1abb789aa9b39b4f079b17463"
+    },
+    {
+      "path": "Development/TEST_beta53.log",
+      "bytes": 7385,
+      "sha256": "9a1437c7150ec18dd163d7921acf6cd5a7d9d576a83996c9341c08d3911541cb"
+    },
+    {
+      "path": "Development/TEST_beta54.log",
+      "bytes": 7557,
+      "sha256": "2e079d3f1f8a280a537aac3d2b1c5122eac45b2f7ec5237ad01d376e07c6d9ed"
+    },
+    {
+      "path": "Development/TEST_beta55.log",
+      "bytes": 7797,
+      "sha256": "5d707821f2aac2f40b1d7aa1648a1c6aa8e6134f6c8d9142991fb06ec0de6bc4"
+    },
+    {
+      "path": "Development/TEST_beta56.log",
+      "bytes": 8061,
+      "sha256": "964431602bf3b356c7b63c87dff70ac313ad0e48be93664918510a81b8df73fa"
+    },
+    {
+      "path": "Development/TEST_beta57.log",
+      "bytes": 8168,
+      "sha256": "52a0d429eb8e5ab9e96253ba26afd570036bbcfa1a189606861d853a26d183cd"
+    },
+    {
+      "path": "Development/TEST_beta57_targeted.log",
+      "bytes": 107,
+      "sha256": "b2d6aa573e25db28c5d21b8ab2204cfe78669781ecd2296244f02c5b1affb96f"
+    },
+    {
+      "path": "Development/TEST_beta62.log",
+      "bytes": 10633,
+      "sha256": "3358c3f31e9c0f7c7a9c6c4aaa79a123637fc9f5adf2f093991c67f88bb36829"
+    },
+    {
+      "path": "Development/Implementation_20261127/baseline_beta61.zip",
+      "bytes": 252134,
+      "sha256": "dcfefd3d514a9a8ff0833ceee0c33a6d72b63600f3a60e63852ac62a50d249aa"
+    },
+    {
+      "path": "Development/Implementation_20261127/ARCHIVE_TESTS.log",
+      "bytes": 1733,
+      "sha256": "e9c3dce4d938c9ec47eba81fabc11eb6eea7aef12e2ca20fc43239024291f832"
+    },
+    {
+      "path": "Development/Implementation_20261127/ECOSYSTEM_AUDIT.log",
+      "bytes": 8075,
+      "sha256": "b983388c1d736c621c43c3f30da0a377922b2075d6c8c85f5bda9e14fa8a0c67"
+    },
+    {
+      "path": "Development/TEST_beta63.log",
+      "bytes": 10865,
+      "sha256": "4c100ccf5b0c1b180101fcede53670dce6b7342efc1672347aa4953ea965dc97"
+    },
+    {
+      "path": "Development/Revision63/ARCHIVE_TESTS.log",
+      "bytes": 1766,
+      "sha256": "75cfadc22c5731b824c5c81966606df7779dbbb1ce5d646ee852fb6f529a3c97"
+    },
+    {
+      "path": "Development/TEST_beta64.log",
+      "bytes": 10997,
+      "sha256": "5629ad05c909b75571e51a690ec3a400858f7dd093b056a3258f023be969c11a"
+    },
+    {
+      "path": "Development/Revision64/ARCHIVE_TESTS.log",
+      "bytes": 1752,
+      "sha256": "dc9a6b94cf957408c270017773becc6acecbd2e9a138b2042c4508986c93c568"
+    },
+    {
+      "path": "Development/TEST_beta65.log",
+      "bytes": 11245,
+      "sha256": "c515a3df57381d440e4377eeea4ffc04885ff1fe1acd0902215393dea072f555"
+    },
+    {
+      "path": "Development/TEST_beta66.log",
+      "bytes": 12646,
+      "sha256": "e979c29516b14d3016894d76dbc057c3eaeb4ab97e9a2eddc605650bf3f8177b"
+    },
+    {
+      "path": "Development/TEST_beta67.log",
+      "bytes": 13472,
+      "sha256": "34da610099ef0c556e00e5ecc61fc771442d9cdc7b208ddefc04a049cd94ab29"
+    },
+    {
+      "path": "Development/TEST_beta68.log",
+      "bytes": 13644,
+      "sha256": "174274c1f3150d60f66716438d8fe46ba418d3f291023012062d618629eed024"
+    },
+    {
+      "path": "Development/Revision68/ARCHIVE_TEST.log",
+      "bytes": 3334,
+      "sha256": "f793761bc2a17e942d257fb14686b4fd29d8b32d770b415cb13ca027539a0edd"
+    },
+    {
+      "path": "Development/TEST_beta69.log",
+      "bytes": 1003,
+      "sha256": "e4b2665996f071773376de0ed3a37e05bf00141f44be50cb442607b0b3dbce25"
+    },
+    {
+      "path": "Development/Revision69/ARCHIVE_TEST.log",
+      "bytes": 3334,
+      "sha256": "c3b5cd132d4fae41df4f5d9fcf6b3b3a92b821c9272f1014e2c70ada10d8dcd7"
+    },
+    {
+      "path": "Development/TEST_beta70.log",
+      "bytes": 14503,
+      "sha256": "b2008a13e47c4db8d72956eed1f652c14d9705441dcec66225a277a920815a03"
+    },
+    {
+      "path": "Development/Revision70/ARCHIVE_TEST.log",
+      "bytes": 4193,
+      "sha256": "fdcade70049ac2fc5044a5b8632b8500e391d0aae84f3d665c9856065d41fe73"
+    },
+    {
+      "path": "Development/TEST_beta71.log",
+      "bytes": 15969,
+      "sha256": "a7b2dc84ec48d339f588d0357aa042835d7df3542b9f3999bed4bbc245a19923"
+    },
+    {
+      "path": "Development/Revision71/ARCHIVE_TEST.log",
+      "bytes": 5659,
+      "sha256": "8eaeb37197924ab6acd9183a2ca352551598259d5b22be4727d38c5a86e4b9d5"
+    },
+    {
+      "path": "Development/TEST_beta72.log",
+      "bytes": 16116,
+      "sha256": "5d8fcecab7db00b23e0bf28fa2e91b79e762d2a71dd5e158049e22d3b203039c"
+    },
+    {
+      "path": "Development/Revision72/ARCHIVE_TEST.log",
+      "bytes": 5806,
+      "sha256": "d0a62bf45199f261a8f8d0fdcbc6d8d39153955fe8349eca4d9087d8cc907c9a"
+    },
+    {
+      "path": "Development/TEST_beta73.log",
+      "bytes": 16280,
+      "sha256": "088f585634386b93343ac7b0ead1757b9ed05c90d927958eb521a0dda0bf7e22"
+    },
+    {
+      "path": "Development/Revision73/ARCHIVE_TEST.log",
+      "bytes": 5970,
+      "sha256": "f0f3dd34f33e9ace2b3bdbed0b29e6fcbed5dca2f82a7a07c2e2d809bb4fff61"
+    },
+    {
+      "path": "Development/TEST_beta74.log",
+      "bytes": 16663,
+      "sha256": "6f98d7c99923e024d0a2a3921a949adfdc1032e3e3be85c6e0884c88830a28f0"
+    },
+    {
+      "path": "Development/Revision74/ARCHIVE_TEST.log",
+      "bytes": 6353,
+      "sha256": "6a1c64af7992d3ceaae68615f15a4d1af466c162ee060b529c065ed17e0c6caa"
+    },
+    {
+      "path": "Development/TEST_beta75.log",
+      "bytes": 16890,
+      "sha256": "9ed884def8a9723b56a02b881717e7e2b1fdbaa60ee227ffad85339e44a7dbdf"
+    },
+    {
+      "path": "Development/Revision75/ARCHIVE_TEST.log",
+      "bytes": 6580,
+      "sha256": "44f1952f580689673033c02d6e53f6496f2c61b8da8897c2880a07a98d0dffa7"
+    },
+    {
+      "path": "Development/TEST_beta76.log",
+      "bytes": 17121,
+      "sha256": "af807efa4521e537b7456615fc5b44e581a368fb511492208e59dee5eb3db51c"
+    },
+    {
+      "path": "Development/Revision76/ARCHIVE_TEST.log",
+      "bytes": 6811,
+      "sha256": "40f50f1a1a88b636859429b122f4a252274456514874737b0949baf18b9cb0a7"
+    },
+    {
+      "path": "Development/TEST_beta77.log",
+      "bytes": 17569,
+      "sha256": "b9ab4f6708389c90dcb15ebb0dd4877c95ef8e392a182eb6a6c15a832075a255"
+    },
+    {
+      "path": "Development/TEST_beta77_pre.log",
+      "bytes": 12069,
+      "sha256": "284f6477777d7637b467737fcac48219bfd1c9282ce561beb1975e301e6c9bd5"
+    },
+    {
+      "path": "Development/Revision77/ARCHIVE_TEST.log",
+      "bytes": 7259,
+      "sha256": "f7124768e793b8ca9c6c8d7dff3b5a77d50d8199bce1cfa91c66d0e8ad0dc589"
+    },
+    {
+      "path": "Development/TEST_beta78.log",
+      "bytes": 17896,
+      "sha256": "e74ac98772c9b0357f61bfc7f8ddcb05f9dfe9717fe9857a1b9db26ac409ff88"
+    },
+    {
+      "path": "Development/Revision78/ARCHIVE_TEST.log",
+      "bytes": 7587,
+      "sha256": "de1bd0f59838b81952cac379e006974d1f1a266f73d0656b78ebb2f9c1631e28"
+    },
+    {
+      "path": "Development/Revision78/TARGETED_74.log",
+      "bytes": 162,
+      "sha256": "4a36bc3273b7bb0cc0c5b70386def165271ee6fc55e8b79fefe5a8726ebcf71d"
+    },
+    {
+      "path": "Development/Revision78/TARGETED_75.log",
+      "bytes": 227,
+      "sha256": "98c5a905e6a41f62154803233819a6b23093dedfb8cb25bf14188dc74b9730af"
+    },
+    {
+      "path": "Development/Revision78/TARGETED_76.log",
+      "bytes": 231,
+      "sha256": "d273f7c1bf61f405093684f707ed19429476e4995e86be659c7142def022b389"
+    },
+    {
+      "path": "Development/Revision78/TARGETED_77.log",
+      "bytes": 233,
+      "sha256": "3d3891f011c1817293da1a02b5d15b8c77eb6bf98bdcd9bec214785fe70a2cb6"
+    }
+  ],
+  "generated_release_extraction": {
+    "path": "Development/Implementation_20261127/Archive_beta62/",
+    "files": 139,
+    "recreate": "python Development/verify_beta62.py --archive",
+    "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta62.zip"
+  },
+  "generated_release_extractions": [
+    {
+      "path": "Development/Implementation_20261127/Archive_beta62/",
+      "files": 139,
+      "recreate": "python Development/verify_beta62.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta62.zip"
+    },
+    {
+      "path": "Development/Revision63/Archive_beta63/",
+      "files": 140,
+      "recreate": "python Development/verify_beta63.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta63.zip"
+    },
+    {
+      "path": "Development/Revision64/Archive_beta64/",
+      "files": 140,
+      "recreate": "python Development/verify_beta64.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta64.zip"
+    },
+    {
+      "path": "Development/Revision65/Archive_beta65/",
+      "files": 140,
+      "recreate": "python Development/verify_beta65.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta65.zip"
+    },
+    {
+      "path": "Development/Revision66/Archive_beta66/",
+      "files": 141,
+      "recreate": "python Development/verify_beta66.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta66.zip"
+    },
+    {
+      "path": "Development/Revision67/Archive_beta67/",
+      "files": 141,
+      "recreate": "python Development/verify_beta67.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta67.zip"
+    },
+    {
+      "path": "Development/Revision68/Archive_beta68/",
+      "files": 141,
+      "recreate": "python Development/verify_beta68.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta68.zip"
+    },
+    {
+      "path": "Development/Revision69/Archive_beta69/",
+      "files": 141,
+      "recreate": "python Development/verify_beta69.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta69.zip"
+    },
+    {
+      "path": "Development/Revision70/Archive_beta70/",
+      "files": 141,
+      "recreate": "python Development/verify_beta70.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta70.zip"
+    },
+    {
+      "path": "Development/Revision71/Archive_beta71/",
+      "files": 141,
+      "recreate": "python Development/verify_beta71.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta71.zip"
+    },
+    {
+      "path": "Development/Revision72/Archive_beta72/",
+      "files": 141,
+      "recreate": "python Development/verify_beta72.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta72.zip"
+    },
+    {
+      "path": "Development/Revision73/Archive_beta73/",
+      "files": 141,
+      "recreate": "python Development/verify_beta73.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta73.zip"
+    },
+    {
+      "path": "Development/Revision74/Archive_beta74/",
+      "files": 141,
+      "recreate": "python Development/verify_beta74.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta74.zip"
+    },
+    {
+      "path": "Development/Revision75/Archive_beta75/",
+      "files": 141,
+      "recreate": "python Development/verify_beta75.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta75.zip"
+    },
+    {
+      "path": "Development/Revision76/Archive_beta76/",
+      "files": 141,
+      "recreate": "python Development/verify_beta76.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta76.zip"
+    },
+    {
+      "path": "Development/Revision77/Archive_beta77/",
+      "files": 141,
+      "recreate": "python Development/verify_beta77.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta77.zip"
+    },
+    {
+      "path": "Development/Revision78/Archive_beta78/",
+      "files": 142,
+      "recreate": "python Development/verify_beta78.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta78.zip"
+    },
+    {
+      "path": "Development/Revision79/Archive_beta79/",
+      "files": 332,
+      "recreate": "python Development/verify_beta79.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta79.zip"
+    },
+    {
+      "path": "Development/Revision80/Archive_beta80/",
+      "files": 332,
+      "recreate": "python Development/verify_beta80.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta80.zip"
+    },
+    {
+      "path": "Development/Revision81/Archive_beta81/",
+      "files": 333,
+      "recreate": "python Development/verify_beta81.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta81.zip"
+    },
+    {
+      "path": "Development/Revision82/Archive_beta82/",
+      "files": 340,
+      "recreate": "python Development/verify_beta82.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta82.zip"
+    },
+    {
+      "path": "Development/Revision83/Archive_beta83/",
+      "files": 340,
+      "recreate": "python Development/verify_beta83.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta83.zip"
+    },
+    {
+      "path": "Development/Revision84/Archive_beta84/",
+      "files": 345,
+      "recreate": "python Development/verify_beta84.py --archive",
+      "archive": "Mortoizes_RaidCooldowns_v0.1.0-beta84.zip"
+    },
+    {
+      "path": "Development/Revision85/Archive_beta85/",
+      "files": 345,
+      "recreate": "python Development/verify_beta85.py --archive; python Development/test_beta85.py"
+    },
+    {
+      "path": "Development/Revision85/Baseline_beta84/",
+      "files": 345,
+      "recreate": "python Development/verify_beta85.py --archive; python Development/test_beta85.py"
+    },
+    {
+      "path": "Development/Revision86/Archive_beta86/",
+      "files": 345,
+      "recreate": "python Development/verify_beta86.py --archive"
+    },
+    {
+      "path": "Development/Revision87/Archive_beta87/",
+      "files": 346,
+      "recreate": "python Development/verify_beta87.py --archive"
+    },
+    {
+      "path": "Development/Revision87/Baseline_beta86/",
+      "files": 345,
+      "recreate": "python Development/test_beta87.py"
+    },
+    {
+      "path": "Development/Revision88/Archive_beta88/",
+      "files": 347,
+      "recreate": "python Development/verify_beta88.py --archive"
+    },
+    {
+      "path": "Development/Revision89/Archive_beta89/",
+      "files": 377,
+      "recreate": "python Development/verify_beta89.py --archive"
+    },
+    {
+      "path": "Development/Revision89/Baseline_beta88/",
+      "files": 347,
+      "recreate": "python Development/test_beta89.py"
+    },
+    {
+      "path": "Development/Revision90/Archive_beta90/",
+      "files": 377,
+      "recreate": "python Development/verify_beta90.py --archive"
+    },
+    {
+      "path": "Development/Revision90/Baseline_beta89/",
+      "files": 377,
+      "recreate": "python Development/test_beta90.py"
+    },
+    {
+      "path": "Development/Revision91/Baseline_beta90/",
+      "files": 377,
+      "recreate": "python Development/test_beta91.py; python Development/verify_beta91.py --archive"
+    },
+    {
+      "path": "Development/Revision91/Archive_beta91/",
+      "files": 377,
+      "recreate": "python Development/test_beta91.py; python Development/verify_beta91.py --archive"
+    },
+    {
+      "path": "Development/Revision92/Baseline_beta91/",
+      "files": 377,
+      "recreate": "python Development/test_beta92.py; python Development/verify_beta92.py --archive"
+    },
+    {
+      "path": "Development/Revision92/Archive_beta92/",
+      "files": 377,
+      "recreate": "python Development/test_beta92.py; python Development/verify_beta92.py --archive"
+    },
+    {
+      "path": "Development/Revision93/Baseline_beta92/",
+      "files": 377,
+      "recreate": "python Development/test_beta93.py; python Development/verify_beta93.py --archive"
+    },
+    {
+      "path": "Development/Revision93/Archive_beta93/",
+      "files": 377,
+      "recreate": "python Development/test_beta93.py; python Development/verify_beta93.py --archive"
+    },
+    {
+      "path": "Development/Revision94/Baseline_beta93/",
+      "files": 377,
+      "recreate": "python Development/test_beta94.py; python Development/verify_beta94.py --archive"
+    },
+    {
+      "path": "Development/Revision94/Archive_beta94/",
+      "files": 377,
+      "recreate": "python Development/test_beta94.py; python Development/verify_beta94.py --archive"
+    },
+    {
+      "path": "Development/Revision95/Baseline_beta94/",
+      "files": 377,
+      "recreate": "python Development/test_beta95.py; python Development/verify_beta95.py --archive"
+    },
+    {
+      "path": "Development/Revision95/Archive_beta95/",
+      "files": 377,
+      "recreate": "python Development/test_beta95.py; python Development/verify_beta95.py --archive"
+    },
+    {
+      "path": "Development/Revision96/Baseline_beta95/",
+      "files": 377,
+      "recreate": "python Development/test_beta96.py; python Development/verify_beta96.py --archive"
+    },
+    {
+      "path": "Development/Revision96/Archive_beta96/",
+      "files": 377,
+      "recreate": "python Development/test_beta96.py; python Development/verify_beta96.py --archive"
+    },
+    {
+      "path": "Development/Revision98/Baseline_beta96/",
+      "files": 378,
+      "recreate": "python Development/test_beta98.py; python Development/verify_beta98.py --archive"
+    },
+    {
+      "path": "Development/Revision98/Archive_beta98/",
+      "files": 378,
+      "recreate": "python Development/test_beta98.py; python Development/verify_beta98.py --archive"
+    },
+    {
+      "path": "Development/Revision99/Baseline_beta98/",
+      "files": 378,
+      "recreate": "python Development/test_beta99.py; python Development/verify_beta99.py --archive"
+    },
+    {
+      "path": "Development/Revision99/Archive_beta99/",
+      "files": 378,
+      "recreate": "python Development/test_beta99.py; python Development/verify_beta99.py --archive"
+    },
+    {
+      "path": "Development/Revision100/Baseline_beta99/",
+      "files": 378,
+      "recreate": "python Development/test_beta100.py; python Development/verify_beta100.py --archive"
+    },
+    {
+      "path": "Development/Revision100/Archive_beta100/",
+      "files": 379,
+      "recreate": "python Development/test_beta100.py; python Development/verify_beta100.py --archive"
+    }
+  ],
+  "beta78_native_dispatcher": {
+    "path": "<external-local-fixture>/SecureTemplates.lua",
+    "sha256": "8582f8a16032d25c50873fc74c50fe58a08c265dc7bc162bfae171e3454ea8e4",
+    "usage": "Original build-12340 action dispatcher; engine and protected-mutation behavior supplied by test-owned fixture. Not bundled runtime."
+  },
+  "beta79_native_contracts": {
+    "guilddkp_fixture": "<external-local-fixture>/test_native_mover_drag.py",
+    "installed_elvui": "<external-local-fixture>/Core",
+    "installed_dbm_commands_sha256": "87cd626654ba1e2080b6594d2bd5f8eb4bb5fb652e64d87a2f36a70a4b141b56",
+    "usage": "Read-only native lifecycle fixtures. No live processes or game settings."
+  },
+  "beta81_native_input_contracts": {
+    "fixture": "<external-local-fixture>/input_surface_fixture.py",
+    "native_source_sha256": {
+      "E:\\world of warcraft 3.3.5a hd\\Interface\\AddOns\\ElvUI_OptionsUI\\Libraries\\Ace3\\AceGUI-3.0\\widgets\\AceGUIWidget-MultiLineEditBox.lua": "fad0b5c6d82c01c79c80fda7505c1491c84a5fde2f9472d5440d4a69166c63b9",
+      "E:\\world of warcraft 3.3.5a hd\\Interface\\AddOns\\MerfinPlus\\libs\\Ace3\\AceGUI-3.0\\widgets\\AceGUIWidget-Slider.lua": "7a5ac7af32d0a97a5c7c6533be0d2b8efbd5137c81cb7179a6b43607b36277d7"
+    },
+    "scope": "Read-only fixtures; actual widget/skin/dialog code, C pointer/focus/caret primitives modelled; no live game access."
+  },
+  "beta82_native_ui_contracts": {
+    "fixture": "<external-local-fixture>/input_surface_fixture.py",
+    "scope": "Read-only native ElvUI AceGUI/skin/dialog primitives inherited from beta81; engine C layout/focus/caret modelled. Group APIs are recorders; no live action."
+  },
+  "beta83_launcher_contracts": {
+    "peer_sources": {
+      "D:\\WotLK\\Addons\\Development\\ElvUI_GuildDKP\\Source\\ElvUI_GuildDKP\\Launcher.lua": "4a03e4b92dc178c97bae89d02d048b88ab1a2fe77560f4ddad21aee12b422301",
+      "D:\\WotLK\\Addons\\Development\\ElvUI_GearLens\\Source\\ElvUI_GearLens\\Launcher.lua": "352a143866a00e4d62ab85f7e7418375a027408ddc4332cf320560001dfffe3e"
+    },
+    "scope": "Read-only own-addon constructors, native LibDBIcon/Carbonite/AceConfig/Icon/skin/Toolkit and native mover; C layout/render/focus and incidental texture stripping modelled. No live group actions."
+  },
+  "beta84_native_editor_contracts": {
+    "pallypower": {
+      "path": "<external-local-fixture>/PallyPower.lua",
+      "sha256": "415a1dc0485fe8c310a5af3128b21a9373180871ff824c5a386870c6497d79b7",
+      "identical_to_previous_installed_fixture": true
+    },
+    "api_evidence": "Development/Revision84/ORIGINAL_API_EVIDENCE.json",
+    "scope": "Actual original Label/inputs/skin/config/mover and own Lua callbacks; C layout/input/texture/keyboard primitives modelled. No live group actions."
+  },
+  "beta85_geometry_captures": {
+    "scope": "Current Lua frames, original native skins, local font/art; geometry/texture/input primitives modelled, not live screenshots.",
+    "renderer": "Development/render_ui85.py",
+    "outputs": {
+      "NATIVE_PALLY.json": "1cbc70513ef171b8a4f31613cab84ef14688de764d57161d32e9a62d22c85d49",
+      "NATIVE_PALLY.png": "d08eea309487690c4ca685152922e75835b302f49265550fa10d83c8467d7038",
+      "NATIVE_PREMADE.json": "6b536fd8a874f1de600d0a631a7e748d6441ac30ff011a63b5babe88d30948d9",
+      "NATIVE_PREMADE.png": "25051faced2cb90132a9425b3cbed279b5a374c316f07b681d3ba52580f5ab47",
+      "NATIVE_VISUAL.json": "58ecf2e1f44fa03d0fb412db93b84fc8633fba1948272dbc6a00568a89334cf9",
+      "NATIVE_VISUAL.png": "77ee85589f92799e2ebc0909a58922ce83447dc7ff97af128b3a90491e63bbdb",
+      "NATIVE_WATCH25.json": "ad2229332a7eec3393a0d259c70eedaeaeabefe37d8186cce42265f877016c14",
+      "NATIVE_WATCH25.png": "dcaa1d9eab6a1fa5200209bcda3485f746aa745fcc04373f2007a6a81501f3de"
+    }
+  },
+  "beta86_geometry_captures": {
+    "scope": "Current Lua/ElvUI frames with modelled C geometry/render/input primitives; not live screenshots.",
+    "renderer": "Development/render_ui86.py",
+    "outputs": {
+      "NATIVE_PALLY.json": "2a562797da761a83ea0de208f221a5be7792b5e4c5cce386b2dea9001e178d1a",
+      "NATIVE_PALLY.png": "ff670c7a4983f7021bf0e482e06b1708bc799e683c11ae286bdfb5f1e752d432",
+      "NATIVE_PREMADE.json": "12cf0cbb2bbec8db04cadf5c76eaae9d318361a78ae26d520336639ed54d144c",
+      "NATIVE_PREMADE.png": "319a4c437b87fc817ced10ec52b6110aa79ff5f884cca87ba8a3f913c85d1b52",
+      "NATIVE_TOOLS.json": "963d0592b7e139f485277214d341554ddb7130edc32ae0f8e29131b4e13bdfdd",
+      "NATIVE_TOOLS.png": "1f324b716651fef4cd889a99f76bcf358f8402c3abd675a5d97a9e8e0b0b3f5c",
+      "NATIVE_VISUAL.json": "58ecf2e1f44fa03d0fb412db93b84fc8633fba1948272dbc6a00568a89334cf9",
+      "NATIVE_VISUAL.png": "77ee85589f92799e2ebc0909a58922ce83447dc7ff97af128b3a90491e63bbdb",
+      "NATIVE_WATCH25.json": "fc091be143d199a5abbedf431c918129a4205eb51a0ca1cee1851122a4b7cfe0",
+      "NATIVE_WATCH25.png": "ff28838b1558f460c2e94ef6543c7ea5b53563c2073ee25c0ce854c06a5663fb"
+    }
+  },
+  "beta86_readonly_GRM_fixture": "Sibling ElvUI_GRM real TOC/Store/GetPersonRows/note overlay and profile presentation; no sibling source edits or store/note writes.",
+  "beta87_geometry_captures": {
+    "scope": "Current Lua/ElvUI frames with modelled C geometry/render/input primitives; not live screenshots.",
+    "renderer": "Development/render_ui86.py",
+    "outputs": {
+      "NATIVE_PALLY.json": "2a562797da761a83ea0de208f221a5be7792b5e4c5cce386b2dea9001e178d1a",
+      "NATIVE_PALLY.png": "ff670c7a4983f7021bf0e482e06b1708bc799e683c11ae286bdfb5f1e752d432",
+      "NATIVE_PREMADE.json": "4124a0526bbaa85f5a1e4285bfd473dd67944f9846c5c5530e59b3b9b3205580",
+      "NATIVE_PREMADE.png": "17eb6f7c20e68cf1929f0b558054821fde433bc982276b307a5d117ebaefa575",
+      "NATIVE_TOOLS.json": "963d0592b7e139f485277214d341554ddb7130edc32ae0f8e29131b4e13bdfdd",
+      "NATIVE_TOOLS.png": "1f324b716651fef4cd889a99f76bcf358f8402c3abd675a5d97a9e8e0b0b3f5c",
+      "NATIVE_VISUAL.json": "58ecf2e1f44fa03d0fb412db93b84fc8633fba1948272dbc6a00568a89334cf9",
+      "NATIVE_VISUAL.png": "77ee85589f92799e2ebc0909a58922ce83447dc7ff97af128b3a90491e63bbdb",
+      "NATIVE_WATCH25.json": "fc091be143d199a5abbedf431c918129a4205eb51a0ca1cee1851122a4b7cfe0",
+      "NATIVE_WATCH25.png": "ff28838b1558f460c2e94ef6543c7ea5b53563c2073ee25c0ce854c06a5663fb"
+    }
+  },
+  "beta87_readonly_GRM_fixture": "Sibling ElvUI_GRM real TOC/Store/GetPersonRows/note overlay and profile presentation; no sibling source edits or store/note writes.",
+  "beta88_geometry_captures": {
+    "scope": "Current Lua/ElvUI frames with modelled C geometry/render/input primitives; not live screenshots.",
+    "renderer": "Development/render_ui88.py",
+    "outputs": {
+      "NATIVE_PALLY.json": "2a562797da761a83ea0de208f221a5be7792b5e4c5cce386b2dea9001e178d1a",
+      "NATIVE_PALLY.png": "ff670c7a4983f7021bf0e482e06b1708bc799e683c11ae286bdfb5f1e752d432",
+      "NATIVE_PREMADE.json": "df3cc0d389e004ed8c3d9547f19c5e85cfc718033cbea4d8548db2fa7ec1d3a9",
+      "NATIVE_PREMADE.png": "bd11c1ae4bba906e0c3edb9baf7d1bca74eb3ce2f6cbe908574b9ed15254aff6",
+      "NATIVE_PREMADE_DK.json": "2d4e95362028fed84ef86a57493780a522abe02449f995588ee47d62cb75ec73",
+      "NATIVE_PREMADE_DK.png": "f3386326162dead11bed952ef83ad86d9ace28da05e38b1970a62ecf4eb8672d",
+      "NATIVE_TOOLS.json": "963d0592b7e139f485277214d341554ddb7130edc32ae0f8e29131b4e13bdfdd",
+      "NATIVE_TOOLS.png": "1f324b716651fef4cd889a99f76bcf358f8402c3abd675a5d97a9e8e0b0b3f5c",
+      "NATIVE_VISUAL.json": "58ecf2e1f44fa03d0fb412db93b84fc8633fba1948272dbc6a00568a89334cf9",
+      "NATIVE_VISUAL.png": "77ee85589f92799e2ebc0909a58922ce83447dc7ff97af128b3a90491e63bbdb",
+      "NATIVE_WATCH25.json": "b3fe20df2d976f3a9e6d400286d5f8f2543f5e4bd89fcebd1f994a613e82f1c8",
+      "NATIVE_WATCH25.png": "a2251bac3817f73d51325ac46c7476a15b815590c51b837cded912a08ee33b13"
+    }
+  },
+  "beta88_readonly_reader_fixture": "Sibling actual GRM TOC/Store/GetPersonRows, InspectData Core and GearLens Profiles/SupportData/Context; no sibling source or data mutations.",
+  "beta90_geometry_captures": {
+    "scope": "Current Lua/ElvUI frames with modelled C geometry/render/input primitives; not live screenshots.",
+    "renderer": "Development/render_ui90.py",
+    "outputs": {
+      "NATIVE_PALLY.json": "94241dc85721d38bd4bebf7b1230e9e786925f2fde824456d374af3394d04d27",
+      "NATIVE_PALLY.png": "ff670c7a4983f7021bf0e482e06b1708bc799e683c11ae286bdfb5f1e752d432",
+      "NATIVE_PREMADE.json": "3bd6c0123c0ca08b47836c12549d48ff081fd9d5bb9c4650629070a7cb5b6058",
+      "NATIVE_PREMADE.png": "f1729e7d646f90945dd3da7049c08f542bb997078386b08931bdd499c5231726",
+      "NATIVE_PREMADE_DK.json": "f4dd852bb80f42b58ddeb3b475fa263a3790cae6b510f80e53c0b0517165c095",
+      "NATIVE_PREMADE_DK.png": "a2b245e1423b8499da2aaec2fc74da31db5d6efe9b526ea313038cb6c78f0a14",
+      "NATIVE_TOOLS.json": "9bfb82904c1047ae205ff29e3e463fb582feaecb043f0b6a809bca8403ade64e",
+      "NATIVE_TOOLS.png": "ea1b4836eeef97e2b7b7e9668cff9f66c70db52af450857582d6f34d1ff763c0",
+      "NATIVE_VISUAL.json": "ea66a3afe1fe621d8dc51e4119b22faea90dd8747c75f9032c810ae16f827680",
+      "NATIVE_VISUAL.png": "77ee85589f92799e2ebc0909a58922ce83447dc7ff97af128b3a90491e63bbdb",
+      "NATIVE_WATCH25.json": "b3fe20df2d976f3a9e6d400286d5f8f2543f5e4bd89fcebd1f994a613e82f1c8",
+      "NATIVE_WATCH25.png": "a2251bac3817f73d51325ac46c7476a15b815590c51b837cded912a08ee33b13"
+    }
+  },
+  "beta90_native_dropdown_fixture": "Original installed ElvUI_OptionsUI AceGUI Dropdown + Items, original Toolkit/skin branch; C pointer/FrameXML regions/arrow primitives modelled.",
+  "beta91_performance_primitives": "Original native UI widget/skin bodies with modelled C geometry/font/render/input. Eight synthetic combat workloads; counts/signatures are offline evidence, not game CPU/FPS.",
+  "beta92_native_ui_captures": {
+    "renderer": "Development/render_ui92.py",
+    "outputs": {
+      "NATIVE_COMPOSITION.json": "30625854b452a6db5c80dd1d141dc8112420a992de07e67e08495c7559560cb8",
+      "NATIVE_COMPOSITION.png": "1b4a2dce9c50288be27c5f96324a9b03840dc088afa5c2944eb221ef116f8ed6",
+      "NATIVE_MANA_TEST.json": "ed757b34d95b2a21f18b0845df74bd5bffe6512a47089b6467ca0ffc8d331e19",
+      "NATIVE_MANA_TEST.png": "c069bdf0f3537e229916efb79204f72d7f819ba9d4fb3116b7dc0064ef21b81c",
+      "NATIVE_PALLY.json": "2c75edc580e2f3790135620e5443863df50aa4e8b1cf7e4b528a7dd9b9fc2624",
+      "NATIVE_PALLY.png": "458c3558ab0ceb55ec9833f16a9d41399a520072783ce2ff367b77744aef8092",
+      "NATIVE_PREMADE.json": "3f94807669d9dd5a84b2ed9dbb4a4aa4083968b81aa2c2f12cb7bbf805170238",
+      "NATIVE_PREMADE.png": "61ee29e119fc7181e1e43ec54021feafb3ec414b751ea8f6a59d5f2061949634",
+      "NATIVE_PREMADE_COMPANION.json": "95cfceb43069327d8dd0a4feaf2b58962399fb7f52ecb75a219a968421ddf63d",
+      "NATIVE_PREMADE_COMPANION.png": "baf27f9586eba517a83d005e64bf97e4bf5ec382404a6ac1526e392a62d63fce",
+      "NATIVE_PREMADE_DK.json": "4b29f0e320199fde344117d3bb035ed79163e848bc6351c9364b8a682d934596",
+      "NATIVE_PREMADE_DK.png": "2d9cfefe2b39e7c7bf4dbd63fd06a39c3c4931a37b6f7988c43eea00224ada9b",
+      "NATIVE_TOOLS.json": "07d2016d83c15628d7b0b3d33d6bd80af98d3d77575e2b585fb5afe9294cf193",
+      "NATIVE_TOOLS.png": "ea1b4836eeef97e2b7b7e9668cff9f66c70db52af450857582d6f34d1ff763c0",
+      "NATIVE_VISUAL.json": "dfeff4ac715019561ade72424dd5ebf8e1b99dadb4500f93ddfbbe322e40e356",
+      "NATIVE_VISUAL.png": "71c25a0b5422449246dc6c5aaea987c83b6071d029042a5e40e8ed81dc8c182c",
+      "NATIVE_WATCH25.json": "764a64b468d36759cff7f9342d0630f2392ac24addbc8b56df281678e1fb22f8",
+      "NATIVE_WATCH25.png": "a2251bac3817f73d51325ac46c7476a15b815590c51b837cded912a08ee33b13"
+    },
+    "scope": "Actual owned Lua frames with modelled C geometry/text clipping and region-owned levels; not live screenshots."
+  }
+}

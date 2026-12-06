@@ -1,0 +1,31 @@
+CompositionData.lua uses factual talent coordinates derived from WoWSims WotLK,
+commit 563e4a08cb15729f1fdcbcf68e6d68224553bfef, via the maintained local data.
+https://github.com/wowsims/wotlk/tree/563e4a08cb15729f1fdcbcf68e6d68224553bfef
+
+MIT License
+Copyright (c) 2022 wowsims team
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The effect-category inventory was researched from installed RaidComp beta4.10
+(Athika/Commando). Original 3.3.5 Spell.dbc supplies spell names and effects.
+No RaidComp executable code or libraries are included. RaidComp and GearLens
+are not runtime dependencies. MRC's own license is unchanged.
+
+Visual Plan optional module: MapCatalog.lua and IconCatalog.lua adapted without renumbering from MTR - WotLK Visual Plan 0.8.0, derived from Ilja / the ExoJdi MRT 3.3.5a backport (GPL-3.0). Full GPL text and provenance are in Mortoizes_RaidCooldowns_Visual/LICENSE.txt and CREDITS.txt. No upstream addon code or account data is modified. Core licensing is unchanged.

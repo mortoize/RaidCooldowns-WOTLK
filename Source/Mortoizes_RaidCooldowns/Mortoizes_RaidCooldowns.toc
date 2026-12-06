@@ -1,0 +1,102 @@
+## Interface: 30300
+## X-MWH-Provider: 1
+## Title: |cff1784d1ElvUI|r Mortoize's |cffd7b56dRaid|r |cff76b8e7Cooldowns|r
+## Notes: Raid assignments, observed effects and DBM timing. Warmane 3.3.5a.
+## Author: Mortoize
+## Version: 0.1.6-RC2
+## Dependencies: ElvUI, DBM-Core
+## X-Part-Of: ElvUI
+## OptionalDeps: ElvUI_InspectData, Mortoizes_RaidFails, PallyPower, ElvUI_GRM
+## SavedVariablesPerCharacter: MortoizesRaidCooldownsDB
+## SavedVariables: MortoizesRaidCooldownsAccountDB
+## X-MRC-Premade-Storage: 1
+Core.lua
+Abilities.lua
+Planner.lua
+Tracking.lua
+Comm.lua
+FailsBridge.lua
+EncounterCatalog.lua
+NavigationCatalog.lua
+DungeonCatalog.lua
+DungeonModules.lua
+DungeonCalls.lua
+RaidModules.lua
+Templates.lua
+Support.lua
+CombatRes.lua
+EncounterMana.lua
+TankDefense.lua
+AssignmentSync.lua
+PolicyEditor.lua
+Burst.lua
+Automatic.lua
+EncounterTimers.lua
+UI.lua
+UIStyle.lua
+InputFocus.lua
+Workspaces.lua
+EditorUI.lua
+PanelPositions.lua
+CompositionData.lua
+Composition.lua
+CompositionUI.lua
+NativeDBM.lua
+Notifications.lua
+Presentation.lua
+Localization.lua
+Options.lua
+Simulation.lua
+PaladinProtocol.lua
+PaladinData.lua
+PaladinEffects.lua
+PaladinPlan.lua
+PaladinBridge.lua
+PaladinMatrix.lua
+PaladinOptions.lua
+CommandStatus.lua
+CommandPanel.lua
+GroupCommands.lua
+ThreatTransfer.lua
+AssignmentTargets.lua
+UtilityAssignments.lua
+GroupServices.lua
+GroupRoles.lua
+RemoteAvailability.lua
+Premade.lua
+Invitations.lua
+RaidServices.lua
+PassivePanels.lua
+ManagementUI.lua
+PremadeData.lua
+PremadeStockTemplates.lua
+PremadeTemplates.lua
+PremadeTemplateUI.lua
+RaidAbilityUI.lua
+PremadePolicy.lua
+PremadeEditor.lua
+InvitePanel.lua
+PaladinOverview.lua
+LocationPreview.lua
+PersonalActions.lua
+PersonalCasting.lua
+HelpGuide.lua
+HelpReader.lua
+Consumables.lua
+BuffWatch.lua
+Soulstone.lua
+RaidTools.lua
+ReadyBuffs.lua
+Launcher.lua
+VisualBridge.lua
+RaidToolsUI.lua
+BossNavigation.lua
+BossSummary.lua
+PanelTest.lua
+EncounterTest.lua
+ManaRotation.lua
+GroupCombat.lua
+CalendarBridge.lua
+Runtime.lua
+Libs\LibMortoizeWhisper-1.0\LibMortoizeWhisper-1.0.lua
+WhisperProvider.lua

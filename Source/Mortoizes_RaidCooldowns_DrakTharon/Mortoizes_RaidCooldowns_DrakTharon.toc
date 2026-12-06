@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: MRC - Drak'Tharon Keep
+## Version: 0.1.6-RC2
+## Dependencies: Mortoizes_RaidCooldowns
+## LoadOnDemand: 1
+
+Encounters.lua

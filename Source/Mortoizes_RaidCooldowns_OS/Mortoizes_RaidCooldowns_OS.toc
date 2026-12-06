@@ -1,0 +1,6 @@
+## Interface: 30300
+## Title: MRC - Obsidian Sanctum
+## Version: 0.1.6-RC2
+## LoadOnDemand: 1
+## Dependencies: Mortoizes_RaidCooldowns
+Encounters.lua

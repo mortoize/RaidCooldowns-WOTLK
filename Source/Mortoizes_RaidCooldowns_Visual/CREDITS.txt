@@ -1,0 +1,5 @@
+Visual Plan catalogs and room assets are preserved from the local MTR - WotLK Visual Plan 0.8.0 source, derived from the ExoJdi Method Raid Tools WotLK backport by Ilja (GPL-3.0). Catalog adaptations and new renderer/model/editor/transport in this optional module are GPL-3.0; see LICENSE.txt. This does not silently relicense the existing core or unrelated bundled addons.
+
+MapCatalog.lua retains backgroundSources URLs and original room metadata. Backgrounds include Raidplan.io, original WoW map imagery and the preserved reviewed source images. Those images and Blizzard UI textures retain their respective rights. Stable background and icon IDs are not renumbered. No image is downloaded at runtime.
+
+Original legacy source: D:/WotLK/Addons/Development/MTR_Visual_Plan/Source/MTR_WotLK_Visual_Plan (development provenance only; not a runtime dependency). Full original source remains in the maintained workspace. The MRC module imports old account data without Method Raid Tools or an old-name addon.
