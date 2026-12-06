@@ -7,7 +7,7 @@ files=[x for x in (SRC/'Mortoizes_RaidCooldowns.toc').read_text().splitlines() i
 def client(follower=False):
     v=LuaRuntime(unpack_returned_tuples=True)
     v.execute((ROOT/'Development/mock335.lua').read_text(encoding='utf-8'))
-    for f in files:v.execute((SRC/f).read_text(encoding='utf-8'))
+    for f in files:v.execute((SRC/f.replace('\\','/')).read_text(encoding='utf-8'))
     v.execute("""M=MortoizesRaidCooldowns;M.frame.scripts.OnEvent(M.frame,'ADDON_LOADED','Mortoizes_RaidCooldowns')
     for _,g in ipairs({'A','B'}) do for f,a in pairs(M.abilities) do if a.class=='PALADIN' then M:SetCapability(g,f,true,100,a.cd,100,'reported') end end end
     """)
