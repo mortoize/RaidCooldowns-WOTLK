@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 M.abilityLabels={HW="Holy Wrath",REBIRTH="Rebirth",SOULSTONE="Soulstone (prepare)",ANKH="Reincarnation (self)",MOB="Mark of Blood",COMMANDSHOUT="Commanding Shout",BATTLESHOUT="Battle Shout",HYST="Hysteria",MD="Misdirection",TOT="Tricks of the Trade",ES="Earth Shield",INN="Innervate",MT="Mana Tide Totem",LOH="Lay on Hands",DISP="Dispersion",DG="Divine Sacrifice / Divine Guardian",DSAC="Divine Sacrifice (party)",HOF="Hand of Freedom",HOP="Hand of Protection",HOSAC="Hand of Sacrifice",PS="Pain Suppression",GS="Guardian Spirit",AM="Aura Mastery",HERO="Heroism / Bloodlust"}
 function M:InitTemplates()
@@ -484,8 +485,8 @@ function M:TemplatePlanOptions()
                 self.policyDirty=true;self:Dirty();self:InstallOptions()
             end},
         setup5={type="execute",name=self:Text("5-player sample party","5 fős mintaparty"),order=2.9,disabled=blocked,func=function() self:LoadRaidSetup(5) end},
-        setup10={type="execute",name="10 fős mintaraid",order=3,disabled=blocked,func=function() self:LoadRaidSetup(10) end},
-        setup25={type="execute",name="25 fős mintaraid",order=4,disabled=blocked,func=function() self:LoadRaidSetup(25) end},
+        setup10={type="execute",name=function() return __m("10 fős mintaraid") end,order=3,disabled=blocked,func=function() self:LoadRaidSetup(10) end},
+        setup25={type="execute",name=function() return __m("25 fős mintaraid") end,order=4,disabled=blocked,func=function() self:LoadRaidSetup(25) end},
         real={type="execute",name=self:Text("Use current group","Aktuális csoport használata"),order=5,hidden=function() return not self.raidSetup end,func=function() self:StopPanelTest();self:InstallOptions() end},
         sampleTanks={type="select",name=self:Text("Sample tanks","Mintatankok"),order=4.2,hidden=function() return not self.raidSetup or self.raidSetup.size==5 end,disabled=blocked,values={PALABDK="Protection Paladin + Blood DK",WARRBDK="Protection Warrior + Blood DK",BEARBDK="Feral Bear + Blood DK"},get=function() return self.raidSetup and self.raidSetup.tankPreset end,set=function(_,v) if self.raidSetup then self:LoadRaidSetup(self.raidSetup.size,v,self.raidSetup.variant) end end},
         sampleVariant={type="select",name=self:Text("Sample composition","Mintafelállás"),order=4.3,hidden=function() return not self.raidSetup end,disabled=blocked,values=function()
@@ -497,6 +498,6 @@ function M:TemplatePlanOptions()
             return self:ViewedRaid().name.." | "..count.." játékos | "..self:GroupRosterLabel().."\n"..self:AssignmentSyncStatus()
         end},
         assignments=self:InlineAssignmentOptions(),
-        automatic={type="toggle",name="Automatikus éles kiosztás",order=5.5,get=function() return self.db.automatic end,set=function(_,v) self.db.automatic=v end,disabled=blocked},
+        automatic={type="toggle",name=function() return __m("Automatikus éles kiosztás") end,order=5.5,get=function() return self.db.automatic end,set=function(_,v) self.db.automatic=v end,disabled=blocked},
     }}
 end

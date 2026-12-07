@@ -1,8 +1,9 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 function M:AutoInviteConfigOptions()
     local original=self:InviteOptions();local a=original.args
     local function group(name,order,keys)local g={type="group",inline=true,name=name,order=order,args={}};for _,k in ipairs(keys)do g.args[k]=a[k]end;return g end
-    return {type="group",name="AutoInvite",order=1.9,args={
+    return {type="group",name=function() return __m("AutoInvite") end,order=1.9,args={
         channels=group(self:Text("Channels / password","Csatornák / jelszó"),1,{"guildChat","whisper","password","note"}),
         senders=group(self:Text("Allowed senders","Engedélyezett feladók"),2,{"guild","friends","anyone","rankFilter","ranks"}),
         limits=group(self:Text("Limits","Korlátok"),3,{"minimumLevel","maximum"}),
@@ -13,11 +14,11 @@ function M:RefreshInvitePanel()
     f.chat:SetText(self.autoInviteEnabled and self:Text("Stop Chat AutoInvite","Chat AutoInvite leállítása")or self:Text("Start Chat AutoInvite","Chat AutoInvite indítása"))
     f.premade:SetText(self.premadeSession and self:Text("Stop Premade","Premade leállítása")or self:Text("Start saved Premade","Mentett Premade indítása"))
     local p=self:ManagementSettings().premades[self:ManagementSettings().selected or ""];f.plan:SetText(p and(p.name.." | "..#p.slots.." / "..p.size)or self:Text("Choose a saved plan","Válassz mentett tervet"))
-    local d=self:InviteSettings();f.settings:SetText((d.guildChat and "Guild "or "")..(d.whisper and "Whisper"or "").." | "..d.password.." | max "..d.maximum)
+    local d=self:InviteSettings();f.settings:SetText((d.guildChat and __m("Guild ")or "")..(d.whisper and __m("Whisper")or "").." | "..d.password..__m(" | max ")..d.maximum)
     f.status:SetText(self:ManagementSummary())
     if f.inputs then
         for key,input in pairs(f.inputs)do if not input:HasFocus()then input:SetText(tostring(d[key]or ""))end end
-        for key,b in pairs(f.toggles)do local selected=d[key]and true or false;M:EditorSelectedRow(b,selected);b:SetText((selected and "[x] "or "[ ] ")..b.caption)end
+        for key,b in pairs(f.toggles)do local selected=d[key]and true or false;M:EditorSelectedRow(b,selected);b:SetText((selected and __m("[x] ")or "[ ] ")..b.caption)end
         f.ranks:SetText(self:Text("Guild ranks...","Guildrangok...")..(d.rankFilter and " *"or ""))
         f.activity:SetText(self:Text("Character / channel / state","Karakter / csatorna / állapot"))
         for i,row in ipairs(f.activityRows)do local r=(self.inviteActivity or {})[i]

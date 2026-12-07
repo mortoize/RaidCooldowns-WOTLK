@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 local colors={available="|cff86ce9b",partial="|cffd7b56d",missing="|cffe19292",unknown="|cff76b8e7"}
 local kinds={"Combat Res","Buff","Debuff","Utility","Crowd Control","Cooldowns & abilities"}
@@ -73,7 +74,7 @@ function M:RefreshCompositionOptions()
     self:UpdateCompositionPanel(true);self:RefreshUI(true)
 end
 function M:CompositionOptions()
-    return {type="group",name="Raid Composition",order=3.04,args={
+    return {type="group",name=function() return __m("Raid Composition") end,order=3.04,args={
         open={type="execute",name=self:Text("Open separate window","Külön ablak megnyitása"),order=1,func=function()M.compositionContext=nil;M:CompositionSettings().enabled=true;M:UpdateCompositionPanel(true)end},
         scale={type="range",name=self:Text("Scale","Méretarány"),min=.5,max=1.5,step=.05,order=2,get=function()return M:CompositionSettings().scale end,set=function(_,v)M:CompositionSettings().scale=v;M:UpdateCompositionPanel(true)end},
         move={type="execute",name=self:Text("ElvUI mover","ElvUI mozgató"),order=3,func=function()M:MovePanel("composition")end},
@@ -122,10 +123,10 @@ function M:UpdateCompositionPanel(force)
     if self.SyncPanelMoverSize then self:SyncPanelMoverSize(f) end
     local model=self:BuildComposition(self.compositionContext);local rows=self:CompositionRows(model);local counts=self:CompositionCounts(model);local labels={}
     for _,state in ipairs({"available","partial","missing","unknown"}) do labels[#labels+1]=colors[state]..self:CompositionStateLabel(state)..": "..counts[state].."|r" end
-    f.compStats:SetText(table.concat(labels,"   |   "));f.header:SetText(self.title.." - Raid Composition"..(model.planned and " [PREMADE: "..(model.label or "").."]" or model.sample and " [TEST]" or ""))
+    f.compStats:SetText(table.concat(labels,"   |   "));f.header:SetText(self.title..__m(" - Raid Composition")..(model.planned and " [PREMADE: "..(model.label or "").."]" or model.sample and " [TEST]" or ""))
     local selected;for _,row in ipairs(rows) do if row.id==self.compSelected then selected=row end end;
     if selected then f.detail:Show() else f.detail:Hide() end
-    f.detail:SetText(selected and "|cffd7b56d"..selected.name.."|r\n"..self:CompositionDetail(selected,2) or self:Text("No matching effects.","Nincs megfelelő hatás."))
+    f.detail:SetText(selected and __m("|cffd7b56d")..selected.name..__m("|r\n")..self:CompositionDetail(selected,2) or self:Text("No matching effects.","Nincs megfelelő hatás."))
     local detailHeight=selected and math.min(96,math.max(fontSize()*2,f.detail:GetStringHeight())) or 0;f.detail:SetHeight(math.max(1,detailHeight))
     local top=selected and 92+detailHeight or 88
     f.scroll:ClearAllPoints();f.scroll:SetPoint("TOPLEFT",f,"TOPLEFT",10,-top);f.scroll:SetPoint("BOTTOMRIGHT",f,"BOTTOMRIGHT",-28,48)
@@ -134,7 +135,7 @@ function M:UpdateCompositionPanel(force)
         if #group>0 then
             heading=heading+1;local label=f.headings[heading]
             if not label then label=f.canvas:CreateFontString(nil,"OVERLAY","GameFontNormalSmall");f.headings[heading]=label;self:StyleFont(label) end
-            label:ClearAllPoints();label:SetPoint("TOPLEFT",f.canvas,"TOPLEFT",0,-y);label:SetText("|cffd7b56d"..kind.." ("..#group..")|r");label:Show();y=y+18
+            label:ClearAllPoints();label:SetPoint("TOPLEFT",f.canvas,"TOPLEFT",0,-y);label:SetText(__m("|cffd7b56d")..kind.." ("..#group..__m(")|r"));label:Show();y=y+18
             for i,row in ipairs(group) do index=index+1;local b=f.buttons[index]
                 if not b then b=self:CreateCompositionTile(f.canvas);f.buttons[index]=b end
                 b.row=row;b:ClearAllPoints();b:SetPoint("TOPLEFT",f.canvas,"TOPLEFT",((i-1)%columns)*cell,-y-math.floor((i-1)/columns)*(height+2));b:SetSize(cell-4,height)
@@ -145,7 +146,7 @@ function M:UpdateCompositionPanel(force)
     end
     for i=index+1,#f.buttons do f.buttons[i]:Hide() end;for i=heading+1,#f.headings do f.headings[i]:Hide() end
     local extra=0;for _,row in ipairs(model.cooldowns) do if row.kind=="Cooldowns & abilities" then extra=extra+1 end end
-    f.canvas:SetHeight(math.max(1,y));f.more:SetText((d.showCooldowns and "- " or "+ ").."Cooldowns & abilities ("..extra..")")
+    f.canvas:SetHeight(math.max(1,y));f.more:SetText((d.showCooldowns and "- " or "+ ")..__m("Cooldowns & abilities (")..extra..")")
     f.footer:SetText((model.planned and self:Text("PREMADE: offline members included; cooldowns unconfirmed. ","PREMADE: offline tagokkal; CD nem igazolt. ") or "")..self:Text("Green: available | Red [0]: missing | Gold: weaker | Blue [?]: unknown | Composition capability.","Zöld: megvan | Piros [0]: hiányzik | Arany: gyengébb | Kék [?]: ismeretlen | Compképesség."))
     local screenHeight=UIParent.GetHeight and UIParent:GetHeight() or 1080;if screenHeight<1 then screenHeight=1080 end
     f:SetHeight(math.min(math.max(240,y+top+52),math.min(620,screenHeight/scale-60)));self:ShowToolWindow(f,self.compositionContext and self.compositionContext.premade and self.premadeFrame and self.premadeFrame:IsShown())

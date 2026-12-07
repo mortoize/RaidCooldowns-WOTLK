@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 local function text(label,value)if label.mrcValue~=value then label.mrcValue=value;label:SetText(value)end end
 local manaColors={critical={1,.2,.2},low={1,.85,0},normal={1,1,1},unknown={.5,.5,.5}}
@@ -131,7 +132,7 @@ function M:UpdateHealerMana(now)
     local columns=math.max(1,math.min(d.columns,math.max(1,#members)));local rows=math.max(1,math.ceil(#members/columns))
     local title=d.showTitle or self.raidSetup~=nil
     local height=math.max(d.rowHeight,d.fontSize+2);local pitch=height+d.rowGap;local top=title and height+2 or 0
-    visible(f.title,title);text(f.title,self.raidSetup and "Healer Mana [TEST]"or "Healer Mana");local style=fontProfile(d.fontSize)
+    visible(f.title,title);text(f.title,self.raidSetup and __m("Healer Mana [TEST]")or __m("Healer Mana"));local style=fontProfile(d.fontSize)
     if f.manaStyle~=style then self:StyleFont(f.title,d.fontSize,manaColors.normal);f.manaStyle=style end
     local width,totalHeight=columns*d.width+(columns-1)*d.columnGap,top+rows*pitch-d.rowGap
     if f.manaWidth~=width or f.manaHeight~=totalHeight then f.manaWidth,f.manaHeight=width,totalHeight;f:SetSize(width,totalHeight)end

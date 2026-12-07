@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 -- Buff coverage is local UNIT_AURA data. No inspect or addon-channel polling.
 local food={57325,57327,57329,57332,57334,57356,57358,57360,57365,57367,57371,57399,59230}
@@ -280,7 +281,7 @@ function M:UpdateBuffWatch()
     if not frame then
         if combat then return end
         frame=CreateFrame("Frame","MRC_BuffPanel",UIParent);self.buffFrame=frame;frame.buttons={};frame:SetMovable(true);frame:SetClampedToScreen(true)
-        frame.handle=CreateFrame("Button",nil,frame);frame.handle:SetNormalFontObject("GameFontNormalSmall");frame.handle:SetText("Buffs - drag");frame.handle:SetHeight(20);frame.handle:RegisterForDrag("LeftButton")
+        frame.handle=CreateFrame("Button",nil,frame);frame.handle:SetNormalFontObject("GameFontNormalSmall");frame.handle:SetText(__m("Buffs - drag"));frame.handle:SetHeight(20);frame.handle:RegisterForDrag("LeftButton")
         frame.handle:SetScript("OnDragStart",function() if not InCombatLockdown() and not M:BuffSettings().locked then frame:StartMoving();M.buffDragging=true end end)
         frame.handle:SetScript("OnDragStop",function() M:StopBuffDrag() end)
     end
@@ -314,7 +315,7 @@ function M:UpdateBuffWatch()
             b.sealIcon=frame:CreateTexture(nil,"ARTWORK");b.sealIcon:SetAlpha(0)
             b.sealText=frame:CreateFontString(nil,"OVERLAY","GameFontNormalSmall");b.sealText:SetAlpha(0)
             b.cooldown=CreateFrame("Cooldown",nil,b,"CooldownFrameTemplate");b.cooldown:SetAllPoints(b)
-            b:SetScript("OnEnter",function(button) local e=button.entry;GameTooltip:SetOwner(button,"ANCHOR_RIGHT");GameTooltip:SetText(e.name);if e.class then GameTooltip:AddLine((LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE[e.class] or e.class)..(e.greater and " - class blessing" or " - player exception"),1,.82,0);for _,r in ipairs(e.targets) do GameTooltip:AddLine(r.name,1,1,1) end end;if e.item then GameTooltip:AddLine(M:ConsumableName(e.item),1,1,1) end;GameTooltip:AddLine((e.preview and "TEST - no cast" or "Click: ")..(e.unit or "player"),1,1,1);if e.slot then GameTooltip:AddLine("Weapon enchant: "..e.slot,1,1,1) end;GameTooltip:AddLine(button.stateText or "",1,1,1);if e.consumable and not e.item then GameTooltip:AddLine("Choose a bag item in EC > Buff watch",1,.8,0) end;if InCombatLockdown() then GameTooltip:AddLine("Prepared spell/target is fixed until combat ends",1,.8,0) end;GameTooltip:Show() end)
+            b:SetScript("OnEnter",function(button) local e=button.entry;GameTooltip:SetOwner(button,"ANCHOR_RIGHT");GameTooltip:SetText(e.name);if e.class then GameTooltip:AddLine((M.DocumentationLocale and M.DocumentationLocale:ClassName(e.class)or LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE[e.class]or e.class)..(e.greater and __m(" - class blessing") or __m(" - player exception")),1,.82,0);for _,r in ipairs(e.targets) do GameTooltip:AddLine(r.name,1,1,1) end end;if e.item then GameTooltip:AddLine(M:ConsumableName(e.item),1,1,1) end;GameTooltip:AddLine((e.preview and __m("TEST - no cast") or __m("Click: "))..(e.unit or __m("player")),1,1,1);if e.slot then GameTooltip:AddLine(__m("Weapon enchant: ")..e.slot,1,1,1) end;GameTooltip:AddLine(button.stateText or "",1,1,1);if e.consumable and not e.item then GameTooltip:AddLine(__m("Choose a bag item in EC > Buff watch"),1,.8,0) end;if InCombatLockdown() then GameTooltip:AddLine(__m("Prepared spell/target is fixed until combat ends"),1,.8,0) end;GameTooltip:Show() end)
             b:SetScript("OnLeave",function() GameTooltip:Hide() end)
         end
         if b then
@@ -374,7 +375,7 @@ function M:UpdateBuffWatch()
             b.stateText=not recommended and "Alternative - not currently recommended" or status.unknown and "Coverage partly unknown" or (status.missing or 0).." / "..status.total.." missing"
             if not usable then b.stateText=unusableReason end
             if awaitingFeast then b.stateText="Fish Feast placed - eat to gain Well Fed" end
-            b.time:SetText(status.unknown and "?" or status.missing and status.missing>0 and tostring(status.missing) or status.left==math.huge and "" or (status.left or 0)<60 and tostring(math.ceil(status.left or 0)).."s" or string.format("%dm",math.ceil((status.left or 0)/60)))
+            b.time:SetText(status.unknown and "?" or status.missing and status.missing>0 and tostring(status.missing) or status.left==math.huge and "" or (status.left or 0)<60 and tostring(math.ceil(status.left or 0)).."s" or string.format(__m("%dm"),math.ceil((status.left or 0)/60)))
             -- Missing coverage counts players, never bag items. Keep inventory
             -- separate from the buff duration and do not fabricate sample stock.
             local itemCount=entry.consumable and not entry.potion and entry.item and not self.raidSetup
@@ -386,7 +387,7 @@ function M:UpdateBuffWatch()
             if entry.potion then
                 b.stateText=status.unknown and "Potion availability unknown" or status.effectLeft and status.effectLeft>0 and "Potion buff active" or status.combatLocked and "Potion already used in combat" or status.count==0 and "No potion in bags" or status.cdLeft and status.cdLeft>0 and "Potion cooldown" or "Potion ready"
                 local left=status.effectLeft and status.effectLeft>0 and status.effectLeft or status.cdLeft or 0
-                b.time:SetText(left>0 and math.ceil(left).."s" or tostring(status.count or 0))
+                b.time:SetText(left>0 and math.ceil(left)..__m("s") or tostring(status.count or 0))
             end
             if CooldownFrame_SetTimer then
                 local left=status.left

@@ -1,3 +1,4 @@
+local function __m(value)local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 local voices={none=true,defensive=true,carefly=true,tauntboss=true,dispelnow=true,targetyou=true}
 local defenses={DG=true,DSAC=true,AM=true,PS=true,GS=true,HOSAC=true,LOH=true,DISP=true}
@@ -249,7 +250,7 @@ function M:NotificationOptions()
             func=function() self:LoadRaidModule(zone,true);self:InstallOptions();self:RefreshUI(true) end} end
     end end
     args.buffs=category(self:Text("Buff reminders","Buffjelzések"),13)
-    args.utility=category("Utility",14)
+    args.utility=category(__m("Utility"),14)
     local choices=self:NotificationChoices();local sorted={};for key,name in pairs(choices) do if key~="default" then sorted[#sorted+1]={key=key,name=name} end end
     table.sort(sorted,function(a,b) return a.name<b.name end)
     for i,item in ipairs(sorted) do local key=item.key

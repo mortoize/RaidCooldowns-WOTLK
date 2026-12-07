@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 local function phase(rule,m,mode)
     if rule.prepareRes then return 1,-1 end
@@ -142,7 +143,7 @@ function M:ShowBossSummary(bossID,anchor)
         local E=ElvUI and ElvUI[1];local S=E and E.GetModule and E:GetModule("Skins",true);local bar=f.scroll.ScrollBar or _G.MRC_BossSummaryScrollScrollBar
         if S and S.HandleScrollBar and bar then S:HandleScrollBar(bar) end
         for i,h in ipairs({self:Text("When","Mikor"),"Call",self:Text("Who / order","Ki / sorrend"),self:Text("Target","Cél")}) do
-            local text=f:CreateFontString(nil,"OVERLAY","GameFontNormalSmall");text:SetPoint("TOPLEFT",f,"TOPLEFT",({10,126,267,443})[i],-56);text:SetText("|cffd7b56d"..h.."|r");self:StyleFont(text,11);f.headings[i]=text
+            local text=f:CreateFontString(nil,"OVERLAY","GameFontNormalSmall");text:SetPoint("TOPLEFT",f,"TOPLEFT",({10,126,267,443})[i],-56);text:SetText(__m("|cffd7b56d")..h..__m("|r"));self:StyleFont(text,11);f.headings[i]=text
         end
         f.footer=f:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");f.footer:SetPoint("BOTTOMLEFT",f,"BOTTOMLEFT",10,6);f.footer:SetWidth(590);f.footer:SetJustifyH("LEFT");self:StyleFont(f.footer,11)
         f.providerMeasure=f:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");if f.providerMeasure.SetWordWrap then f.providerMeasure:SetWordWrap(false) end;f.providerMeasure:Hide()
@@ -172,7 +173,7 @@ function M:ShowBossSummary(bossID,anchor)
         if not f:IsShown()then self:ShowToolWindow(f)end
         self.bossSummaryRefreshAt=GetTime()+1;return true
     end
-    f.header:SetText(data.name.." - RL "..self:Text("plan","terv"));f:SetScale(d.scale or 1)
+    f.header:SetText(data.name..__m(" - RL ")..self:Text("plan","terv"));f:SetScale(d.scale or 1)
     if not f.summaryPositioned then f:ClearAllPoints();if d.point then f:SetPoint(d.point,UIParent,d.relativePoint,d.x,d.y) elseif anchor then f:SetPoint("TOPLEFT",anchor,"TOPRIGHT",8,0) else f:SetPoint("CENTER",UIParent,"CENTER",0,0) end;f.summaryPositioned=true end
     local modeText=({"10 N","25 N","10 HC","25 HC"})[data.mode] or "?";local zone=self.catalogRaids[self.navigationBosses[bossID] and self.navigationBosses[bossID].raid or ""]
     if zone and zone.kind=="party" then modeText=data.mode==2 and "5 HC" or "5 N" end
@@ -191,14 +192,14 @@ function M:ShowBossSummary(bossID,anchor)
     for i,row in ipairs(data.rows) do
         if section~=row.section then section=row.section;local h=f.groups[section]
             if not h then h=f.content:CreateFontString(nil,"OVERLAY","GameFontNormalSmall");f.groups[section]=h end
-            self:StyleFont(h);h:ClearAllPoints();h:SetPoint("TOPLEFT",f.content,"TOPLEFT",0,-y);h:SetText("|cffd7b56d"..({"Pull","Event","Panic",self:Text("General","Általános")})[section].."|r");h:Show();h.mrcUsed=true;y=y+size+8
+            self:StyleFont(h);h:ClearAllPoints();h:SetPoint("TOPLEFT",f.content,"TOPLEFT",0,-y);h:SetText(__m("|cffd7b56d")..({"Pull","Event","Panic",self:Text("General","Általános")})[section]..__m("|r"));h:Show();h.mrcUsed=true;y=y+size+8
         end
         local b=f.rows[i]
         if not b then
             b=CreateFrame("Frame",nil,f.content);f.rows[i]=b;b:SetWidth(576);b:EnableMouse(true);b.text={}
             for col=1,4 do local text=b:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");text:SetJustifyH("LEFT");text:SetJustifyV("TOP");text:SetPoint("TOPLEFT",b,"TOPLEFT",({0,116,257,433})[col],-3);text:SetWidth(({110,135,170,140})[col]);if text.SetWordWrap then text:SetWordWrap(col~=3) end;if text.SetNonSpaceWrap then text:SetNonSpaceWrap(col~=3) end;self:StyleFont(text);b.text[col]=text end
             b.providers={b.text[3]}
-            b.targetButton=CreateFrame("Button",nil,b);b.targetButton:SetPoint("TOPRIGHT",b,"TOPRIGHT",0,-2);b.targetButton:SetSize(18,18);self:StyleButton(b.targetButton);b.targetButton:SetText("v");b.targetButton:SetScript("OnClick",function(button) M:OpenBossTargetMenu(button) end)
+            b.targetButton=CreateFrame("Button",nil,b);b.targetButton:SetPoint("TOPRIGHT",b,"TOPRIGHT",0,-2);b.targetButton:SetSize(18,18);self:StyleButton(b.targetButton);b.targetButton:SetText(__m("v"));b.targetButton:SetScript("OnClick",function(button) M:OpenBossTargetMenu(button) end)
             b:SetScript("OnEnter",function(button) if GameTooltip then local r=button.row;GameTooltip:SetOwner(button,"ANCHOR_RIGHT");GameTooltip:SetText(r.label or r.call);GameTooltip:AddLine(r.when.." | "..r.call,1,1,1,true);GameTooltip:AddLine(r.detail or r.players,1,1,1,true);GameTooltip:AddLine(tostring(r.target or "?"),0.46,0.72,0.91,true);if r.note then GameTooltip:AddLine(M:LocalizeDisplay(r.note),1,1,1,true) end;GameTooltip:Show() end end)
             b:SetScript("OnLeave",function() if GameTooltip then GameTooltip:Hide() end end)
         end

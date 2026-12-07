@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 local colors={ready="|cff86ce9b",cooldown="|cffd7b56d",unknown="|cff76b8e7",offline="|cff888888",dead="|cffe19292"}
 function M:RaidAbilityRows(personal,query)
@@ -33,8 +34,8 @@ function M:RaidAbilityControl(personal)
             local width=math.max(200,f:GetWidth());local stacked=width<520;local split=stacked and width or math.min(260,width*.4);local y=0;local dataRows=M:RaidAbilityRows(personal,M.raidAbilityQuery)
             for i,data in ipairs(dataRows)do
                 local row=rows[i];if not row then row=CreateFrame("Button",nil,f);rows[i]=row;row.icon=row:CreateTexture(nil,"ARTWORK");row.icon:SetPoint("TOPLEFT",row,"TOPLEFT",4,-5);row.icon:SetSize(24,24);row.name=M:EditorLabel(row,"",34,4,220,12);row.count=M:EditorLabel(row,"",34,24,220,10);row.players=M:EditorLabel(row,"",264,5,400,11);row.line=M:EditorLine(row,0,0,400)end
-                row:ClearAllPoints();row:SetPoint("TOPLEFT",f,"TOPLEFT",0,-y);row:SetWidth(width);row.icon:SetTexture(data.icon);row.name:SetWidth(split-42);row.name:SetText("|cffd7b56d"..data.name.."|r")
-                row.count:SetText("|cff86ce9b"..data.ready..M:Text(" ready"," kész").."|r  |  "..data.known..M:Text(" known"," ismert"))
+                row:ClearAllPoints();row:SetPoint("TOPLEFT",f,"TOPLEFT",0,-y);row:SetWidth(width);row.icon:SetTexture(data.icon);row.name:SetWidth(split-42);row.name:SetText(__m("|cffd7b56d")..data.name..__m("|r"))
+                row.count:SetText(__m("|cff86ce9b")..data.ready..M:Text(" ready"," kész")..__m("|r  |  ")..data.known..M:Text(" known"," ismert"))
                 local nameHeight=math.max(14,row.name.GetStringHeight and row.name:GetStringHeight()or 14)
                 row.count:ClearAllPoints();row.count:SetPoint("TOPLEFT",row,"TOPLEFT",34,-nameHeight-8);row.count:SetWidth(split-42)
                 row.players:ClearAllPoints();row.players:SetPoint("TOPLEFT",row,"TOPLEFT",stacked and 4 or split,stacked and(-nameHeight-29)or -5);row.players:SetWidth(stacked and width-8 or width-split-8)

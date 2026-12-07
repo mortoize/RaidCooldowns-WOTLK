@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local _,V=...
 local M=MortoizesRaidCooldowns
 V.iconNames={[1]="Star",[2]="Circle",[3]="Diamond",[4]="Triangle",[5]="Moon",[6]="Square",[7]="Cross",[8]="Skull",[13]="Warrior",[14]="Paladin",[15]="Hunter",[16]="Rogue",[17]="Priest",[18]="Death Knight",[19]="Shaman",[20]="Mage",[21]="Warlock",[23]="Druid",[25]="Tank",[26]="Ranged DPS",[27]="Melee DPS",[28]="Healer",[29]="Boss"}
@@ -39,9 +40,9 @@ function V:Options()
     for i,group in ipairs(V.catalogGroups)do local g=group;args.maps.args["g"..i]={type="select",name=g[1],order=i,values=function()local t={};for j=2,#g do local id=g[j];if V.maps[id]then t[id]=V.maps[id][1]end end;return t end,get=function()local id=V:SelectedPlan().background;for j=2,#g do if g[j]==id then return id end end end,set=function(_,id)V:SelectedPlan().background=id;refresh()end,disabled=editable}end
     exec("suggestion",10,M:Text("Use suggested room","Javasolt terem használata"),function()local id=V:SuggestedMap();if id then V:SelectedPlan().background=id end end,function()return editable()or not V:SuggestedMap()end)
     args.tool={type="select",order=11,name=M:Text("Tool","Eszköz"),values={select="Select / move",icon="Icon",text="Text",line="Line",arrow="Arrow",circle="Circle",disc="Disc",rect="Rectangle",path="Freehand",image="Image"},get=function()return V.tool or "select"end,set=function(_,v)V.tool=v end,disabled=editable}
-    args.icon={type="select",order=12,name="Icon",values=V.iconNames,get=function()return V.icon or 25 end,set=function(_,v)V.icon=v;local o=V:SelectedObject();if o and o.kind=="icon"then o.icon=v;refresh()end end,disabled=editable}
-    args.text={type="input",order=13,name="Text",get=function()local o=V:SelectedObject();return o and o.text or V.text or "Text"end,set=function(_,v)if #v<=1024 then V.text=v;local o=V:SelectedObject();if o then o.text=v end;refresh()end end,disabled=editable}
-    args.image={type="input",order=14,name="Image (Interface path)",get=function()return V.imagePath or ""end,set=function(_,v)if v:match("^Interface[\\/]")and #v<=512 then V.imagePath=v;local o=V:SelectedObject();if o and o.kind=="image"then o.path=v end;refresh()end end,disabled=editable}
+    args.icon={type="select",order=12,name=function() return __m("Icon") end,values=V.iconNames,get=function()return V.icon or 25 end,set=function(_,v)V.icon=v;local o=V:SelectedObject();if o and o.kind=="icon"then o.icon=v;refresh()end end,disabled=editable}
+    args.text={type="input",order=13,name=function() return __m("Text") end,get=function()local o=V:SelectedObject();return o and o.text or V.text or "Text"end,set=function(_,v)if #v<=1024 then V.text=v;local o=V:SelectedObject();if o then o.text=v end;refresh()end end,disabled=editable}
+    args.image={type="input",order=14,name=function() return __m("Image (Interface path)") end,get=function()return V.imagePath or ""end,set=function(_,v)if v:match("^Interface[\\/]")and #v<=512 then V.imagePath=v;local o=V:SelectedObject();if o and o.kind=="image"then o.path=v end;refresh()end end,disabled=editable}
     args.size={type="range",order=15,name=M:Text("Size","Méret"),min=1,max=160,step=1,get=function()local o=V:SelectedObject();return o and o.size or V.brushSize or 28 end,set=function(_,v)V.brushSize=v;local o=V:SelectedObject();if o then o.size=v end;refresh()end,disabled=editable}
     local colorNames={};for i,c in ipairs(V.colors)do colorNames[i]=string.format("|cff%02x%02x%02x",c[1]*255,c[2]*255,c[3]*255)..i.."|r"end
     args.color={type="select",order=16,name=M:Text("Color","Szín"),values=colorNames,get=function()local o=V:SelectedObject();return o and o.color or V.color or 11 end,set=function(_,v)V.color=v;local o=V:SelectedObject();if o then o.color=v end;refresh()end,disabled=editable}
@@ -57,6 +58,6 @@ function V:Options()
     exec("mover",23,M:Text("ElvUI mover","ElvUI mozgató"),function()M:MovePanel("visual")end)
     exec("center",24,M:Text("Center horizontally","Vízszintesen középre"),function()V:ShowViewer();M:CenterPanel("visual")end)
     args.delivery={type="description",order=25,name=function()return V:DeliveryStatus()end}
-    return {type="group",name="Visual Plan",order=3.06,args=args}
+    return {type="group",name=function() return __m("Visual Plan") end,order=3.06,args=args}
 end
 function V:SelectedObject()local p=self:SelectedPlan();return p and p.objects[self.selection or 0]end

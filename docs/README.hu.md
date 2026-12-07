@@ -1,6 +1,6 @@
 # RaidCooldowns-WOTLK
 
-> A helyi `0.1.7-RC3` fejlesztői verzió dokumentációja. A publikált telepítő továbbra is `0.1.6-RC2`; az itt leírt új nyelvi és súgófunkciók még nem részei annak a letöltésnek.
+> A `0.1.7-RC4` verzió dokumentációja (RC előkiadás).
 
 Raid cooldown coordination, assignments and optional encounter/Visual modules.
 

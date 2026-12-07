@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 function M:ManagementAction(fn)
     local ok,why=fn();if ok==false then self.managementStatus=tostring(why or "Unavailable")end
@@ -75,7 +76,7 @@ function M:PremadeOptions()
     a.new={type="execute",name=self:Text("New premade","Új premade"),order=2,confirm=function()return M.premadeDraftDirty and M:Text("Discard unsaved draft?","Eldobod a mentetlen vázlatot?")or false end,func=function()M:NewPremadePlan();M:RefreshWorkspace("management")end}
     a.name={type="input",name=self:Text("Plan name","Terv neve"),order=3,get=function()return draft.name end,set=function(_,v)if #v>0 and #v<=160 then draft.name=v;refresh()end end}
     a.size={type="range",name=self:Text("Raid places","Raidhelyek"),min=2,max=40,step=1,order=4,get=function()return draft.size end,set=function(_,v)draft.size=v;refresh()end}
-    a.raid={type="select",name="Raid",order=4.1,values=function()local v={};for id,r in pairs(M.navigationRaids or {})do if r.kind~="party"then v[id]=r.name end end;return v end,get=function()return draft.raid end,set=function(_,v)draft.raid=v;refresh()end}
+    a.raid={type="select",name=function() return __m("Raid") end,order=4.1,values=function()local v={};for id,r in pairs(M.navigationRaids or {})do if r.kind~="party"then v[id]=r.name end end;return v end,get=function()return draft.raid end,set=function(_,v)draft.raid=v;refresh()end}
     a.save={type="execute",name=self:Text("Save only","Mentés (nem indít)"),order=5,func=function()M:SavePremade()end}
     a.start={type="execute",name=function()return M.premadeSession and M:Text("Stop invitations","Meghívás megállítása")or M:Text("Start saved premade now","Mentett premade indítása most")end,order=6,
         disabled=function()return not M.premadeSession and(M.premadeDraftDirty or #draft.slots==0 or not M:CanInvitePlayers(true)or InCombatLockdown()or M.raidOperation~=nil)end,
@@ -91,15 +92,15 @@ function M:PremadeOptions()
     for index,slot in ipairs(draft.slots)do local s=slot;local sa={}
         sa.identity={type="description",name=s.mainName.." -> "..s.characterName,order=0}
         sa.character={type="select",name=self:Text("Character to bring","Raidre hozott karakter"),order=1,values=function()local v={[s.characterKey]=s.characterName};local g=M:PremadeGroup(s.mainKey);for _,c in ipairs(g and g.characters or {})do v[c.key]=c.name end;return v end,get=function()return s.characterKey end,set=function(_,v)M:SetPremadeCharacter(s.id,v)end}
-        sa.build={type="select",name="Build / spec",order=2,values=function()local c=M:PremadeCharacter(s);return {[1]="1: "..(c and c.specs[1]or "?"),[2]="2: "..(c and c.specs[2]or "?")}end,get=function()return s.build end,set=function(_,v)s.build=v;refresh()end}
+        sa.build={type="select",name=function() return __m("Build / spec") end,order=2,values=function()local c=M:PremadeCharacter(s);return {[1]="1: "..(c and c.specs[1]or "?"),[2]="2: "..(c and c.specs[2]or "?")}end,get=function()return s.build end,set=function(_,v)s.build=v;refresh()end}
         sa.score={type="description",name=function()return M:PremadeMetricText(s)end,order=3}
-        sa.role={type="select",name="Spec",order=4,values=function()local v={};for _,choice in ipairs(M:PremadeSpecChoices(s.class))do v[choice.id]=choice.text end;return v end,get=function()return s.plannedSpec end,set=function(_,v)M:SetPremadeSpec(s.id,v);refresh()end}
-        sa.assist={type="toggle",name="Assist",order=5,get=function()return s.assist end,set=function(_,v)s.assist=v;refresh()end}
-        sa.mt={type="toggle",name="Main Tank",order=6,disabled=function()return s.role~="TANK"end,get=function()return s.mainTank end,set=function(_,v)if v then M:SetPremadeMainTank(s.id)else s.mainTank=false;refresh()end end}
+        sa.role={type="select",name=function() return __m("Spec") end,order=4,values=function()local v={};for _,choice in ipairs(M:PremadeSpecChoices(s.class))do v[choice.id]=choice.text end;return v end,get=function()return s.plannedSpec end,set=function(_,v)M:SetPremadeSpec(s.id,v);refresh()end}
+        sa.assist={type="toggle",name=function() return __m("Assist") end,order=5,get=function()return s.assist end,set=function(_,v)s.assist=v;refresh()end}
+        sa.mt={type="toggle",name=function() return __m("Main Tank") end,order=6,disabled=function()return s.role~="TANK"end,get=function()return s.mainTank end,set=function(_,v)if v then M:SetPremadeMainTank(s.id)else s.mainTank=false;refresh()end end}
         sa.remove={type="execute",name=self:Text("Remove participant","Résztvevő kivétele"),order=7,confirm=true,func=function()for i,x in ipairs(draft.slots)do if x==s then table.remove(draft.slots,i);break end end;refresh();M:SelectWorkspaceGroup("management","premade","roster")end}
         args["slot_"..s.id]={type="group",name=s.mainName,order=index+2,args=sa}
     end
-    return {type="group",name="Premade / Raid planner",order=1,childGroups="tree",args=args}
+    return {type="group",name=function() return __m("Premade / Raid planner") end,order=1,childGroups="tree",args=args}
 end
 function M:InvitePasswordControl()
     local gui=LibStub and LibStub("AceGUI-3.0",true);if not gui or not gui.WidgetVersions then return end;local kind="MRCInvitePassword"
@@ -127,7 +128,7 @@ function M:InviteOptions()
     args.send={type="execute",name=self:Text("Invite previewed characters","Előnézetben lévők meghívása"),order=24,confirm=true,disabled=function()return not M:CanInvitePlayers(false)or InCombatLockdown()or #(M.manualInvitePreview or {})==0 end,func=function()for _,name in ipairs(M.manualInvitePreview)do M:QueuePlayerInvite(name,"manual",p.maximum)end;changed()end}
     args.cancel={type="execute",name=self:Text("Stop manual invite queue","Kézi meghívási sor leállítása"),order=24.5,func=function()M:CancelInviteSource("manual");changed()end}
     args.note={type="description",order=25,name=self:Text("Send this exact password in Guild chat or Whisper. Default: +. Case sensitive; no extra command word. Saving a Premade never starts invitations.","A pontos jelszót küldjék Guild chatben vagy Whisperben. Alap: +. Kis/nagybetű-érzékeny; nincs külön parancsszó. A Premade mentése nem indít meghívást.")}
-    return {type="group",name="AutoInvite",order=2,args=args}
+    return {type="group",name=function() return __m("AutoInvite") end,order=2,args=args}
 end
 function M:RaidOperationOptions()
     local args={};local locked=function()return InCombatLockdown()or M.active~=nil or M.groupCombat~=nil or M.raidOperation~=nil or not M:CanInvitePlayers(true)end
@@ -204,5 +205,5 @@ function M:ManagementEntryOptions()
         args[page]={type="execute",name=self:LauncherActions()[page],order=i,width="full",func=function()M:OpenManagement(page)end}
     end
     args.note={type="description",order=4,name=self:Text("Premade: GRM MAIN -> brought character, spec/GS/GLS and planned composition. AutoInvite: Guild/Whisper, code, filters and manual lists. Saving a premade never starts invitations.","Premade: GRM MAIN -> hozott karakter, spec/GS/GLS és tervezett comp. AutoInvite: Guild/Whisper, kód, szűrők és kézi listák. A premade mentése nem indít meghívást.")}
-    return {type="group",name="Premade / AutoInvite",order=1.8,args=args}
+    return {type="group",name=function() return __m("Premade / AutoInvite") end,order=1.8,args=args}
 end

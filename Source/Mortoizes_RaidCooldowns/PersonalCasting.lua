@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 function M:PersonalRecipientGUID(value)
     if not value or value=="raid" or value:sub(1,1)=="@" then return end
@@ -91,7 +92,7 @@ end
 local function paint(self,b,row,d)
     b.row=row;local _,_,icon=GetSpellInfo(row.cast);b.icon:SetTexture(icon or "Interface\\Icons\\INV_Misc_QuestionMark")
     b.icon:SetDesaturated(not row.readyNow);b.icon:SetAlpha(row.readyNow and 1 or .35)
-    b.label:SetText((row.phase and (row.phase=="pull" and "Pull: " or "In Combat: ") or "")..row.target);b.label:SetAlpha(row.readyNow and 1 or .55)
+    b.label:SetText((row.phase and (row.phase=="pull" and __m("Pull: ") or __m("In Combat: ")) or "")..row.target);b.label:SetAlpha(row.readyNow and 1 or .55)
     self:UpdatePersonalClickGate(b,row)
 end
 function M:UpdateLockedPersonalActions(rows,d)

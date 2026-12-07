@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local _,V=...
 local M=MortoizesRaidCooldowns
 local tools={{"select","Select"},{"icon","Icon"},{"text","Text"},{"arrow","Arrow"},{"line","Line"},{"circle","Circle"},{"disc","Disc"},{"rect","Rect"},{"path","Freehand"},{"image","Image"}}
@@ -134,7 +135,7 @@ end
 function V:RefreshNativeEditor()
     local f=self.nativeEditor;if not f or not f:IsShown()then return end
     local p=self:SelectedPlan();if not p then return end
-    local ch=self.chambers[p.background];f.context:SetText(ch and(ch.instance.." / "..ch.boss.." / "..ch.view)or "Visual Plan")
+    local ch=self.chambers[p.background];f.context:SetText(ch and(ch.instance.." / "..ch.boss.." / "..ch.view)or __m("Visual Plan"))
     if not f.name:HasFocus()then f.name:SetText(p.name)end
     f.roomCaption:SetText(self.expandedInstance or M:Text("Choose Raid / Dungeon","Válassz Raid / Dungeon"))
     M:EditorRows(f.rooms,self:NativeBrowseItems(),function(b,item)
@@ -161,7 +162,7 @@ function V:RefreshNativeEditor()
     local o=self:SelectedObject();f.selected:SetText(o and(self.iconNames[o.icon]or o.kind).." #"..self.selection or M:Text("No selection","Nincs kijelölés"))
     local showText=o and(o.kind=="text"or o.kind=="image")or self.tool=="text"or self.tool=="image"
     M:Visible(f.text,showText);M:Visible(f.textLabel,showText)
-    if not f.text:HasFocus()then f.text:SetText(o and(o.kind=="image"and o.path or o.text)or self.tool=="image"and(self.imagePath or "Interface\\Buttons\\WHITE8X8")or self.text or "Text")end
+    if not f.text:HasFocus()then f.text:SetText(o and(o.kind=="image"and o.path or o.text)or self.tool=="image"and(self.imagePath or "Interface\\Buttons\\WHITE8X8")or self.text or __m("Text"))end
     for _,control in ipairs({f.sizeLabel,f.size,f.sizeSlider})do M:Visible(control,o~=nil)end
     if o and not f.size:HasFocus()and not f.sizeSlider.dragging then local n=(o.kind=="circle"or o.kind=="disc")and o.radius or o.size or 24;f.size:SetText(tostring(n));f.sizeSlider.updating=true;f.sizeSlider:SetValue(n);f.sizeSlider.updating=nil end
     local alpha=o and(o.kind=="disc"or o.kind=="image");for _,control in ipairs({f.alphaLabel,f.alpha,f.alphaSlider})do M:Visible(control,alpha)end
@@ -194,7 +195,7 @@ function V:ShowEditor()
         for i,kind in ipairs(order)do local key=kind;local label=names[kind][1];local b=M:EditorListRow(f,18+((i-1)%2)*82,485+math.floor((i-1)/2)*33,78,30);b:SetText(label);M:EditorTip(b,label);b.label=label;b:SetScript("OnClick",function()if V:CanEdit()and not V.showShared then V.tool=key;V:RefreshEditor()end end);f.toolButtons[kind]=b;f.editButtons[#f.editButtons+1]=b end
         M:EditorSection(f,M:Text("Icon palette","Ikonpaletta"),202,72,668,74)
         local n=0;for _,group in ipairs(self.iconGroups)do for _,id in ipairs(group)do local icon=id;local tex=self.iconTextures[id];local b=M:EditorButton(f,"",212+n*26,87,24,function()if V:CanEdit()and not V.showShared then V.icon=icon;V.tool="icon";V:RefreshEditor()end end);local t=b:CreateTexture(nil,"ARTWORK");t:SetAllPoints();if type(tex)=="table"then t:SetTexture(tex[1]);t:SetTexCoord(tex[2],tex[3],tex[4],tex[5])else t:SetTexture(tex)end;M:EditorTip(b,self.iconNames[id]);n=n+1 end end
-        f.repeatButton=M:EditorButton(f,"Repeat: OFF",212,119,160,function(b)V.repeatPlacement=not V.repeatPlacement;b:SetText(V.repeatPlacement and "Repeat: ON"or "Repeat: OFF")end,20)
+        f.repeatButton=M:EditorButton(f,"Repeat: OFF",212,119,160,function(b)V.repeatPlacement=not V.repeatPlacement;b:SetText(V.repeatPlacement and __m("Repeat: ON")or __m("Repeat: OFF"))end,20)
         for i,col in ipairs(self.colors)do local color=i;local b=M:EditorButton(f,"",382+(i-1)*23,119,18,function()V.color=color;if V:SelectedObject()then V:ChangeObject(function(_,o)o.color=color end)end end,18);local t=b:CreateTexture(nil,"ARTWORK");t:SetAllPoints();t:SetTexture("Interface\\Buttons\\WHITE8X8");t:SetVertexColor(unpack(col))end
         f.canvas=CreateFrame("Frame",nil,f);f.canvas:SetPoint("TOPLEFT",f,"TOPLEFT",202,-158);f.canvas:SetSize(668,454);self:BindEditor(f.canvas);self.editorCanvas=f.canvas
         M:EditorSection(f,M:Text("Objects","Objektumok"),884,72,196,220);f.objects=M:EditorScroll(f,894,88,178,192,27);f.objects.plain=true

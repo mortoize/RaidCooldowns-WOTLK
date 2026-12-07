@@ -1,6 +1,6 @@
 # Mortoizes_RaidCooldowns — Magyar
 
-> A helyi `0.1.7-RC3` fejlesztői verzió dokumentációja. A publikált telepítő továbbra is `0.1.6-RC2`; az itt leírt új nyelvi és súgófunkciók még nem részei annak a letöltésnek.
+> A `0.1.7-RC4` verzió dokumentációja (RC előkiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Manakör / LK első átmenet](chapter-1.md)

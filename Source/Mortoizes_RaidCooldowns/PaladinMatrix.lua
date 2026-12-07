@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 local blessingSpells={19742,19740,20217,20911}
 local auraSpells={465,7294,19746,19876,19888,19891,32223}
@@ -238,11 +239,11 @@ function M:PaladinMatrixOptions(plan)
     local data=self:PaladinMatrixData(plan);local coverage=self:PaladinCoverageSummary(plan,data)
     args.coverage={type="description",order=0.1,name=(coverage.priorityComplete==coverage.total and coverage.expectedCount>0 and "|cff86ce9b" or "|cffe19292")..self:Text("Priority coverage: ","Prioritás szerinti lefedés: ")..coverage.priorityComplete.."/"..coverage.total.."|r | "..self:Text("All four blessings: ","Mind a négy blessing: ")..coverage.complete.."/"..coverage.total.."\n"..self:Text("Four distinct blessings for everyone when providers permit. Scarcity follows class priority; Greater is the class default. '1 normal' means one individual exception, never spell rank. Hover for its recipient and blessing.","Mindenkinek mind a négy külön blessing, ha van megfelelő provider. Hiánynál classprioritás; Greater a classalap. Az '1 normal' egyetlen egyéni kivétel, nem spell rank. Tooltipben a címzett és a blessing.")}
     if #coverage.missing>0 then args.missing={type="group",inline=true,name=self:Text("Missing assignments","Hiányzó kiosztások"),order=0.2,args={list={type="description",name=table.concat(coverage.missing,"\n"),order=1}}} end
-    local heading={type="group",inline=true,name="",order=1,args={name={type="description",name="Paladin",width=0.8,order=0}}}
+    local heading={type="group",inline=true,name="",order=1,args={name={type="description",name=function() return __m("Paladin") end,width=0.8,order=0}}}
     local short={"War","Rog","Pri","Dru","Pal","Hun","Mag","Wlk","Sha","DK"}
     local present={};for _,r in ipairs(plan.players) do present[self.ppClasses[r.class]]=true end
     for i,name in ipairs(short) do if present[i] then local class;for c,id in pairs(self.ppClasses) do if id==i then class=c end end;local order={};for _,b in ipairs(plan.classPriorities and plan.classPriorities[class] or {}) do order[#order+1]=self.ppBlessings[b] end;heading.args["c"..i]={type="description",name=name,width=0.35,order=i,desc=table.concat(order," -> ")} end end
-    heading.args.aura={type="description",name="Aura",width=0.35,order=11};args.heading=heading
+    heading.args.aura={type="description",name=function() return __m("Aura") end,width=0.35,order=11};args.heading=heading
     for i,p in ipairs(plan.providers) do
         local work=coverage.providers[p.name];local aura=data.auras[p.name] or 0
         local status=work.targets==0 and (aura>0 and self:Text("Aura only","Csak aura") or self:Text("No assignment","Nincs kiosztás")) or work.greater.."G / "..work.normal.."N"

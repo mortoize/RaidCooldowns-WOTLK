@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 local f=CreateFrame("Frame");M.frame=f
 function M:Print(s) DEFAULT_CHAT_FRAME:AddMessage(self.title..": "..tostring(s)) end
@@ -545,17 +546,17 @@ end
 function M:PerformanceCommand()
     local p=self.performance
     if not p then
-        if not debugprofilestop then self:Print("MRC perf: debugprofilestop unavailable.");return false end
+        if not debugprofilestop then self:Print(__m("MRC perf: debugprofilestop unavailable."));return false end
         self.performance={started=GetTime(),rows={},queueHigh=#(self.outbox or {}),maxFrameGap=0,longFrames=0}
         self:Print(self:Text("MRC measurement started. Use /mrc perf again after 30-60 seconds to stop and report.","MRC mérés elindult. 30-60 mp után ismét /mrc perf: leállítás és eredmény."));return true
     end
     self.performance=nil;self.lastPerformance=p;p.elapsed=GetTime()-p.started
-    self:Print(string.format("MRC perf: %.1fs; local inclusive Lua time (ms).",p.elapsed))
-    for _,kind in ipairs({"frame","COMBAT_LOG_EVENT_UNFILTERED","CHAT_MSG_ADDON"}) do local row=p.rows[kind];if row then self:Print(string.format("%s: n=%d total=%.1f max=%.2f >=5ms=%d",kind,row.count,row.total,row.max,row.slow)) end end
-    self:Print(string.format("Frame gap (all addons/render): max=%.1fms >=100ms=%d; MRC queue peak=%d",p.maxFrameGap,p.longFrames,p.queueHigh))
+    self:Print(string.format(__m("MRC perf: %.1fs; local inclusive Lua time (ms)."),p.elapsed))
+    for _,kind in ipairs({"frame","COMBAT_LOG_EVENT_UNFILTERED","CHAT_MSG_ADDON"}) do local row=p.rows[kind];if row then self:Print(string.format(__m("%s: n=%d total=%.1f max=%.2f >=5ms=%d"),kind,row.count,row.total,row.max,row.slow)) end end
+    self:Print(string.format(__m("Frame gap (all addons/render): max=%.1fms >=100ms=%d; MRC queue peak=%d"),p.maxFrameGap,p.longFrames,p.queueHigh))
     local rows={};for kind,row in pairs(p.rows) do if kind:sub(1,6)=="panel:" then rows[#rows+1]={kind=kind,row=row} end end
     table.sort(rows,function(a,b) return a.row.total>b.row.total end)
-    for i=1,math.min(4,#rows) do local r=rows[i];self:Print(string.format("%s: n=%d total=%.1f max=%.2f",r.kind,r.row.count,r.row.total,r.row.max)) end
+    for i=1,math.min(4,#rows) do local r=rows[i];self:Print(string.format(__m("%s: n=%d total=%.1f max=%.2f"),r.kind,r.row.count,r.row.total,r.row.max)) end
     return true
 end
 -- Disabled by default; no profiler clock, logging or saved data until requested.

@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 function M:EnsurePremadePlaces(plan)
     local used={};local pending={}
@@ -152,7 +153,7 @@ function M:ApplyPremadeTemplate(id)
     p.templateSnapshot=self:Copy(t);self.premadeTemplatePending=nil;self:PremadeEdited();return true
 end
 function M:PremadeTemplateOptions()
-    return {type="group",name="Premade",order=1.8,args={editor={type="description",name=" ",width="full",order=1,dialogControl=self:PremadeTemplateControl()}}}
+    return {type="group",name=function() return __m("Premade") end,order=1.8,args={editor={type="description",name=" ",width="full",order=1,dialogControl=self:PremadeTemplateControl()}}}
 end
 
 function M:ShowPremadeDrag(slot)

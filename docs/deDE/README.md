@@ -1,6 +1,6 @@
 # Mortoizes_RaidCooldowns — Deutsch
 
-> Dokumentation des lokalen Entwicklungskandidaten `0.1.7-RC3`. Das veröffentlichte Installationspaket bleibt `0.1.6-RC2`; die hier beschriebenen neuen Sprach- und Hilfefunktionen sind darin noch nicht enthalten.
+> Dokumentation für Version `0.1.7-RC4` (RC-Vorabversion).
 
 - [Installation und Aktualisierungen](installation.md)
 - [Mana-Rotation / LK Öffnung](chapter-1.md)

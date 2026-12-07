@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 
 function M:StopPresentation()
@@ -12,7 +13,7 @@ function M:StartPresentation(mode)
         self:Print(self:Text("Test / Move is available outside combat and active encounters.","Teszt / Mozgatás harcon és aktív encounteren kívül használható."));return false
     end
     if self.StopEncounterTest then self:StopEncounterTest("DBM_DEMO") end
-    if not self:EnsureNativeDBM() then self:Print("DBM-Core required / DBM-Core szükséges");return false end
+    if not self:EnsureNativeDBM() then self:Print(__m("DBM-Core required / DBM-Core szükséges"));return false end
     self:StopPresentation();self:StopNativeTimer()
     local now=GetTime()
     local target=UnitName("player") or "you"

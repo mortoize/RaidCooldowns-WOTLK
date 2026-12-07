@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 function M:PaladinAddonBadge(p)
     if p.addonState=="sample" then return "" end
@@ -63,7 +64,7 @@ function M:PaladinOptions()
     for i,p in ipairs(plan.providers) do local pal=p
         providers.args["p"..i]={type="group",name=p.name,inline=true,order=i,args={
             enabled={type="toggle",name=self:Text("Managed","Kezelt"),order=1,width=0.5,disabled=blocked,get=function() return not d.excluded[pal.name] end,set=function(_,v) d.excluded[pal.name]=not v or nil;changed() end},
-            aura={type="select",name="Aura",order=2,values=function() local v=self:Copy(auraValues);v[0]=self:Text("Automatic: ","Automatikus: ")..self.ppAuras[plan.auras[pal.name] or 0];return v end,disabled=function() return blocked() or pal.role=="PROT" or pal.role=="HEAL" end,
+            aura={type="select",name=function() return __m("Aura") end,order=2,values=function() local v=self:Copy(auraValues);v[0]=self:Text("Automatic: ","Automatikus: ")..self.ppAuras[plan.auras[pal.name] or 0];return v end,disabled=function() return blocked() or pal.role=="PROT" or pal.role=="HEAL" end,
                 get=function() return (pal.role=="PROT" or pal.role=="HEAL") and 1 or d.auras[scope] and d.auras[scope][pal.name] or 0 end,
                 set=function(_,v) d.auras[scope]=d.auras[scope] or {};d.auras[scope][pal.name]=v~=0 and v or nil;changed() end},
             info={type="description",order=3,name=self:PaladinAddonBadge(p).."\n"..self:PaladinAddonDescription(p).."\n"..(p.reported and (self.ppAuras[plan.auras[p.name] or 0].." | "..self:Text("PallyPower: ","PallyPower: ")..(self.ppAuras[self:PaladinMatrixData(plan).auras[p.name] or 0] or "?")) or self:PaladinCapabilityNote(p))}
@@ -153,7 +154,7 @@ function M:PaladinOptions()
     if GetNumRaidMembers()==0 then summary=GetNumPartyMembers and GetNumPartyMembers()>0 and "PARTY" or "SOLO" end
     if self.raidSetup then summary=self:GroupRosterLabel()..": "..self.raidSetup.size end
     for _,tab in ipairs({matrix,classes,basic,providers,coverage}) do tab.args.rosterStatus={type="description",order=-10,name=summary.." | "..#plan.players..self:Text(" players, "," játékos, ")..#plan.providers.." paladin"} end
-    return {type="group",name="PallyPower",order=3.5,childGroups="tab",args={matrix=matrix,classes=classes,settings={type="group",name=self:Text("Planning","Tervezés"),order=20,childGroups="tab",args=args}}}
+    return {type="group",name=function() return __m("PallyPower") end,order=3.5,childGroups="tab",args={matrix=matrix,classes=classes,settings={type="group",name=self:Text("Planning","Tervezés"),order=20,childGroups="tab",args=args}}}
 end
 
 function M:OpenPaladinWindow()

@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 -- Original 3.3.5 instance capacities. Never changes game difficulty.
 M.premadeCapacities={ICC={10,25},RS={10,25},NAXX={10,25},OS={10,25},EOE={10,25},ULDUAR={10,25},TOC={10,25},ONY={10,25},VOA={10,25},
@@ -93,13 +94,13 @@ end
 function M:RefreshPremadeEditor()
     local f=self.premadeFrame;if not f or not f:IsShown()then return end
     local p=self:PremadeDraft();if self:RefreshPremadeRoles(p)then self.premadeDraftDirty=true end;local raid=self.navigationRaids[p.raid]
-    f.raidSummary:SetText((raid and raid.name or p.raid).." | "..p.size..self:Text(" players"," fő").." "..self:PremadeTemplateModeText(p).." | "..(p.tanks or 0).." Tank / "..(p.healers or 0).." Healer")
+    f.raidSummary:SetText((raid and raid.name or p.raid).." | "..p.size..self:Text(" players"," fő").." "..self:PremadeTemplateModeText(p).." | "..(p.tanks or 0)..__m(" Tank / ")..(p.healers or 0)..__m(" Healer"))
     if f.templatePicker then
         local list,order=self:PremadeTemplateChoices();local selected=self:PremadeSelectedTemplate();local template=self:PremadeTemplates()[selected]
         f.templatePicker:SetList(list,order);f.templatePicker:SetValue(selected)
         if not list[selected]then f.templatePicker:SetText(self:Text("Choose template...","Template választása..."))end
         if self:ValidPremadeTemplate(template)then
-            f.applyTemplate:Enable();f.templateSummary:SetText(template.size.." | "..template.tanks.." Tank / "..template.healers.." Healer / "..(template.size-template.tanks-template.healers).." DPS")
+            f.applyTemplate:Enable();f.templateSummary:SetText(template.size.." | "..template.tanks..__m(" Tank / ")..template.healers..__m(" Healer / ")..(template.size-template.tanks-template.healers)..__m(" DPS"))
             self:EditorTip(f.templatePicker.frame,template.name.."\n"..self:Text("Selection applies raid, capacity and role targets. Existing raid places are retained.","A választás átveszi a raidet, létszámot és szerepcélokat. A meglévő raidhelyek megmaradnak."))
         else f.applyTemplate:Disable();f.templateSummary:SetText(self:Text("Plan values are retained.","A terv értékei megmaradtak."))end
     end
@@ -111,17 +112,17 @@ function M:RefreshPremadeEditor()
         b.main:SetText(M:PremadeColoredName(g.mainName,g.class or g.characters[1]and g.characters[1].class));b.detail:SetText(#g.characters..M:Text(" characters"," karakter")..(g.unresolved and " [?]"or ""));b.flag:SetText(slotFor(p,g.key)and M:Text("In raid","Raidben")or "")
         M:EditorSelectedRow(b,f.mainKey==g.key);b:SetScript("OnClick",function()M:SelectPremadeMain(g.key)end);M:EditorTip(b,g.mainName)
     end)
-    f.mainState:SetText(#self:GRMPremadeCandidates()==0 and(self.premadeCandidateError or "GRM: nincs elérhető MAIN")or(#matches==0 and self:Text("No matches","Nincs találat")or #matches.." MAIN"))
+    f.mainState:SetText(#self:GRMPremadeCandidates()==0 and(self.premadeCandidateError or __m("GRM: nincs elérhető MAIN"))or(#matches==0 and self:Text("No matches","Nincs találat")or #matches..__m(" MAIN")))
     local g=self:PremadeGroup(f.mainKey);local s=g and slotFor(p,g.key);local pending=f.pending or {}
-    f.mainTitle:SetText("MAIN: "..(g and self:PremadeColoredName(g.mainName,g.class or g.characters[1]and g.characters[1].class)or "-"));f.inRaid:SetText(s and M:Text("In raid: ","Raidben: ")..s.characterName or M:Text("Choose a MAIN, then a character.","Válassz MAIN-t, majd karaktert."))
+    f.mainTitle:SetText(__m("MAIN: ")..(g and self:PremadeColoredName(g.mainName,g.class or g.characters[1]and g.characters[1].class)or "-"));f.inRaid:SetText(s and M:Text("In raid: ","Raidben: ")..s.characterName or M:Text("Choose a MAIN, then a character.","Válassz MAIN-t, majd karaktert."))
     self:EditorRows(f.characters,self:PremadeViewCharacters(g,f.role,f.query),function(row,c)
         row:SetText("");if not row.heading then
             row.heading=M:EditorLabel(row,"",0,2,180);row.class=M:EditorLabel(row,"",0,19,180,10);row.online=M:EditorLabel(row,"",205,2,76,10);row.builds={}
             for n=1,2 do local b=M:EditorListRow(row,0,38+(n-1)*44,280,42);b.spec=M:EditorLabel(b,"",6,3,160);b.build=M:EditorLabel(b,"",6,22,170,10);b.gs=M:EditorLabel(b,"",190,14,48);b.gls=M:EditorLabel(b,"",241,14,48);row.builds[n]=b end
         end
-        row.heading:SetText(M:PremadeColoredName(c.name,c.class));row.class:SetText(M:PremadeColoredName(M:PremadeClassName(c.class),c.class));row.online:SetText(c.online and "|cff86ce9bOnline|r"or "Offline")
+        row.heading:SetText(M:PremadeColoredName(c.name,c.class));row.class:SetText(M:PremadeColoredName(M:PremadeClassName(c.class),c.class));row.online:SetText(c.online and __m("|cff86ce9bOnline|r")or __m("Offline"))
         for n,b in ipairs(row.builds)do local build=n;local spec=c.specs[n];local metric=c.metrics[n]
-            b.spec:SetText(M:PremadeDisplaySpec(c.class,spec));local role=M:PremadeBuildRole(c,n);b.build:SetText("Build "..n.." | "..(role or "Role ?"));b.gs:SetText(tostring(c.scores[n]or "?"));b.gls:SetText(M:PremadeMetricDisplay(metric))
+            b.spec:SetText(M:PremadeDisplaySpec(c.class,spec));local role=M:PremadeBuildRole(c,n);b.build:SetText(__m("Build ")..n.." | "..(role or __m("Role ?")));b.gs:SetText(tostring(c.scores[n]or "?"));b.gls:SetText(M:PremadeMetricDisplay(metric))
             M:EditorSelectedRow(b,pending.characterKey==c.key and pending.build==n)
             M:EditorTip(b,function()return M:PremadeMetricText({mainName=g.mainName,characterName=c.name,characterKey=c.key,build=build})end)
             b:SetScript("OnClick",function()pending.mainKey=g.key;pending.characterKey=c.key;pending.build=build;pending.plannedSpec=M:PremadeDefaultSpec(c,build);local choice,role=M:PremadeSpecChoice(c.class,pending.plannedSpec);pending.role=role;pending.roleManual=nil;pending.roleUncertain=nil;if pending.role~="TANK"then pending.mainTank=false end;f.pending=pending;M:RefreshPremadeEditor()end)
@@ -139,11 +140,11 @@ function M:RefreshPremadeEditor()
     f.apply:SetText(s and self:Text("Replace brought character","Hozott karakter cseréje")or self:Text("Add brought character","Hozott karakter felvétele"));if c and pending.plannedSpec then f.apply:Enable()else f.apply:Disable()end
     self:EnsurePremadePlaces(p)
     local grouped={};local groupCounts={};local counts=self:PremadeCounts(p);for _,slot in ipairs(p.slots)do local n=slot.group;grouped[n]=grouped[n]or {};grouped[n][(slot.position-1)%5+1]=slot;groupCounts[n]=(groupCounts[n]or 0)+1 end
-    f.summary:SetText(#p.slots.." / "..p.size.." MAIN   Tank: "..counts.TANK.."/"..(p.tanks or "?").." - Healer: "..counts.HEAL.."/"..(p.healers or "?").." - DPS: "..counts.DPS.."\nMelee DPS: "..counts.MELEE.."   Ranged DPS: "..counts.RANGED..(counts.ROLE_UNKNOWN>0 and "   Role ?: "..counts.ROLE_UNKNOWN or "")..(counts.UNKNOWN>0 and "   DPS ?: "..counts.UNKNOWN or ""))
+    f.summary:SetText(#p.slots.." / "..p.size..__m(" MAIN   Tank: ")..counts.TANK.."/"..(p.tanks or "?")..__m(" - Healer: ")..counts.HEAL.."/"..(p.healers or "?")..__m(" - DPS: ")..counts.DPS..__m("\nMelee DPS: ")..counts.MELEE..__m("   Ranged DPS: ")..counts.RANGED..(counts.ROLE_UNKNOWN>0 and __m("   Role ?: ")..counts.ROLE_UNKNOWN or "")..(counts.UNKNOWN>0 and __m("   DPS ?: ")..counts.UNKNOWN or ""))
     local groups=math.ceil(p.size/5);local rh=f.groupHeight
     for n=1,8 do local card=f.groupCards[n];if n<=groups then
-        card:Show();card.title:SetText("Group "..n);card.count:SetText((groupCounts[n]or 0).."/5")
-        for j,row in ipairs(card.rows)do local slot=grouped[n]and grouped[n][j];row.slot=slot;row.name:SetText(slot and((slot.leader and "|cffd7b56dRL|r "or "")..(slot.lootMaster and "|cffd7b56dLM|r "or "")..M:PremadeColoredName(slot.characterName,slot.class))or((n-1)*5+j)..self:Text(". empty place",". szabad hely"));row.role:SetText(slot and(slot.roleUncertain and "?"or({TANK="T",HEAL="H",DPS="D"})[slot.role])or "");self:EditorSelectedRow(row,slot and slot.id==self.premadeSelected)
+        card:Show();card.title:SetText(__m("Group ")..n);card.count:SetText((groupCounts[n]or 0).."/5")
+        for j,row in ipairs(card.rows)do local slot=grouped[n]and grouped[n][j];row.slot=slot;row.name:SetText(slot and((slot.leader and __m("|cffd7b56dRL|r ")or "")..(slot.lootMaster and __m("|cffd7b56dLM|r ")or "")..M:PremadeColoredName(slot.characterName,slot.class))or((n-1)*5+j)..self:Text(". empty place",". szabad hely"));row.role:SetText(slot and(slot.roleUncertain and "?"or({TANK="T",HEAL="H",DPS="D"})[slot.role])or "");self:EditorSelectedRow(row,slot and slot.id==self.premadeSelected)
             row.spec:SetText(slot and M:PremadeShortSpec(slot)or "");row.name:SetWidth(slot and 92 or 135)
             for _,b in ipairs({row.assist,row.remove})do self:Visible(b,slot~=nil)end;self:Visible(row.mt,slot and slot.role=="TANK")
             if slot then self:EditorSelectedRow(row.assist,slot.assist);self:EditorSelectedRow(row.mt,slot.mainTank);M:EditorTip(row,function()local choice=M:PremadeSpecChoice(slot.class,slot.plannedSpec);return M:PremadeMetricText(slot).."\nRaid spec: "..(choice and choice.text or M:PremadeDisplaySpec(slot.class,M:PremadePlannedSpec(slot))).."\nGroup "..n.."\n"..M:PremadeFlagText(slot) end)end
@@ -216,7 +217,7 @@ function M:RefreshPremadeGroups()
     f.start:SetText(session and self:Text("Stop invitations","Meghívás leállítása")or self:Text("Start saved Premade","Mentett Premade indítása"))
     f.mode:SetText(session and self:Text("Active invitations: saved plan snapshot","Aktív meghívás: mentett terv alapján")or self:Text("Draft: save before starting invitations","Vázlat: meghívás előtt mentsd el"))
     local selected,joined=nil,0;local grouped={};for _,slot in ipairs(p.slots)do grouped[slot.group]=grouped[slot.group]or {};table.insert(grouped[slot.group],slot);if slot.id==f.selected then selected=slot end;if session and session.states[slot.id]=="GROUP_CONFIRMED"then joined=joined+1 end end
-    f.progress:SetText(session and(joined.." / "..#p.slots..self:Text(" Group confirmed"," Group visszaigazolva"))or(#p.slots.." / "..p.size.." MAIN"))
+    f.progress:SetText(session and(joined.." / "..#p.slots..self:Text(" Group confirmed"," Group visszaigazolva"))or(#p.slots.." / "..p.size..__m(" MAIN")))
     for n,card in ipairs(f.cards)do
         if n<=groups then
             card:ClearAllPoints();card:SetPoint("TOPLEFT",f.scroll.content,"TOPLEFT",((n-1)%columns)*(width+8),-math.floor((n-1)/columns)*278);card:SetSize(width,268);card.title:SetWidth(width-20);card:Show()
@@ -229,7 +230,7 @@ function M:RefreshPremadeGroups()
         else card:Hide()end
     end
     local height=math.ceil(groups/columns)*278;f.scroll.content:SetHeight(math.max(height,f.scroll:GetHeight()));f.scroll.maximum=math.max(0,height-f.scroll:GetHeight());f.scroll.slider:SetMinMaxValues(0,f.scroll.maximum);self:Visible(f.scroll.slider,f.scroll.maximum>0)
-    f.selectedLabel:SetText(selected and("MAIN: "..selected.mainName.."  |  "..selected.characterName.."  |  Group "..selected.group)or self:Text("Choose a raid place","Válassz raidhelyet"))
+    f.selectedLabel:SetText(selected and(__m("MAIN: ")..selected.mainName.."  |  "..selected.characterName..__m("  |  Group ")..selected.group)or self:Text("Choose a raid place","Válassz raidhelyet"))
     if session or not selected then f.group:Disable()else f.group:Enable()end
 end
 function M:OpenPremadeGroups()

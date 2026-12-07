@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 function M:LoadOptionDraft()
     local p=self.db.profiles[self.db.selected]
@@ -107,7 +108,7 @@ function M:InstallOptions()
             skip={type="execute",hidden=hideLiveControls,name=M:Text("Skip","Kihagyás"),order=7,disabled=function() return control() or not M.active or not M.optionTaskId or M.preview~=nil end,func=function() M:TaskAction("skip",M.optionTaskId) end}}}
         local raid=M:RaidAbilityOptions()
         local history={type="group",name=M:Text("Pulls / Export","Pullok / Export"),order=4,args={
-            pull={type="select",name="Pull",order=1,values=function() local t={} for i,h in ipairs(M.history) do t[i]=i.." / "..h.boss.." / "..h.result end return t end,get=function() return M.historyIndex or 1 end,set=function(_,v) M.historyIndex=v end},
+            pull={type="select",name=function() return __m("Pull") end,order=1,values=function() local t={} for i,h in ipairs(M.history) do t[i]=i.." / "..h.boss.." / "..h.result end return t end,get=function() return M.historyIndex or 1 end,set=function(_,v) M.historyIndex=v end},
             summary={type="description",name=function() return M:HistoryOptionsText() end,order=2,fontSize="medium"},
             export={type="input",name=M:Text("Copy export (Ctrl+A / Ctrl+C)","Export másolása (Ctrl+A / Ctrl+C)"),order=3,width="full",multiline=12,get=function() return M:ExportLatest() end,set=function() end}}}
         local display={type="group",name=M:Text("DBM / Display","DBM / Megjelenítés"),order=5,args={

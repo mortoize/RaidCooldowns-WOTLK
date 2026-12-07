@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 local function toolIcon(key)return "Interface\\AddOns\\Mortoizes_RaidCooldowns\\Media\\Tools\\"..key..".tga"end
 function M:ToggleRaidToolsPanel(key)
@@ -69,16 +70,16 @@ function M:RaidToolsOptions()
     toggle("enabled",1,"Show raid tools","Eszközsor megjelenítése");range("scale",2,self:Text("Scale","Méretarány"),.5,1.5,.05)
     range("rows",2.5,self:Text("Toolbar rows","Eszközsor sorainak száma"),1,3,1)
     args.move={type="execute",name=self:Text("ElvUI mover","ElvUI mozgató"),order=3,func=function()M:MovePanel("tools")end};args.center={type="execute",name=self:Text("Center horizontally","Vízszintesen középre"),order=4,func=function()M:CenterPanel("tools")end}
-    args.pull={type="header",name="Pull",order=5}
+    args.pull={type="header",name=function() return __m("Pull") end,order=5}
     range("pullLeft",6,self:Text("Left: seconds","Bal: másodperc"),0,120,1);range("pullRight",7,self:Text("Right: seconds","Jobb: másodperc"),0,120,1);range("pullMiddle",8,self:Text("Middle: seconds","Középső: másodperc"),0,120,1)
     args.note={type="description",order=9,name=self:Text("0 = Pull now, 1-2 = short pull for addon users. 3-120 uses native DBM. Stop is a separate button. Native DBM rights and restrictions apply.","0 = Pull now, 1-2 = rövid pull az addon használóinak. 3-120 natív DBM. Külön Stop gomb. A natív DBM jogosultságai és korlátai érvényesek.")}
     range("breakMinutes",10,self:Text("Break: minutes","Szünet: perc"),1,60,1);range("countdown",11,self:Text("Short pull countdown","Rövid pull visszaszámlálás"),0,5,1);range("finalSound",12,self:Text("Short pull final sound (0: silent)","Rövid pull végső hang (0: néma)"),0,3,1)
     toggle("chat",13,"Short pull / Pull now chat","Rövid pull / Pull now chat")
-    local sections={layout={type="group",inline=true,name=self:Text("Layout","Elrendezés"),order=1,args={}},pull={type="group",inline=true,name="Pull",order=2,args={}},pause={type="group",inline=true,name=self:Text("Break","Szünet"),order=3,args={}}}
+    local sections={layout={type="group",inline=true,name=self:Text("Layout","Elrendezés"),order=1,args={}},pull={type="group",inline=true,name=function() return __m("Pull") end,order=2,args={}},pause={type="group",inline=true,name=self:Text("Break","Szünet"),order=3,args={}}}
     for _,key in ipairs({"enabled","scale","rows","move","center"})do sections.layout.args[key]=args[key]end
     for _,key in ipairs({"pullLeft","pullRight","pullMiddle","countdown","finalSound","chat","note"})do sections.pull.args[key]=args[key]end
     sections.pause.args.breakMinutes=args.breakMinutes
-    return {type="group",name="Raid Tools",order=3.05,args=sections}
+    return {type="group",name=function() return __m("Raid Tools") end,order=3.05,args=sections}
 end
 
 function M:LayoutRaidTools(f,rows)
@@ -98,5 +99,5 @@ function M:BuffWatchOptions()
     args.watchColumns={type="select",name=M:Text("Tables","Táblák"),order=3,values={[1]="1",[2]="2"},get=function()return M:RaidToolsSettings().watchColumns or 1 end,set=function(_,v)M:RaidToolsSettings().watchColumns=v;changed()end}
     args.gap={type="range",name=M:Text("Gap below toolbar","Térköz az eszközsor alatt"),min=0,max=20,step=1,order=4,get=function()return M:RaidToolsSettings().gap end,set=function(_,v)M:RaidToolsSettings().gap=v;changed()end}
     args.note={type="description",order=5,name=M:Text("Ready Check and manual button only; Pull never opens this panel. Shares the Raid Tools mover.","Ready Checkre vagy kézzel nyílik; Pullra soha. A Raid Tools mozgatóját követi.")}
-    return {type="group",name="Buff Watch",order=3.06,args={watch={type="group",inline=true,name="Buff Watch",order=1,args=args}}}
+    return {type="group",name=function() return __m("Buff Watch") end,order=3.06,args={watch={type="group",inline=true,name=function() return __m("Buff Watch") end,order=1,args=args}}}
 end

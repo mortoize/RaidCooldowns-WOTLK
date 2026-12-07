@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 -- Assignment visuals; protected click preparation lives in PersonalCasting.lua.
 function M:PersonalSettings()
@@ -223,7 +224,7 @@ function M:UpdatePersonalActions()
         end
         b.row=row;local _,_,icon=GetSpellInfo(row.cast);b.icon:SetTexture(icon or "Interface\\Icons\\INV_Misc_QuestionMark");b.icon:SetSize(d.size,d.size)
         b.icon:SetDesaturated(not row.readyNow);b.icon:SetAlpha(row.readyNow and 1 or .35)
-        b.label:SetWidth(d.targetWidth);b.label:SetText((row.phase and (row.phase=="pull" and "Pull: " or "In Combat: ") or "")..row.target);b.label:SetAlpha(row.readyNow and 1 or .55)
+        b.label:SetWidth(d.targetWidth);b.label:SetText((row.phase and (row.phase=="pull" and __m("Pull: ") or __m("In Combat: ")) or "")..row.target);b.label:SetAlpha(row.readyNow and 1 or .55)
         b:SetSize(cell,d.size);b:ClearAllPoints();b:SetPoint(anchor,f,anchor,left+((i-1)%d.columns)*(cell+d.horizontalGap),(up and 1 or -1)*(edge+math.floor((i-1)/d.columns)*(d.size+d.verticalGap)));b:Show()
         b.slotKey=row.family..":"..(row.phase or "");b.slotVisible=true
         if self.PreparePersonalClick then self:PreparePersonalClick(b,row) end

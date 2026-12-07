@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 local defaults={LeftButton="composition",RightButton="options",MiddleButton="buffs",ShiftLeftButton="visual",ShiftRightButton="command",CtrlLeftButton="personal",CtrlRightButton="movers",AltLeftButton="options",ShiftMiddleButton="paladins",CtrlMiddleButton="invites",AltRightButton="premade",AltMiddleButton="options"}
 local keys={"LeftButton","RightButton","MiddleButton","ShiftLeftButton","ShiftRightButton","CtrlLeftButton","CtrlRightButton","AltLeftButton","ShiftMiddleButton","CtrlMiddleButton","AltRightButton","AltMiddleButton"}
@@ -23,7 +24,7 @@ function M:LauncherBindings()
     local labels=self:LauncherActions();for k,v in pairs(defaults)do if not labels[d.bindings[k]]then d.bindings[k]=v end end;return d.bindings
 end
 function M:CompositionLauncherTooltip(t)
-    t:SetText("|cff76b8e7Mortoize's|r |cffd7b56dRaid Cooldowns|r v"..self.version,215/255,181/255,109/255)
+    t:SetText(__m("|cff76b8e7Mortoize's|r |cffd7b56dRaid Cooldowns|r v")..self.version,215/255,181/255,109/255)
     local labels=self:LauncherActions();local bindings=self:LauncherBindings()
     for _,key in ipairs(keys)do t:AddLine(self:LauncherBindingLabel(key).." · "..labels[bindings[key]],.85,.85,.85)end
     if self.compositionMinimap and self.compositionMinimap:GetParent()==Minimap then t:AddLine(self:Text("Drag to move the icon","Húzás: ikon mozgatása"),118/255,184/255,231/255)end
@@ -74,5 +75,5 @@ function M:LauncherOptions(order)
     args.minimap={type="toggle",name=self:Text("Minimap icon","Minimap gomb"),order=0,get=function()return M:CompositionSettings().minimapIcon end,set=function(_,v)M:CompositionSettings().minimapIcon=v;M:UpdateCompositionMinimap()end}
     args.resetMinimap={type="execute",name=self:Text("Reset minimap icon","Minimap gomb visszaállítása"),order=13,func=function()M:CompositionSettings().minimapAngle=195;M:PlaceCompositionMinimap()end}
     args.resetBindings={type="execute",name=self:Text("Restore recommended mouse bindings","Ajánlott egérkötések visszaállítása"),order=14,confirm=true,func=function()local d=M:CompositionSettings();d.bindings=M:Copy(defaults);d.launcherBindingsVersion=2;M:Dirty()end}
-    return {type="group",name="Minimap",order=order,args=args}
+    return {type="group",name=function() return __m("Minimap") end,order=order,args=args}
 end

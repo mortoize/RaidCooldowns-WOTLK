@@ -1,3 +1,4 @@
+local function __m(value)local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 -- Original 3.3.5 item/spell identities: Development/CONSUMABLE_REFERENCE.json.
 M.consumableItems={
@@ -71,12 +72,12 @@ function M:BuffConsumableEntries(entries,me,food,flasks,battle,guardian)
         end
         entries[#entries+1]=entry
     end
-    if not d.hidden.food then add("food","foodItem","Well Fed",food) end
+    if not d.hidden.food then add("food","foodItem",__m("Well Fed"),food) end
     if not d.hidden.flask then
         if d.elixirMode=="pair" then
             local function accepted(ids) local a={};for _,id in ipairs(ids) do a[#a+1]=id end;for _,id in ipairs(flasks) do a[#a+1]=id end;return a end
-            add("battle","battleItem","Battle elixir",accepted(battle));add("guardian","guardianItem","Guardian elixir",accepted(guardian))
-        else add("flask","flaskItem","Flask / elixirs",flasks) end
+            add("battle","battleItem",__m("Battle elixir"),accepted(battle));add("guardian","guardianItem",__m("Guardian elixir"),accepted(guardian))
+        else add("flask","flaskItem",__m("Flask / elixirs"),flasks) end
     end
     if not d.hidden.potion then
         local combat,prepot=self:ConsumableItem("potionItem",me),self:ConsumableItem("prepotItem",me)

@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local addon,V=...
 local M=MortoizesRaidCooldowns
 M.visualPlan=V;V.addon=addon;V.maps={};V.version=1
@@ -52,7 +53,7 @@ function V:ShowViewer(preview)
     self.editorMode=false;self.frame:SetSize(650,465);self.frame.canvas:Show()
     if self.frame.search then self.frame.search:Hide();self.frame.current:Hide();self.frame.compact:Hide()end
     if not preview and self.shared then self.showShared=true end
-    local p=self:SelectedPlan();self:Render(self.frame.canvas,p,false);self.frame.header:SetText("Visual Plan - "..(p and p.name or ""));M:ShowToolWindow(self.frame);M:RegisterPanelPosition(self.frame,"visual")
+    local p=self:SelectedPlan();self:Render(self.frame.canvas,p,false);self.frame.header:SetText(__m("Visual Plan - ")..(p and p.name or ""));M:ShowToolWindow(self.frame);M:RegisterPanelPosition(self.frame,"visual")
 end
 function V:CreateViewer()
     local f=M:CreateReadOnlyWindow("MRC_VisualPlan","Visual Plan",650,465);self.frame=f;f:SetPoint("CENTER",UIParent,"CENTER",0,0)

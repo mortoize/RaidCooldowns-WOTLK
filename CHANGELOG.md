@@ -1,4 +1,33 @@
+## 0.1.7-RC3 — local locale display fix
+
+## 0.1.7-RC4 — 2026-12-07
+
+Documentation and localization RC for original WoW 3.3.5a.
+
+- Ten selectable UI/help languages: enUS, deDE, frFR, esES, esMX, ruRU, koKR, zhCN, zhTW and huHU; enGB uses enUS. New installations follow the client language and manual choices persist.
+- Complete Markdown manuals and chapter-based help inside the native ElvUI /ec tree, with a language selector and cross-chapter search.
+- Language names follow the selected UI language and include stable locale codes. This avoids foreign-script-only labels in the selector.
+- Addon identities remain unchanged in every language. Hungarian retains English WoW names and established game terminology.
+- Buy Me a Coffee support link in the documentation and generated in-game guide: https://buymeacoffee.com/mortoize.
+- Existing character/guild data, native client locale, user font settings and integration ownership are preserved. No new automatic financial action is introduced.
+
+This remains an RC prerelease. Additional language catalogs contain machine translation and welcome native-speaker review. Asian-language content requires appropriate font coverage; readable language labels alone do not provide CJK/Hangul glyphs. Native renderer/combat/server acceptance is separate from offline CI. Close WoW, back up your own SavedVariables, install every addon folder from the ZIP, and restart the entire client. Do not copy someone else's WTF files.
+
+
+Language names follow the selected UI language and include ASCII locale IDs. Addon names and colored version headers retain their original English identity in every locale. No font/profile, GetLocale, protocol or SavedVariables change.
+
+## 0.1.7-RC2 — local documentation packaging
+
+Bundle all public root Markdown referenced by the manual. Repository source/license links remain usable from the installer. Previous unpublished candidate archives are retained. Runtime behavior is unchanged.
+
 # Changelog
+
+## 0.1.7-RC1 — local, unpublished
+
+- Added all original WotLK client locales plus Hungarian, automatic client matching and manual selection.
+- Added complete multilingual Markdown guides and EC chapter/search readers.
+- Kept native data, player text, original dependencies and English WoW terminology in Hungarian.
+- Offline verification and local packages only; no GitHub publication or live deployment.
 
 ## 0.1.6-RC2 — 2026-12-06
 
@@ -267,7 +296,7 @@ Each numbered provider now has a separate single-line FontString and explicit ve
 - Added per-caster Pull tank selection for MD and Tricks in the RL plan and encounter configuration; Auto remains assigned main tank. MD keeps its selected tank on repeated casts, and Tricks In Combat remains independent.
 - Added validated per-caster opening target policy, retaining unavailable/ambiguous target rows so their selectors can be repaired. Preserved RL/assist and sample-isolation gates.
 - Rendered rotations as numbered explicit provider lines without automatic name splitting; grow the provider column for long names/profile fonts and keep adaptive row height.
-- [Release notes and verification (Hungarian)](Development/RELEASE_0.1.0-beta67_HU.md)
+- Release notes and verification (Hungarian) (`Development/RELEASE_0.1.0-beta67_HU.md`, local historical reference)
 
 ## 2026-11-27 — 0.1.0-beta66
 
@@ -276,7 +305,7 @@ Each numbered provider now has a separate single-line FontString and explicit ve
 - Split MD/Tricks into independent caster rows and removed forced Tricks staggering. All openings use MT, MD stays MT; each rogue has a separate In Combat Auto/manual choice and synchronized policy.
 - Enforced silent starts for every scheduled call, with configured final audio and end countdown. Buff refresh windows start visual timers; Horn and other buff calls wait until actual absence.
 - Used native silent test buttons for notification/transfer/buff/encounter/demo launches; kept native ElvUI appearance, global DBM sound and native pull behavior.
-- [Release notes and verification (Hungarian)](Development/RELEASE_0.1.0-beta66_HU.md)
+- Release notes and verification (Hungarian) (`Development/RELEASE_0.1.0-beta66_HU.md`, local historical reference)
 
 ## 2026-11-27 — 0.1.0-beta65
 
@@ -284,7 +313,7 @@ Each numbered provider now has a separate single-line FontString and explicit ve
 - Reduced the RL summary to single-line rows with targets and tooltip detail; omit unavailable providers/alternatives, duplicate boss/support transfers and idle manual defense catalogue entries.
 - Enforced assigned main tank for every MD and opening Tricks; retained later Tricks DPS choices and ignored incompatible saved overrides without deleting them.
 - Fixed the notification slider crash by passing numeric bounds to the shared AceGUI Slider. Reproduced the old failure using the installed MerfinPlus Slider and actual ElvUI dialog.
-- [Release notes and verification (Hungarian)](Development/RELEASE_0.1.0-beta65_HU.md)
+- Release notes and verification (Hungarian) (`Development/RELEASE_0.1.0-beta65_HU.md`, local historical reference)
 
 ## 2026-11-27 — 0.1.0-beta64
 
@@ -293,14 +322,14 @@ Each numbered provider now has a separate single-line FontString and explicit ve
 - Display Divine Sacrifice as the cast action while preserving Divine Guardian talent/effect validation.
 - Applied contextual notification defaults: quiet routine/RL calls, appropriate defensive/danger/recovery/resource audio and timed countdowns. Preserved manual overrides.
 - Changed the spoken countdown to a native whole-second slider and audited numeric controls.
-- [Release notes and verification (Hungarian)](Development/RELEASE_0.1.0-beta64_HU.md)
+- Release notes and verification (Hungarian) (`Development/RELEASE_0.1.0-beta64_HU.md`, local historical reference)
 
 ## 2026-11-27 — 0.1.0-beta63
 
 - Replaced the composition text dump with native ElvUI categorized icon cards, coverage counts, provider details and search; refreshed the floating panel.
 - Corrected native PallyPower normal-zero inheritance in the editor and preservation when switching one recipient Off. Class cells show normal exceptions, with actual missing coverage and aura-only workload labels.
 - Replaced the call dropdown with a native tree and added a complete local DBM preview sequence, immediate reactive test and stop controls.
-- [Release notes and screenshot regressions (Hungarian)](Development/RELEASE_0.1.0-beta63_HU.md)
+- Release notes and screenshot regressions (Hungarian) (`Development/RELEASE_0.1.0-beta63_HU.md`, local historical reference)
 
 ## 2026-11-27 — 0.1.0-beta62
 
@@ -308,34 +337,34 @@ Each numbered provider now has a separate single-line FontString and explicit ve
 - Added per-call notification channels and inheritance; own calls stay required, other/RL calls can be disabled. Fixed DBM capacity, retry, simultaneous call and submission paths.
 - Added the 60-effect composition display with existing abilities and the read-only boss RL summary.
 - Unified native ElvUI styling, EC tree navigation and searchable independent HU/EN help.
-- [Release notes and verification (Hungarian)](Development/RELEASE_0.1.0-beta62_HU.md)
+- Release notes and verification (Hungarian) (`Development/RELEASE_0.1.0-beta62_HU.md`, local historical reference)
 
 ## 2026-11-25 — 0.1.0-beta61
 
 - Fixed boss panel visibility for five-player groups and late instance identification.
 - Fixed observer cooldowns and added out-of-combat raid status reports for visible panels. Group members can inspect abilities and their recovery time. The party leader or raid leader and assistants can request a cast.
 - Grouped panel settings in ElvUI and added a class filter to the ability list.
-- [Hungarian release notes](Development/RELEASE_0.1.0-beta61_HU.md)
+- Hungarian release notes (`Development/RELEASE_0.1.0-beta61_HU.md`, local historical reference)
 
 ## 2026-11-25 — 0.1.0-beta60
 
 - Enabled general transfers, tank and mana support, and combat resurrection on party and raid trash and bosses, including normal dungeons and instances without a loaded encounter module.
 - Fixed external Lay on Hands being skipped when a tank remained below the health threshold after using its personal defenses.
 - Added independent five-client coverage for the local DBM warnings, target selection, cooldowns and party state traffic.
-- [Hungarian release notes](Development/RELEASE_0.1.0-beta60_HU.md)
+- Hungarian release notes (`Development/RELEASE_0.1.0-beta60_HU.md`, local historical reference)
 
 ## 2026-11-25 — 0.1.0-beta59
 
 - Protected the last Sanctuary assignment on each Protection paladin. Automatic planning prefers the tank's own Greater Sanctuary. Players can transfer responsibility to another capable paladin.
 - Fixed party main-tank and late role detection, party writers interrupting one another, and recognition of the native four-blessing capability report.
-- [Release notes and five-player validation (Hungarian)](Development/RELEASE_0.1.0-beta59_HU.md)
+- Release notes and five-player validation (Hungarian) (`Development/RELEASE_0.1.0-beta59_HU.md`, local historical reference)
 
 ## 2026-11-25 — 0.1.0-beta58
 
 - Moved 23 raid catalogs and 16 WotLK dungeons into separately loadable addon folders. Each heroic dungeon includes one event-driven assignment.
 - Added shared party and raid-assistant editing and solo/party blessing planning. Each client displays its assignments through its local DBM.
 - Fixed shared general assignments for city raids and for parties with a disabled dungeon module. Added regression coverage for both paths.
-- [Release notes and tested coverage (Hungarian)](Development/RELEASE_0.1.0-beta58_HU.md)
+- Release notes and tested coverage (Hungarian) (`Development/RELEASE_0.1.0-beta58_HU.md`, local historical reference)
 
 ## 2026-11-24 — Development source migration
 

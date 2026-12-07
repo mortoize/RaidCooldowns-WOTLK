@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 local families={"DSAC","HW","HERO","AM","PS","HOSAC","GS","HOP","HOF","INN","MT","LOH","ES","FW","TREMOR","DISP","MANASPRING","BATTLESHOUT","MD","TOT","HYST","COMMANDSHOUT","MOB","REBIRTH","SOULSTONE","ANKH","HOH","SF","PLEA","TORRENT"}
 local personal={};for f,a in pairs(M.abilities) do if a.personal then personal[#personal+1]=f end end;table.sort(personal)
@@ -134,7 +135,7 @@ function M:RequestNextCommand(family,players)
     if not self.commandPreview and not self:CanRequestPanelAbility() then return false end
     if family=="HERO" and not self.commandPreview then self:ReadLockouts(GetTime()) end
     for _,p in ipairs(players) do if self:CommandReady(p.guid,family) then
-        if self.commandPreview then self.commandTestCaster=p.name;self:TestManualRequest(family);self:Print("TEST: "..p.name.." — "..self.warningNames[family]);return true end
+        if self.commandPreview then self.commandTestCaster=p.name;self:TestManualRequest(family);self:Print(__m("TEST: ")..p.name.." — "..self.warningNames[family]);return true end
         return self:SendManualRequest(family,p.guid)
     end end
     return false
@@ -372,7 +373,7 @@ function M:CommandPanelOptions()
     local classes={all=self:Text("All classes","Minden kaszt")}
     for _,f in ipairs(families) do
         local class=self.abilities[f].class
-        classes[class]=LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE[class] or class
+        classes[class]=self.DocumentationLocale and self.DocumentationLocale:ClassName(class)or LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE[class]or class
     end
     choices.args.classFilter={type="select",order=0,width="full",name=self:Text("Class","Kaszt"),values=classes,
         get=function() return self.panelAbilityClass or "all" end,set=function(_,class) self.panelAbilityClass=class end}

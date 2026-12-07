@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 local gold={215/255,181/255,109/255}
 -- Owned native controls only: no global AceGUI or skin hooks.
@@ -18,7 +19,7 @@ function M:EditorLine(parent,x,y,width)
     local t=parent:CreateTexture(nil,"BORDER");t:SetTexture("Interface\\Buttons\\WHITE8X8");if t.SetVertexColor then t:SetVertexColor(.3,.33,.38,.65)end;t:SetPoint("TOPLEFT",parent,"TOPLEFT",x,-y);t:SetSize(width,1);return t
 end
 function M:EditorWindowStyle(f,title)
-    self:ClearPanelBackdrop(f.header);f.header:SetText("|cffd7b56dMortoize's Raid Cooldowns|r  |cff76b8e7"..title.."|r")
+    self:ClearPanelBackdrop(f.header);f.header:SetText(__m("|cffd7b56dMortoize's Raid Cooldowns|r  |cff76b8e7")..title..__m("|r"))
     local label=f.header:GetFontString();if label then label:ClearAllPoints();label:SetPoint("LEFT",f.header,"LEFT",8,0);label:SetPoint("RIGHT",f.header,"RIGHT",-8,0);label:SetJustifyH("LEFT")end
     if not f.editorHeaderLine then f.editorHeaderLine=self:EditorLine(f,10,35,f:GetWidth()-20)end
     f.editorHeaderLine:SetWidth(f:GetWidth()-20)
@@ -46,7 +47,7 @@ function M:EditorRange(parent,x,y,width,minimum,maximum,step,changed)
     local s=CreateFrame("Slider",nil,parent);s:SetPoint("TOPLEFT",parent,"TOPLEFT",x,-y);s:SetSize(width-60,18);s:SetOrientation("HORIZONTAL");s:SetMinMaxValues(minimum,maximum);s:SetValueStep(step);s:SetThumbTexture("Interface\\Buttons\\UI-ScrollBar-Knob")
     local e=self:RuntimeInput(parent,54,24);e:SetPoint("LEFT",s,"RIGHT",6,0)
     local E=ElvUI and ElvUI[1];local S=E and E.GetModule and E:GetModule("Skins",true);if S and S.HandleSliderFrame then S:HandleSliderFrame(s)end
-    s:SetScript("OnValueChanged",function(_,n)if s.updating then return end;local value=math.floor((n-minimum)/step+.5)*step+minimum;value=math.max(minimum,math.min(maximum,value));e:SetText(string.format(step<1 and "%.2f"or "%d",value)) end)
+    s:SetScript("OnValueChanged",function(_,n)if s.updating then return end;local value=math.floor((n-minimum)/step+.5)*step+minimum;value=math.max(minimum,math.min(maximum,value));e:SetText(string.format(step<1 and __m("%.2f")or __m("%d"),value)) end)
     s:SetScript("OnMouseDown",function()s.dragging=true;s.original=s:GetValue()end)
     s:SetScript("OnMouseUp",function()if s.dragging then s.dragging=nil;changed(s:GetValue(),true,s.original)end end)
     e:SetScript("OnEnterPressed",function()local n=tonumber(e:GetText());if n and n>=minimum and n<=maximum then changed(n,true,s:GetValue());s.updating=true;s:SetValue(n);s.updating=nil end;e:ClearFocus()end)

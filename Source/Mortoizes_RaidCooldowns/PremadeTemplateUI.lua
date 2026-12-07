@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 local function place(frame,parent,x,y,width,height)
     frame:ClearAllPoints();frame:SetPoint("TOPLEFT",parent,"TOPLEFT",x,-y);frame:SetWidth(width);if height then frame:SetHeight(height)end
@@ -81,8 +82,8 @@ function M:PremadeTemplateControl()
             local rows={};for _,id in ipairs(order)do rows[#rows+1]={id=id,data=M:PremadeTemplates()[id]}end
             M:EditorRows(f.list,rows,function(b,row)
                 if not b.name then b:SetText("");b.name=M:EditorLabel(b,"",5,4,150);b.detail=M:EditorLabel(b,"",5,25,150,10);b.name:SetWordWrap(false);b.detail:SetWordWrap(false)end
-                b.name:SetWidth(left-52);b.detail:SetWidth(left-52);b.name:SetText((row.id==d.defaultTemplate and "|cffd7b56d*|r "or "")..row.data.name)
-                b.detail:SetText(row.data.size.." "..(row.data.difficulty or "N").." | "..row.data.tanks.." Tank / "..row.data.healers.." Healer"..(row.data.originID and " | WotLK"or ""))
+                b.name:SetWidth(left-52);b.detail:SetWidth(left-52);b.name:SetText((row.id==d.defaultTemplate and __m("|cffd7b56d*|r ")or "")..row.data.name)
+                b.detail:SetText(row.data.size.." "..(row.data.difficulty or "N").." | "..row.data.tanks..__m(" Tank / ")..row.data.healers..__m(" Healer")..(row.data.originID and __m(" | WotLK")or ""))
                 M:EditorSelectedRow(b,e.id==row.id);b:SetScript("OnClick",function()M:RequestPremadeTemplateEdit(row.id,false)end)
                 M:EditorTip(b,row.data.name..(row.data.note and "\n"..M:Text(row.data.noteEN or row.data.note,row.data.note)or "")..(row.id==d.defaultTemplate and M:Text("\nDefault for new plans","\nÚj tervek alapértelmezettje")or ""))
             end)
@@ -105,7 +106,7 @@ function M:PremadeTemplateControl()
                 place(r.label,f.details,rx,ry,column);place(r.control.frame,f.details,rx,ry+21,countWidth,26);r.control:SetWidth(countWidth)
                 if not r.edit:HasFocus()then r.control:SetText(tostring(t[key]or 0))end
             end
-            place(f.summary,f.details,12,healerY+62,inner);f.summary:SetText((t.tanks or 0).." Tank / "..(t.healers or 0).." Healer / "..math.max(0,(t.size or 0)-(t.tanks or 0)-(t.healers or 0)).." DPS")
+            place(f.summary,f.details,12,healerY+62,inner);f.summary:SetText((t.tanks or 0)..__m(" Tank / ")..(t.healers or 0)..__m(" Healer / ")..math.max(0,(t.size or 0)-(t.tanks or 0)-(t.healers or 0))..__m(" DPS"))
             place(f.defaultLabel,f.details,12,healerY+87,inner);f.defaultLabel:SetText(e.id==d.defaultTemplate and M:Text("Default for new plans","Új tervek alapértelmezettje")or M:Text("Saved separately from the default","Az alapértelmezéstől külön szerkeszthető"))
             local actionTop=top+detailsHeight+12;local columns=right>=560 and 3 or(right>=320 and 2 or 1);local actionWidth=(right-(columns-1)*8)/columns
             for i,b in ipairs(f.actions)do place(b,f,x+((i-1)%columns)*(actionWidth+8),actionTop+math.floor((i-1)/columns)*32,actionWidth,26)end

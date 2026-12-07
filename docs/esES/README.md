@@ -1,6 +1,6 @@
 # Mortoizes_RaidCooldowns — Español (España)
 
-> Documentación de la versión de desarrollo local `0.1.7-RC3`. El instalador publicado sigue siendo `0.1.6-RC2`; las nuevas funciones de idioma y ayuda descritas aquí aún no están incluidas en esa descarga.
+> Documentación de la versión `0.1.7-RC4` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Rotación Mana / Apertura LK](chapter-1.md)

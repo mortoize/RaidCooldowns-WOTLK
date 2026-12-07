@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 local function entryKey(raid,mode) return raid..":"..tostring(mode or 1) end
 -- Choose the first applicable boss once per real instance/difficulty entry.
@@ -221,7 +222,7 @@ function M:UpdateBossPanel()
         f.handle=CreateFrame("Button",nil,f);f.handle:SetNormalFontObject("GameFontNormalSmall");f.handle:RegisterForDrag("LeftButton")
         f.handle:SetScript("OnDragStart",function() if not M:BossPanelSettings().locked then M.bossDragging=true;f:StartMoving() end end)
         f.handle:SetScript("OnDragStop",function() M:StopBossDrag() end)
-        f.summary=CreateFrame("Button",nil,f);M:StyleButton(f.summary);f.summary:SetText("RL "..M:Text("plan","terv"))
+        f.summary=CreateFrame("Button",nil,f);M:StyleButton(f.summary);f.summary:SetText(__m("RL ")..M:Text("plan","terv"))
         f.summary:SetScript("OnClick",function(b) local viewed=M:ViewedRaid();local boss=M:NavigationSelectedBoss() or viewed.bosses[1] and viewed.bosses[1].id;if boss then M:ToggleBossSummary(boss,b) end end)
     end
     if self.bossDragging then if not d.locked then return end;self:StopBossDrag() end
@@ -239,7 +240,7 @@ function M:UpdateBossPanel()
     f.title:ClearAllPoints();f.title:SetPoint("TOPLEFT",f,"TOPLEFT",4,-grip);self:StyleFont(f.title,d.fontSize);f.title:SetSize(math.min(d.columns,#bosses)*(width+d.gap)-8,header);f.title:SetText(self.navigationRaids[raid].name);if d.showTitle then f.title:Show() else f.title:Hide() end
     if d.summaryButton then f.title:SetWidth(math.max(1,math.min(d.columns,#bosses)*(width+d.gap)-74));if width<100 then f.title:Hide() end end
     f.handle:ClearAllPoints();f.handle:SetPoint("TOPLEFT",f,"TOPLEFT",0,0);f.handle:SetSize(d.width,20);f.handle:SetText(M:Text("Bosses - drag","Bossok - mozgatás"));if d.locked then f.handle:Hide() else f.handle:Show() end
-    f.summary:ClearAllPoints();f.summary:SetPoint("TOPRIGHT",f,"TOPRIGHT",0,-grip);f.summary:SetSize(math.min(62,width),header);if width<70 then f.summary:SetText("RL") else f.summary:SetText("RL "..self:Text("plan","terv")) end;if d.summaryButton then f.summary:Show() else f.summary:Hide() end
+    f.summary:ClearAllPoints();f.summary:SetPoint("TOPRIGHT",f,"TOPRIGHT",0,-grip);f.summary:SetSize(math.min(62,width),header);if width<70 then f.summary:SetText("RL") else f.summary:SetText(__m("RL ")..self:Text("plan","terv")) end;if d.summaryButton then f.summary:Show() else f.summary:Hide() end
     for i,boss in ipairs(bosses) do
         local button=f.buttons[i]
         if not button then
@@ -261,10 +262,10 @@ function M:UpdateBossPanel()
         end
         button.boss=boss.id;button:ClearAllPoints();button:SetPoint("TOPLEFT",f,"TOPLEFT",((i-1)%d.columns)*(width+d.gap),-grip-header-math.floor((i-1)/d.columns)*(height+d.gap));button:SetSize(width,height)
         local mark=kills[boss.id];local chosen=selected==boss.id;button.selected=chosen;button.killMark=mark;button.plan.boss=boss.id;button.plan.killMark=mark
-        button.plan:ClearAllPoints();button.plan:SetPoint(d.iconsOnly and "BOTTOMRIGHT" or "RIGHT",button,d.iconsOnly and "BOTTOMRIGHT" or "RIGHT",-2,d.iconsOnly and 2 or 0);button.plan:SetSize(24,16);button.plan:SetText(self:PlannedBossHeroic(boss.id) and "|cffffbb33HC|r" or "N");if self:BossHasHeroic(boss.id) then button.plan:Show() else button.plan:Hide() end
+        button.plan:ClearAllPoints();button.plan:SetPoint(d.iconsOnly and "BOTTOMRIGHT" or "RIGHT",button,d.iconsOnly and "BOTTOMRIGHT" or "RIGHT",-2,d.iconsOnly and 2 or 0);button.plan:SetSize(24,16);button.plan:SetText(self:PlannedBossHeroic(boss.id) and __m("|cffffbb33HC|r") or "N");if self:BossHasHeroic(boss.id) then button.plan:Show() else button.plan:Hide() end
         button.icon:ClearAllPoints();button.icon:SetPoint("LEFT",button,"LEFT",4,0);button.icon:SetSize(d.iconSize,d.iconSize);button.icon:SetTexture(self:NavigationIcon(boss));button.icon:SetDesaturated(mark~=nil)
         button.label:ClearAllPoints();button.label:SetPoint("LEFT",button,"LEFT",d.iconSize+10,0);button.label:SetSize(math.max(1,width-d.iconSize-76),height);self:StyleFont(button.label,d.fontSize)
-        button.label:SetText((chosen and "|cff66ccff" or mark and "|cff66dd88" or "|cffeeeeee")..boss.name.."|r")
+        button.label:SetText((chosen and "|cff66ccff" or mark and "|cff66dd88" or __m("|cffeeeeee"))..boss.name..__m("|r"))
         button.status:ClearAllPoints();button.status:SetPoint("RIGHT",button,"RIGHT",-30,0);button.status:SetSize(36,height);self:StyleFont(button.status,math.max(9,d.fontSize-1));button.status:SetText(mark and (self:IsHeroicKill(boss,mark) and "|cff66dd88K:HC|r" or "|cff66dd88K:N|r") or chosen and "|cff76b8e7>|r" or "")
         if d.iconsOnly then button.label:Hide();button.status:Hide() else button.label:Show();button.status:Show() end
         if button.SetBackdropBorderColor then local c=chosen and (media.rgbvaluecolor or {0.2,0.65,1}) or media.bordercolor or {0.15,0.15,0.15};button:SetBackdropBorderColor(c[1],c[2],c[3],1) end
@@ -290,5 +291,5 @@ function M:BossPanelOptions()
     self:PanelOptionSection(args,"visibilityHeader",10,"Visibility","Megjelenés",{"enabled","visibility","showTitle","iconsOnly","hoverNames","follow","summaryButton"})
     self:PanelOptionSection(args,"geometryHeader",30,"Position and size","Pozíció és méret",{"locked","columns","width","height","iconSize","fontSize","gap","scale","alpha"})
     self:PanelOptionSection(args,"previewHeader",50,"Boss selection and preview","Bosskijelölés és előnézet",{"planNote","auto","test"})
-    return {type="group",order=4.7,name="Boss Panel",args=args}
+    return {type="group",order=4.7,name=function() return __m("Boss Panel") end,args=args}
 end

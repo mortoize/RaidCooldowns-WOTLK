@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 local definitions={
  {key="food",ids={57325,57327,57329,57332,57334,57356,57358,57360,57365,57367,57371,57399,59230}},
@@ -110,9 +111,9 @@ function M:ReadyBuffHeaderTooltip(button,index)
     end
     GameTooltip:SetOwner(button,"ANCHOR_TOP");GameTooltip:SetText(spell(def.ids[1]).name or def.key)
     for _,id in ipairs(def.ids)do GameTooltip:AddLine(spell(id).name or tostring(id),1,1,1)end
-    if def.battle then GameTooltip:AddLine("Flask / Battle + Guardian Elixir",.84,.71,.43)end
-    GameTooltip:AddLine(def.classes and("Providers: "..(#names.known>0 and table.concat(names.known,", ")or "-")..(#names.unknown>0 and " | ?: "..table.concat(names.unknown,", ")or ""))or "Self provided",.84,.71,.43,true)
-    GameTooltip:AddLine("Present: "..have.."/"..total.." | Missing: "..missing.." | Unknown: "..unknown,1,1,1,true);GameTooltip:Show()
+    if def.battle then GameTooltip:AddLine(__m("Flask / Battle + Guardian Elixir"),.84,.71,.43)end
+    GameTooltip:AddLine(def.classes and(__m("Providers: ")..(#names.known>0 and table.concat(names.known,", ")or "-")..(#names.unknown>0 and " | ?: "..table.concat(names.unknown,", ")or ""))or __m("Self provided"),.84,.71,.43,true)
+    GameTooltip:AddLine(__m("Present: ")..have.."/"..total..__m(" | Missing: ")..missing..__m(" | Unknown: ")..unknown,1,1,1,true);GameTooltip:Show()
 end
 function M:CreateReadyBuffFrame()
     local f=CreateFrame("Frame","MRC_ReadyBuffs",UIParent);self.readyBuffFrame=f
@@ -153,7 +154,7 @@ function M:CreateReadyBuffRow(index)
     for j=1,#definitions do local b=CreateFrame("Frame",nil,row);b:EnableMouse(true);b.glow=b:CreateTexture(nil,"BACKGROUND");b.glow:SetAllPoints();b.glow:SetTexture("Interface\\Buttons\\WHITE8X8");b.glow:SetVertexColor(.84,.71,.43,.9);b.glow:Hide()
         b.icon=b:CreateTexture(nil,"ARTWORK");b.icon:SetPoint("LEFT");b.second=b:CreateTexture(nil,"ARTWORK");b.second:SetPoint("RIGHT");b.second:Hide();b.icon:Hide();row.cells[j]=b
         b:SetScript("OnEnter",function()local r=b.member;local aura=b.aura;GameTooltip:SetOwner(b,"ANCHOR_RIGHT");GameTooltip:SetText((r and r.name or "?").."\n"..(aura and aura.name or spell(definitions[j].ids[1]).name or definitions[j].key))
-            GameTooltip:AddLine(tostring(b.state)..(aura and aura.partial and " | Elixir 1/2"or "")..(aura and aura.expires>0 and " | "..math.max(0,math.ceil(aura.expires-GetTime())).."s"or ""),1,1,1,true);GameTooltip:Show()end)
+            GameTooltip:AddLine(tostring(b.state)..(aura and aura.partial and __m(" | Elixir 1/2")or "")..(aura and aura.expires>0 and " | "..math.max(0,math.ceil(aura.expires-GetTime()))..__m("s")or ""),1,1,1,true);GameTooltip:Show()end)
         b:SetScript("OnLeave",function()GameTooltip:Hide()end)
     end
     self:LayoutReadyBuffRow(row,index);return row

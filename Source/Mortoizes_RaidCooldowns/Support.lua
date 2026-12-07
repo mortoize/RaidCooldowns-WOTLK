@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 -- State-based support is shared across encounters, not a fabricated boss timer.
 function M:InitSupport()
@@ -67,7 +68,7 @@ end
 function M:SupportTaskOptions(boss,rule,args)
     if rule.prepareRes and self.SoulstoneTargetOption then args.target=self:SoulstoneTargetOption();return end
     if not boss.support or rule.combatRes or rule.transfer then return end
-    args.target={type="select",name="Címzett",order=1.1,disabled=function() return not self:CanEditAssignments() end,
+    args.target={type="select",name=function() return __m("Címzett") end,order=1.1,disabled=function() return not self:CanEditAssignments() end,
         values=function() local v={[""]="Automatikus (tank / healer)"};local roster=self:SetupData();for _,r in pairs(roster) do v[r.name]=r.name end;return v end,
         get=function() return self:RuleSetting("raidTargets",boss.id,rule.id,self:SetupMode()) or "" end,
         set=function(_,v) local valid=v=="";local roster=self:SetupData();for _,r in pairs(roster) do if r.name==v then valid=true end end;if valid then self:SetRuleSetting("raidTargets",boss.id,rule.id,v~="" and v or nil) end end}

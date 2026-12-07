@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 local tankClass={WARRIOR=true,PALADIN=true,DEATHKNIGHT=true,DRUID=true}
 local healClass={PRIEST=true,PALADIN=true,SHAMAN=true,DRUID=true}
@@ -168,7 +169,7 @@ function M:GroupRoleTick(now)
 end
 function M:GroupRoleOptions()
     local args={note={type="description",order=0,name=function() if self.selfGUID~=self.leaderGUID and self.leaderGUID and GetTime()>(self.roleUIRequestAt or 0) then self.roleUIRequestAt=GetTime()+10;self.roleRequestAt=GetTime() end;return self:Text("Auto reads native roles and available talent evidence. Manual changes affect this group; Blood/Feral alone is not a tank role.","Auto: natív szerep és elérhető talentadat. A kézi szerep ehhez a csoporthoz szól; Blood/Feral önmagában nem tank.")end}}
-    args.autoTank={type="execute",order=.5,name="Main tank: Auto",disabled=function()return not self:GroupController() or not self:CanEditGroupRole(self.selfGUID)end,func=function()self:ClearGroupMainTank();self:InstallOptions()end}
+    args.autoTank={type="execute",order=.5,name=function() return __m("Main tank: Auto") end,disabled=function()return not self:GroupController() or not self:CanEditGroupRole(self.selfGUID)end,func=function()self:ClearGroupMainTank();self:InstallOptions()end}
     local members={};for guid,r in pairs(self:SetupData()) do members[#members+1]={guid=guid,r=r} end;table.sort(members,function(a,b)return a.r.name<b.r.name end)
     for i,p in ipairs(members) do local guid,r=p.guid,p.r
         args[guid]={type="group",inline=true,name=r.name.." - "..r.class,order=i,args={
@@ -177,7 +178,7 @@ function M:GroupRoleOptions()
                 get=function() return self.raidSetup and r.role or guid==self.selfGUID and self.localGroupRole or self.groupRoleOverrides and self.groupRoleOverrides[guid] or "AUTO" end,
                 set=function(_,v) self:SetGroupRole(guid,v);self:InstallOptions() end},
             source={type="description",order=2,name=function()return (r.role or "?").." | "..(r.roleSource or "sample") end},
-            tank={type="execute",order=3,name="Main tank",hidden=not tankClass[r.class],disabled=function()return not self:CanEditGroupRole(guid) or not self:GroupController() end,
+            tank={type="execute",order=3,name=function() return __m("Main tank") end,hidden=not tankClass[r.class],disabled=function()return not self:CanEditGroupRole(guid) or not self:GroupController() end,
                 func=function()self:SetGroupRole(guid,"TANK",true);self:InstallOptions()end}}}
     end
     return {type="group",name=self:Text("Group roles / Main tank","Csoportszerepek / Main tank"),order=1.6,args=args}

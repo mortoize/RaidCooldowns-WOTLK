@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local _,V=...
 local M=MortoizesRaidCooldowns
 local function sorted(t)local a={};for k in pairs(t)do a[#a+1]=k end;table.sort(a);return a end
@@ -69,7 +70,7 @@ function V:WorkspaceOptions()
     end
     library.args.import={type="execute",name=M:Text("Import older plans","Korábbi tervek importálása"),order=1000,disabled=function()return not V:CanEdit()end,func=function()V:ImportLegacy();M:RefreshWorkspace("visual")end}
     args.library=library
-    return {type="group",name="Visual Plan",childGroups="tree",args=args}
+    return {type="group",name=function() return __m("Visual Plan") end,childGroups="tree",args=args}
 end
 function V:SelectCurrentRoom()
     local id=self:SuggestedMap();local c=id and self.chambers[id]
