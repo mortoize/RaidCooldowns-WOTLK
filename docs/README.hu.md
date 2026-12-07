@@ -1,6 +1,6 @@
 # RaidCooldowns-WOTLK
 
-> A `0.1.7-RC4` verzió dokumentációja (RC előkiadás).
+> A `0.1.7-RC5` verzió dokumentációja (RC előkiadás).
 
 Raid cooldown coordination, assignments and optional encounter/Visual modules.
 

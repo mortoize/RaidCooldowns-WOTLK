@@ -1,6 +1,6 @@
 # Mortoizes_RaidCooldowns — 简体中文
 
-> 版本 `0.1.7-RC4` 文档（RC 预发布版本）。
+> 版本 `0.1.7-RC5` 文档（RC 预发布版本）。
 
 - [安装和更新](installation.md)
 - [玛娜旋转/ LK 打开](chapter-1.md)

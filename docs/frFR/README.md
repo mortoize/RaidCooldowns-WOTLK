@@ -1,6 +1,6 @@
 # Mortoizes_RaidCooldowns — Français
 
-> Documentation de la version `0.1.7-RC4` (préversion RC).
+> Documentation de la version `0.1.7-RC5` (préversion RC).
 
 - [Installation et mises à jour](installation.md)
 - [Rotation Mana / Ouverture LK](chapter-1.md)

@@ -46,6 +46,7 @@
 !/Source/Mortoizes_RaidCooldowns_Visual/
 !/Source/Mortoizes_RaidCooldowns_ZG/
 !/Source/Mortoizes_RaidCooldowns_ZulAman/
+!/docs/branding/
 !/docs/deDE/
 !/docs/enUS/
 !/docs/esES/
@@ -497,6 +498,12 @@
 !/docs/README.md
 !/docs/SCREENSHOTS.md
 !/docs/TRANSLATING.md
+!/docs/branding/README.md
+!/docs/branding/emblem.svg
+!/docs/branding/logo-dark.png
+!/docs/branding/logo-dark.svg
+!/docs/branding/logo-light.png
+!/docs/branding/logo-light.svg
 !/docs/deDE/README.md
 !/docs/deDE/chapter-1.md
 !/docs/deDE/chapter-10.md

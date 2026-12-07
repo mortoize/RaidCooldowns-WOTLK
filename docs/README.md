@@ -1,6 +1,6 @@
 # Mortoizes_RaidCooldowns
 
-> Documentation for version `0.1.7-RC4` (RC prerelease).
+> Documentation for version `0.1.7-RC5` (RC prerelease).
 
 - [English](enUS/README.md)
 - [Magyar](huHU/README.md)

@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Title: MRC - The Violet Hold
-## Version: 0.1.7-RC4
+## Version: 0.1.7-RC5
 ## Dependencies: Mortoizes_RaidCooldowns
 ## LoadOnDemand: 1
 

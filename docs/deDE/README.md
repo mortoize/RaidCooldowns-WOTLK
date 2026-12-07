@@ -1,6 +1,6 @@
 # Mortoizes_RaidCooldowns — Deutsch
 
-> Dokumentation für Version `0.1.7-RC4` (RC-Vorabversion).
+> Dokumentation für Version `0.1.7-RC5` (RC-Vorabversion).
 
 - [Installation und Aktualisierungen](installation.md)
 - [Mana-Rotation / LK Öffnung](chapter-1.md)
