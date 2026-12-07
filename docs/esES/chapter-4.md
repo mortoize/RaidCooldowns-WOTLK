@@ -1,0 +1,16 @@
+# Observador, selección jefe y pruebas de panel
+
+GROUP ASSIGNMENTS
+Abrir asignaciones Raid y elegir la instancia actual o una vista previa. Cualquier miembro del partido puede editar antes del combate. En una redada, el líder y los asistentes pueden editar. Si se aceptó primero otra edición, el estado le pide que revise la nueva configuración. Seleccione un jefe heroico en vivo para ver a su mecánico asignado. Las pruebas de muestras de cinco jugadores tienen su propia lista y configuración.
+
+EXAMEN Y SOLICITACIONES
+Los datos PallyPower son visibles sin RL/assist. Refresh solicita datos nativos; nunca otorga derechos de edición. Pasiones de destino > Asignación y DBM conjuntos de vista RL o modo Player. DBM / Display le permite anular el filtro de advertencia. El observador Raid incluye el nombre de la castra. Los iconos de comando muestran la preparación, los recuentos y las refrigeraciones independientemente de su rango; sólo los usuarios autorizados pueden enviar solicitudes.
+
+Próxima vez
+Los iconos sólo + el nombre del jefe en mouseover controla el nombre de la herramienta. El pequeño botón N/HC es la dificultad planeada: RL/assist puede cambiarlo antes del combate, los miembros sólo lo ven. K:N / K:HC sigue siendo la muerte observada, independiente del plan. Esto no cambia la dificultad de instancia o los temporizadores del encuentro en vivo. Los planes son separados para 10/25, y los afiliados tardíos los reciben. ICC, ToC y Halion tienen planificación heroica; los modos duros Ulduar no son dificultad heroica. La misma placa funciona en pruebas locales aisladas/party panel.
+
+Los jefes de Raid usan ElvUI filas con iconos, icono configurable/font/row tamaño, columnas y un diseño único de iconos. Lista 23 Classic/TBC/WotLK raid instancias; listas adicionales no tienen plantillas de tiempo específicas para el encuentro. Haga clic para previsualizar asignaciones; RL/assist comparte este destino. Otros miembros pueden previsualizar localmente. Siga los controles de destino de redada compartidos en la selección entrante. Una selección nunca comienza combate o temporizadores. N/HC solo se observan muertes, almacenadas contra un conocido ID de la posición guardada o de otro modo para la sesión.
+
+TEST Sin un RAID
+Prueba de panel / sincronización > Comience la prueba local abre los paneles de muestra. Las asignaciones Raid existentes > El selector de Raid impulsa todos los paneles de muestra. Seleccione 5/10/25, jugador de encuentro y prueba; iniciar una prueba preserva la redada elegida. Haciendo clic en un jefe, editando una célula PallyPower o haciendo clic en un icono de comando se ejecuta a través del receptor de prueba local. DSAC: prueba 30s de refrigeración comprueba el icono gris/countX/sweep; Listo de nuevo lo restaura.
+Para dos clientes: formar una fiesta, instalar esta versión en ambos y activar la prueba de Partido en ambos. El líder del partido envía cambios; el estado reporta un reconocimiento de receptor. La prueba de panel Stop restaura la vista en vivo. Los paquetes de prueba solo cambian las muestras, no las asignaciones PallyPower reales. La sincronización nativa PallyPower y la detección de encuentros todavía necesitan su propia prueba de integración en vivo.

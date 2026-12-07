@@ -1,0 +1,16 @@
+# Tests d'observateur, de sélection des chefs et de jury
+
+AFFECTATIONS DE GROUPE
+ Ouvrez les assignations Raid et choisissez l'instance en cours ou un aperçu.  Tout membre du parti peut modifier avant le combat.  Lors d'un raid, le chef et les assistants peuvent éditer. Si une autre modification a été acceptée en premier, le statut vous demande de revoir les nouveaux paramètres.  Choisissez un chef héroïque vivant pour voir son mécanicien désigné. Les tests d'échantillons de cinq joueurs ont leur propre liste et les paramètres.
+
+VUE ET DEMANDES
+Les données PallyPower sont visibles sans RL/assist. Refresh demande des données natives ; il ne accorde jamais de droits d'édition.  Affectations Raid > Attribution et DBM set RL ou mode Player. DBM / Display vous permet de passer outre le filtre d'avertissement. Le nom du lanceur est indiqué par l'observateur. Les icônes de commande montrent l'état de préparation, les comptes et les retouches quel que soit le grade; seuls les utilisateurs autorisés peuvent envoyer des requêtes.
+
+PROCHAINE BOSS
+Icônes seulement + Nom de patron sur souris contrôle le nom de la pointe d'outils. Le petit bouton N/HC est la difficulté prévue : RL/assist peut le modifier avant le combat, les membres ne le voient que. K:N / K:HC reste le tueur observé, indépendant du plan.  Cela ne change pas la difficulté d'instance ou les minuteurs de rencontre en direct. Les plans sont séparés pour 10/25, et les menuisiers tardifs les reçoivent. ICC, ToC et Halion ont une planification héroïque; les modes durs Ulduar ne sont pas des difficultés héroïques. Le même badge fonctionne dans les tests locaux isolés /party panel.
+
+Raid boss utilise des lignes ElvUI avec des icônes, des icones configurables/font/row taille, colonnes et une mise en page uniquement pour les icônes. Il énumère 23 instances Classic/TBC/WotLK raid; les listes supplémentaires n'ont pas de modèles de chronométrage spécifiques à la rencontre.  Cliquez pour prévisualiser les affectations ; RL/assist partage cette destination. D'autres membres peuvent prévoir localement.  Suivez le contrôle de destination de raid partagé.  Une sélection ne commence jamais le combat ou les minuteurs. N/HC marque uniquement les morts observés, stockés sur un ID d'installation connu ou autre pour la session.
+
+ESSAI SANS RAID
+Test de panneau / synchronisation > Démarrer le test local ouvre les panneaux d'échantillon. Le sélecteur Raid existant > Raid conduit tous les panneaux d'échantillonnage.  Sélectionnez le 5/10/25, rencontrez et testez le joueur ; le début d'un test préserve le raid choisi. Cliquer sur un boss, éditer un exemple de cellule PallyPower ou cliquer sur une icône de commande passe par le récepteur de test local.  DSAC: test 30s cooldown vérifie l'icône grise/count/sweep; Prête à nouveau à la restaurer.
+Pour deux clients : former une partie, installer cette version sur les deux, et activer le test de la partie sur les deux. Le chef du parti envoie des changements; le statut signale un accusé de réception. L'essai du panneau stop restaure la vue en direct. Tester les paquets ne changent que les échantillons, pas les assignations réelles de PallyPower. La synchronisation native PallyPower et la détection des rencontres nécessitent toujours leur propre test d'intégration en direct.
