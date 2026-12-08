@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Title: MRC - Tempest Keep
-## Version: 0.1.7-RC5
+## Version: 0.1.7-RC7
 ## LoadOnDemand: 1
 ## Dependencies: Mortoizes_RaidCooldowns
 Encounters.lua

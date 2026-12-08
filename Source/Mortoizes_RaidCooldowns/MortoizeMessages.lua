@@ -1,6 +1,11 @@
 -- Generated from docs/messages.json; run Development/localization.py.
 local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"]
-L.catalogs["enUS"]={
+local factories={}
+setmetatable(L.catalogs,{__index=function(t,code)
+ local build=factories[code];if not build then return end
+ local value=build();factories[code]=nil;rawset(t,code,value);return value
+end})
+factories["enUS"]=function()return {
  ["ABILITIES_81932B99"]="Abilities",
  ["ABILITIES_BY_CLASS_4E3FB6F2"]="Abilities by class",
  ["ABILITY_ICON_SIDE_41D273DF"]="Ability icon side",
@@ -998,8 +1003,8 @@ L.catalogs["enUS"]={
  ["YOUR_INVITATION_REQUEST_IS_WAITING_FOR_VERIFIED_GUIL_CFF67A0F"]="Your invitation request is waiting for verified guild data.",
  ["YOUR_OWN_LOCAL_PREFERENCE_OTHER_PROVIDERS_AND_THE_SH_7AE8E9C4"]="Your own local preference; other providers and the shared plan are unchanged. Follow shared raid plan removes it.",
  ["YOU_COORDINATE_THE_SHARED_ASSIGNMENTS_PEERS_CONFIRME_EFA1F101"]="You coordinate the shared assignments. Peers confirmed: ",
-}
-L.catalogs["huHU"]={
+} end
+factories["huHU"]=function()return {
  ["ABILITIES_81932B99"]="Spellek",
  ["ABILITIES_BY_CLASS_4E3FB6F2"]="Spellek classonként",
  ["ABILITY_ICON_SIDE_41D273DF"]="Képességikon oldala",
@@ -1997,8 +2002,8 @@ L.catalogs["huHU"]={
  ["YOUR_INVITATION_REQUEST_IS_WAITING_FOR_VERIFIED_GUIL_CFF67A0F"]="A meghívási kérésed igazolt guildadatra vár.",
  ["YOUR_OWN_LOCAL_PREFERENCE_OTHER_PROVIDERS_AND_THE_SH_7AE8E9C4"]="Saját helyi beállítás; a közös tervet és a többi kiosztót nem módosítja. A Közös raid plan követése törli a saját felülírást.",
  ["YOU_COORDINATE_THE_SHARED_ASSIGNMENTS_PEERS_CONFIRME_EFA1F101"]="Nálad van a közös kiosztás. Fogadói visszaigazolás: ",
-}
-L.catalogs["deDE"]={
+} end
+factories["deDE"]=function()return {
  ["ABILITIES_81932B99"]="Fähigkeiten",
  ["ABILITIES_BY_CLASS_4E3FB6F2"]="Fähigkeiten nach Klassen",
  ["ABILITY_ICON_SIDE_41D273DF"]="Seite des Fähigkeitssymbols",
@@ -2996,8 +3001,8 @@ L.catalogs["deDE"]={
  ["YOUR_INVITATION_REQUEST_IS_WAITING_FOR_VERIFIED_GUIL_CFF67A0F"]="Ihre Einladungsanfrage wartet auf verifizierte Gildendaten.",
  ["YOUR_OWN_LOCAL_PREFERENCE_OTHER_PROVIDERS_AND_THE_SH_7AE8E9C4"]="Ihre eigene lokale Präferenz; andere Anbieter und der gemeinsame Plan sind unverändert. Follow Shared Raid Plan entfernt es.",
  ["YOU_COORDINATE_THE_SHARED_ASSIGNMENTS_PEERS_CONFIRME_EFA1F101"]="Sie koordinieren die gemeinsamen Zuweisungen. Peers bestätigt: ",
-}
-L.catalogs["frFR"]={
+} end
+factories["frFR"]=function()return {
  ["ABILITIES_81932B99"]="Capacités",
  ["ABILITIES_BY_CLASS_4E3FB6F2"]="Capacités par classe",
  ["ABILITY_ICON_SIDE_41D273DF"]="Côté de l'icône de capacité",
@@ -3995,8 +4000,8 @@ L.catalogs["frFR"]={
  ["YOUR_INVITATION_REQUEST_IS_WAITING_FOR_VERIFIED_GUIL_CFF67A0F"]="Votre demande d'invitation est en attente de vérification des données de la guilde.",
  ["YOUR_OWN_LOCAL_PREFERENCE_OTHER_PROVIDERS_AND_THE_SH_7AE8E9C4"]="Votre propre préférence locale; les autres fournisseurs et le plan partagé sont inchangés.  Suivre le plan de raid partagé l'enlève.",
  ["YOU_COORDINATE_THE_SHARED_ASSIGNMENTS_PEERS_CONFIRME_EFA1F101"]="Vous coordonnez les missions partagées. Les pairs ont confirmé : ",
-}
-L.catalogs["esES"]={
+} end
+factories["esES"]=function()return {
  ["ABILITIES_81932B99"]="Habilidades",
  ["ABILITIES_BY_CLASS_4E3FB6F2"]="Habilidades por clase",
  ["ABILITY_ICON_SIDE_41D273DF"]="Ability icon side",
@@ -4994,8 +4999,8 @@ L.catalogs["esES"]={
  ["YOUR_INVITATION_REQUEST_IS_WAITING_FOR_VERIFIED_GUIL_CFF67A0F"]="Su solicitud de invitación está esperando datos verificados del gremio.",
  ["YOUR_OWN_LOCAL_PREFERENCE_OTHER_PROVIDERS_AND_THE_SH_7AE8E9C4"]="Su propia preferencia local; otros proveedores y el plan compartido son inalterados. Seguir el plan de redada compartido lo elimina.",
  ["YOU_COORDINATE_THE_SHARED_ASSIGNMENTS_PEERS_CONFIRME_EFA1F101"]="Coordina las tareas compartidas. Peers confirmed: ",
-}
-L.catalogs["esMX"]={
+} end
+factories["esMX"]=function()return {
  ["ABILITIES_81932B99"]="Habilidades",
  ["ABILITIES_BY_CLASS_4E3FB6F2"]="Habilidades por clase",
  ["ABILITY_ICON_SIDE_41D273DF"]="Ability icon side",
@@ -5993,8 +5998,8 @@ L.catalogs["esMX"]={
  ["YOUR_INVITATION_REQUEST_IS_WAITING_FOR_VERIFIED_GUIL_CFF67A0F"]="Su solicitud de invitación está esperando datos verificados del gremio.",
  ["YOUR_OWN_LOCAL_PREFERENCE_OTHER_PROVIDERS_AND_THE_SH_7AE8E9C4"]="Su propia preferencia local; otros proveedores y el plan compartido son inalterados. Seguir el plan de redada compartido lo elimina.",
  ["YOU_COORDINATE_THE_SHARED_ASSIGNMENTS_PEERS_CONFIRME_EFA1F101"]="Coordina las tareas compartidas. Peers confirmed: ",
-}
-L.catalogs["ruRU"]={
+} end
+factories["ruRU"]=function()return {
  ["ABILITIES_81932B99"]="Способности",
  ["ABILITIES_BY_CLASS_4E3FB6F2"]="Способности по классам",
  ["ABILITY_ICON_SIDE_41D273DF"]="Способность иконки стороны",
@@ -6992,8 +6997,8 @@ L.catalogs["ruRU"]={
  ["YOUR_INVITATION_REQUEST_IS_WAITING_FOR_VERIFIED_GUIL_CFF67A0F"]="Ваш запрос на приглашение ждет проверенных данных гильдии.",
  ["YOUR_OWN_LOCAL_PREFERENCE_OTHER_PROVIDERS_AND_THE_SH_7AE8E9C4"]="Ваши собственные местные предпочтения; другие поставщики и общий план неизменны. Следуйте общему плану рейда, чтобы удалить его.",
  ["YOU_COORDINATE_THE_SHARED_ASSIGNMENTS_PEERS_CONFIRME_EFA1F101"]="Вы координируете общие задания. Пирс подтвердил: ",
-}
-L.catalogs["koKR"]={
+} end
+factories["koKR"]=function()return {
  ["ABILITIES_81932B99"]="주요 특징",
  ["ABILITIES_BY_CLASS_4E3FB6F2"]="수업료",
  ["ABILITY_ICON_SIDE_41D273DF"]="능력 아이콘 측",
@@ -7991,8 +7996,8 @@ L.catalogs["koKR"]={
  ["YOUR_INVITATION_REQUEST_IS_WAITING_FOR_VERIFIED_GUIL_CFF67A0F"]="귀하의 초대 요청은 검증 된 guild 데이터를 기다리고 있습니다.",
  ["YOUR_OWN_LOCAL_PREFERENCE_OTHER_PROVIDERS_AND_THE_SH_7AE8E9C4"]="당신의 자신의 현지 선호도; 다른 공급자 및 공유 계획은 변경되지 않습니다. 공유 raid 계획을 따르십시오.",
  ["YOU_COORDINATE_THE_SHARED_ASSIGNMENTS_PEERS_CONFIRME_EFA1F101"]="당신은 공유된 할당을 조정합니다. Peers는 확인했습니다: ",
-}
-L.catalogs["zhCN"]={
+} end
+factories["zhCN"]=function()return {
  ["ABILITIES_81932B99"]="资格",
  ["ABILITIES_BY_CLASS_4E3FB6F2"]="按类别划分的能力",
  ["ABILITY_ICON_SIDE_41D273DF"]="能力图标侧面",
@@ -8990,8 +8995,8 @@ L.catalogs["zhCN"]={
  ["YOUR_INVITATION_REQUEST_IS_WAITING_FOR_VERIFIED_GUIL_CFF67A0F"]="您的邀请请求正在等待已核实的盾数据 。",
  ["YOUR_OWN_LOCAL_PREFERENCE_OTHER_PROVIDERS_AND_THE_SH_7AE8E9C4"]="本地首选;其他提供者和共享计划不变. 遵循共享突袭计划将其移除.",
  ["YOU_COORDINATE_THE_SHARED_ASSIGNMENTS_PEERS_CONFIRME_EFA1F101"]="你协调共同的任务。 同行确认 : ",
-}
-L.catalogs["zhTW"]={
+} end
+factories["zhTW"]=function()return {
  ["ABILITIES_81932B99"]="資格",
  ["ABILITIES_BY_CLASS_4E3FB6F2"]="按類別劃分的能力",
  ["ABILITY_ICON_SIDE_41D273DF"]="能力圖示側面",
@@ -9989,7 +9994,7 @@ L.catalogs["zhTW"]={
  ["YOUR_INVITATION_REQUEST_IS_WAITING_FOR_VERIFIED_GUIL_CFF67A0F"]="您的邀請請求正在等待已核實的盾資料 。",
  ["YOUR_OWN_LOCAL_PREFERENCE_OTHER_PROVIDERS_AND_THE_SH_7AE8E9C4"]="本地首選;其他提供者和共享計劃不變. 遵循共享突襲計劃將其移除.",
  ["YOU_COORDINATE_THE_SHARED_ASSIGNMENTS_PEERS_CONFIRME_EFA1F101"]="你協調共同的任務。 同行確認 : ",
-}
+} end
 L.englishIndex={
  ["\nClick: next assignment. Individual exceptions: EC."]="CLICK_NEXT_ASSIGNMENT_INDIVIDUAL_EXCEPTIONS_EC_CD0FF9E2",
  ["\nDefault for new plans"]="DEFAULT_FOR_NEW_PLANS_C5EB5B0E",

@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Title: MRC - Halls of Reflection
-## Version: 0.1.7-RC5
+## Version: 0.1.7-RC7
 ## Dependencies: Mortoizes_RaidCooldowns
 ## LoadOnDemand: 1
 

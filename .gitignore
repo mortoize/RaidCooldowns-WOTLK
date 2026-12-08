@@ -691,3 +691,15 @@
 !/publication-manifest.json
 !/release-manifest.json
 !/requirements-ci.txt
+
+# Explicit public inputs for the local performance RC.
+!/Development/
+!/Development/lazy_localization.py
+!/Development/test_lazy_documentation.py
+!/Source/
+!/Source/Mortoizes_RaidCooldowns_Documentation/
+!/Source/Mortoizes_RaidCooldowns_Documentation/GuideData.lua
+!/Source/Mortoizes_RaidCooldowns_Documentation/Mortoizes_RaidCooldowns_Documentation.toc
+
+# Explicit portable guild-query regression tests.
+!/Development/test_native_guild_query.py
