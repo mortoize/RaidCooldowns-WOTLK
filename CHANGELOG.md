@@ -400,3 +400,9 @@ Earlier release history remains in the original documentation under `Source/`.
 ## 2026-11-24 — Tests included
 
 Moved existing development tests and helpers beside Source, retained compatibility paths, documented prerequisites and excluded large local-only research inputs from Git.
+
+## Additional release context moved from the README
+
+## Local 0.1.7-RC7 — guild performance (unpublished)
+
+Native original-client guild membership checks replace detailed roster walks for boolean questions. Shared Whisper library minor3 keeps group/friend paths and local-realm guards; no new mandatory addon dependency. Rank, level and note authorization paths retain their existing checks. Native startup/FPS/disconnect acceptance remains separate.
