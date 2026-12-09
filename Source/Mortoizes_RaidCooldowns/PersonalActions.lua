@@ -150,7 +150,7 @@ function M:PersonalTooltip(frame)
     if not GameTooltip or not frame.row then return end
     local row=frame.row;GameTooltip:SetOwner(frame,"ANCHOR_RIGHT");GameTooltip:SetText(self.warningNames[row.family] or self:FamilyName(row.family))
     GameTooltip:AddLine(row.task,1,1,1,true);GameTooltip:AddLine(row.target,1,.82,0,true)
-    GameTooltip:AddLine(row.readyNow and self:Text("NOW — use your spell","MOST — használd a képességet") or self:Text("Waiting for your assignment","A feladatodra vár"),1,1,1,true)
+    GameTooltip:AddLine(row.readyNow and self:Text("NOW — use your spell","MOST — használd a spellt") or self:Text("Waiting for your assignment","A feladatodra vár"),1,1,1,true)
     GameTooltip:AddLine(frame.clickReady and self:Text("Left-click: cast on ","Bal kattintás: cast erre: ")..frame.clickName or self:Text("View only: ","Csak kijelzés: ")..(frame.clickReason or self:Text("no prepared recipient","nincs előkészített címzett")),.7,.8,1,true);GameTooltip:Show()
 end
 function M:StopPersonalDrag()

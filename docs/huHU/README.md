@@ -1,6 +1,6 @@
 # Mortoizes_RaidCooldowns — Magyar
 
-> A `0.1.7-RC5` verzió dokumentációja (RC előkiadás).
+> A `0.1.8` verzió dokumentációja (stabil kiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Manakör / LK első átmenet](chapter-1.md)

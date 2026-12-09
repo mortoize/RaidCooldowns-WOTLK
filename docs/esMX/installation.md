@@ -47,6 +47,7 @@ Carpetas de los addons:
 - `Mortoizes_RaidCooldowns_Visual`
 - `Mortoizes_RaidCooldowns_ZG`
 - `Mortoizes_RaidCooldowns_ZulAman`
+- `Mortoizes_RaidCooldowns_Documentation`
 
 Retrocede GuardarVariables con el cliente cerrado antes de una actualización. Variables almacenadas primarias: MortoizesRaidCooldownsDB, MortoizesRaidCooldownsAccountDB. Preserve carpetas de módulos y configuraciones antiguas; no sobreescribir WTF con los archivos de otra persona.
 

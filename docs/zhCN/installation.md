@@ -47,6 +47,7 @@
 - `Mortoizes_RaidCooldowns_Visual`
 - `Mortoizes_RaidCooldowns_ZG`
 - `Mortoizes_RaidCooldowns_ZulAman`
+- `Mortoizes_RaidCooldowns_Documentation`
 
 在更新前关闭客户端后备份SavedVariables.  主存储变量:莫多伊泽斯莱德CooldownsDB,莫多伊泽斯莱德CooldownsAccountDB. 保存模块文件夹和旧设置; 不要覆盖其它文件的 WTF 。
 

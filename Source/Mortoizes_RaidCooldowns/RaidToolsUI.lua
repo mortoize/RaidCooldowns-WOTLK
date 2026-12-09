@@ -95,7 +95,7 @@ end
 function M:BuffWatchOptions()
     local function changed()if M.readyBuffFrame then M:LayoutReadyBuffs();M:UpdateReadyBuffVisibility()end;M:UpdateRaidToolsUI()end
     local args={}
-    for i,key in ipairs({"autoReady","closeCombat"})do local k=key;args[k]={type="toggle",name=key=="autoReady"and M:Text("Open on Ready Check","Megnyitás Ready Checkkor")or M:Text("Close automatic panel in combat","Automatikus panel zárása harckezdetkor"),order=i,get=function()return M:RaidToolsSettings()[k]end,set=function(_,v)M:RaidToolsSettings()[k]=v;changed()end}end
+    for i,key in ipairs({"autoReady","closeCombat"})do local k=key;args[k]={type="toggle",name=key=="autoReady"and M:Text("Open on Ready Check","Megnyitás Ready Checkkor")or M:Text("Close automatic panel in combat","Automatikus panel zárása harckezdetkor"),disabled=key=="autoReady",order=i,get=function()return M:RaidToolsSettings()[k]end,set=function(_,v)M:RaidToolsSettings()[k]=v;changed()end}end
     args.watchColumns={type="select",name=M:Text("Tables","Táblák"),order=3,values={[1]="1",[2]="2"},get=function()return M:RaidToolsSettings().watchColumns or 1 end,set=function(_,v)M:RaidToolsSettings().watchColumns=v;changed()end}
     args.gap={type="range",name=M:Text("Gap below toolbar","Térköz az eszközsor alatt"),min=0,max=20,step=1,order=4,get=function()return M:RaidToolsSettings().gap end,set=function(_,v)M:RaidToolsSettings().gap=v;changed()end}
     args.note={type="description",order=5,name=M:Text("Ready Check and manual button only; Pull never opens this panel. Shares the Raid Tools mover.","Ready Checkre vagy kézzel nyílik; Pullra soha. A Raid Tools mozgatóját követi.")}

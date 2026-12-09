@@ -66,12 +66,12 @@ function M:BuffCanRefresh(entry)
                     local hu=({[0]="Nincs elég mana",[1]="Nincs elég rage",[2]="Nincs elég focus",[3]="Nincs elég energy",[5]="Nincs elég rúna",[6]="Nincs elég runic power"})[power]
                     return false,self:Text(en or "Not enough resources",hu or "Nincs elég erőforrás")
                 end
-                return false,self:Text("Spell not usable now","Most nem használható")
+                return false,self:Text("Spell not usable now","A spell most nem használható")
             end
         end
         if GetSpellCooldown then
             local start,duration,enabled=GetSpellCooldown(spell)
-            if enabled==0 or start and duration and duration>1.6 and start+duration>GetTime() then return false,self:Text("Spell on cooldown","A képesség CD-n van") end
+            if enabled==0 or start and duration and duration>1.6 and start+duration>GetTime() then return false,self:Text("Spell on cooldown","A spell CD-n van") end
         end
     end
     return true

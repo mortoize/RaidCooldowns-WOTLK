@@ -20,7 +20,7 @@ local colors={present={.35,.8,.48,"+"},expiring={.9,.72,.35,"~"},missing={.9,.25
 M.readyBuffDefinitions=definitions
 function M:OpenReadyBuffs(reason)
     local d=self:RaidToolsSettings()
-    if reason=="PULL"or reason=="READY"and not d.autoReady then return end
+    if reason=="PULL" then return end
     if self.readyBuffReason=="MANUAL" then return end
     self.readyBuffReason=reason or "MANUAL";self:EnsureReadyBuffOwner();self:UpdateReadyBuffVisibility();self.readyBuffRosterDirty=true;self:PrimeReadyBuffs()
 end

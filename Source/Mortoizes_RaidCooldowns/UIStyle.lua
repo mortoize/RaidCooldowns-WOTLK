@@ -29,7 +29,7 @@ function M:StyleButton(button)
         if S and S.HandleButton and button.HookScript then S:HandleButton(button);button.mrcStyled=true
         elseif button.SetTemplate then button:SetTemplate("Default");button.mrcStyled=true end
     end
-    if button.GetFontString then self:StyleFont(button:GetFontString(),nil,{.88,.9,.92}) end
+    if button.GetFontString then self:StyleFont(button:GetFontString(),nil,{.88,.9,.92});local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];if L and not button.mortoizeFittedLabel then L:FitButton(button)end end
 end
 function M:StyleActivePanels()
     if InCombatLockdown() then return end

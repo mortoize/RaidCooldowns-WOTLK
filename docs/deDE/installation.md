@@ -47,6 +47,7 @@ Addonordner:
 - `Mortoizes_RaidCooldowns_Visual`
 - `Mortoizes_RaidCooldowns_ZG`
 - `Mortoizes_RaidCooldowns_ZulAman`
+- `Mortoizes_RaidCooldowns_Documentation`
 
 Sichern Sie SavedVariables mit dem Client, der vor einem Update geschlossen wurde. Primär gespeicherte Variablen: MortoizesRaidCooldownsDB, MortoizesRaidCooldownsAccountDB. Modulordner und alte Einstellungen aufbewahren; WTF nicht mit Dateien anderer überschreiben.
 

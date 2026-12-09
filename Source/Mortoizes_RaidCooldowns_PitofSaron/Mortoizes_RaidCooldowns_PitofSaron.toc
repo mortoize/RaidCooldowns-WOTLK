@@ -1,6 +1,6 @@
 ## Interface: 30300
-## Title: MRC - Pit of Saron
-## Version: 0.1.7-RC7
+## Title: |cffd7b56dMRC - Pit of Saron|r
+## Version: 0.1.8
 ## Dependencies: Mortoizes_RaidCooldowns
 ## LoadOnDemand: 1
 

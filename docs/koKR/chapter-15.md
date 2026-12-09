@@ -9,3 +9,13 @@ Whisper 도움: ?help invite. AutoInvite를 결코 시작하지 않습니다. ws
 채팅 autoinvite는 Guild/Whisper, sender 카테고리/ranks 및 크기 제한과 함께 별도의 세션 스위치입니다. 하나의 암호 (기본 +), 전체 메시지로 민감한 경우; 추가 명령 단어 또는 로컬 Allow/deny 목록이 없습니다. 네이티브 Ignore는 존중됩니다. AutoInvite, 버프 시계 및 Minimap에는 독립적 인 EC 페이지가 있습니다. 첫 번째 허용 된 회원을위한 솔로 대기 raid로 변환하기 전에. 모든 소스 공유 한 경계표. Missing-member 초대는 기존 그룹을 보존합니다. Disband/reinvite는 미리보기와 명시된 확인을 요구합니다. 중지는 제거를 완료할 수 없습니다. Loot/difficulty는 변경되지 않습니다.
 제품정보
 자신의 EC 페이지에 Healer Mana 및 전투 시간을 활성화하십시오. 둘 다 고유 ElvUI 움직여 투명한 배경이 있습니다. Healer Mana는 치유 당 1개의 name/percentage 줄을 보여줍니다. Yellow/red 임계 값은 슬라이더 (과태 65%/30%); 황색의 밑에 빨간 체재입니다. 지역 경고는 기본적으로 전투에: 황색은 침묵합니다, 빨간 사용 DBM 1; 각 수준에는 스위치, 건강한 선택 및 국부적으로 시험이 있습니다. 한 번에 레벨 경고와 복구의 3 % 포인트 후 리어스. 중요한 것은 첫째로 옵니다; 몇몇 healers는 1개의 경고를 공유할지도 모릅니다. 샘플은 명시된 테스트를 제외하고 침묵합니다. 패널은 buffs를 검사하거나 지원 할당을 계산하지 않습니다. 열, 성장, 가늠자, 크기 및 간격은 구성할 수 있습니다. 전투 시간 측정 실제적인 전투, Pull/Break 카운트 다운; 그것은 또한 할당 자동화로 작동합니다.
+
+# DKP, invitations, DBM and Cell
+
+`?help dkp` describes your net/gross balance and DKP-bank. `?dkp` reads your balance; `?dkp CharacterName` reads another character. The machine-readable balance response is retained. `?help dkp link` and `?help dkp requests` explain `?dkp link MainName`: a bank-link request, separate from GRM main/alt. It neither merges balances nor approves itself. Pending waits for approval; writing waits for native Officer Note acknowledgement. Rights, identity and financial work are revalidated. Wait five seconds between DKP requests.
+
+`?help invite`, `?help invite conditions` and `?help invite states` explain MRC AutoInvite. The organizer starts it explicitly. Send the exact word; the default is `+`. A custom word is private unless explicitly shared with eligible requesters. Enabled channel, guild rank/friends/audience, level, selected Premade character, native invite rights, combat, existing membership and free raid places remain authoritative. Help starts nothing. A sent invitation is not joined membership. Stopping cancels unsent work and does not replay it later.
+
+`?help dbm` describes the native `status` whisper during an active boss fight. DBM owns AutoRespond, safe-sender checks and the raid leader's status-whisper restriction. Helper does not invoke or replace DBM's responder.
+
+`?help cell` lists the receiver's current Spell Request keyword patterns; `?help cell conditions` explains the conditions. Patterns are case-insensitive Lua patterns. Cell may require a known Spell, free Cooldown, missing Buff and a visible group unit. A request indicator or Cooldown reply is not a cast confirmation; no automatic cast is performed. Queued help is invalidated if keywords or relevant settings change.

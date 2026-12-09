@@ -1,6 +1,6 @@
-local M={version="0.1.7-RC7",schema=1,roster={},caps={},tasks={},history={},revision=0}
+local M={version="0.1.8",schema=1,roster={},caps={},tasks={},history={},revision=0}
 MortoizesRaidCooldowns=M
-M.title="Mortoize's |cffd7b56dRaid|r |cff76b8e7Cooldowns|r"
+M.title="|cff76b8e7Mortoize's|r |cffd7b56dRaid Cooldowns|r"
 function M:Copy(v) if type(v)~="table" then return v end local t={} for k,x in pairs(v) do t[k]=self:Copy(x) end return t end
 function M:Finite(n) return type(n)=="number" and n==n and n~=math.huge and n~=-math.huge end
 function M:Text(en,hu) return self.db and self.db.language=="huHU" and hu or en end

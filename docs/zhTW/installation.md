@@ -47,6 +47,7 @@
 - `Mortoizes_RaidCooldowns_Visual`
 - `Mortoizes_RaidCooldowns_ZG`
 - `Mortoizes_RaidCooldowns_ZulAman`
+- `Mortoizes_RaidCooldowns_Documentation`
 
 在更新前關閉客戶端後備份SavedVariables.  主儲存變數:莫多伊澤斯萊德CooldownsDB,莫多伊澤斯萊德CooldownsAccountDB. 儲存模組資料夾和舊設定; 不要覆蓋其它檔案的 WTF 。
 

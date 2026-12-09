@@ -51,12 +51,26 @@ p.status=function()
     return M.autoInviteEnabled and "ready" or "inactive"
 end
 p.stamp=function() return tostring(token()).."/"..tostring(M.autoInviteEnabled).."/"..tostring(W.settings.publishInviteWord).."/"..tostring(not M.InviteGuildFresh or M:InviteGuildFresh()) end
-p.help=function(ctx)
+p.helpWhenUnavailable=true
+p.topics={"conditions","states"}
+p.help=function(ctx,topic)
+    if topic and topic~="conditions" and topic~="states" then return {W:T("Topic not found. Use ?help invite.","Nincs ilyen téma. Használd: ?help invite.",ctx.language)} end
+    if topic=="conditions" then return {
+        W:T("The organizer starts AutoInvite in MRC. The exact invitation word, enabled whisper channel, allowed guild rank/friends/audience and minimum level are checked.","Az AutoInvite-ot a szervező indítja az MRC-ben. A pontos meghívási szó, az engedélyezett whispercsatorna, guildrang/barátok/kérdezők és minimum szint ellenőrzött.",ctx.language),
+        W:T("An active Premade accepts its selected characters only. Native invite rights, combat, group membership and free raid places are checked again before sending.","Az aktív Premade csak a kiválasztott karaktereit fogadja. Küldés előtt újra ellenőrzi a natív meghívási jogot, combatot, csoporttagságot és szabad raidhelyet.",ctx.language),
+        W:T("A custom word is private unless the organizer explicitly shares it with eligible requesters. Help does not start AutoInvite or queue an invitation.","Az egyedi szó privát, amíg a szervező kifejezetten meg nem osztja az engedett kérdezőkkel. A súgó nem indít AutoInvite-ot és nem tesz meghívást sorba.",ctx.language)} end
+    if topic=="states" then return {
+        W:T("Waiting for guild data is temporary; the current request has a bounded wait. Full means waiting for a raid place; invited means a native invitation was sent, not that the player joined.","A guildadatra várás átmeneti; az aktuális kérés csak korlátozott ideig vár. A full szabad raidhelyre várást jelent; az invited elküldött natív meghívás, nem csatlakozás.",ctx.language),
+        W:T("Joined is observed membership. Cancelled, rejected or unconfirmed needs the organizer. Stopping AutoInvite cancels unsent work; it is not replayed after restart.","A joined megfigyelt csoporttagság. Cancelled, rejected vagy unconfirmed esetén a szervező segít. Az AutoInvite leállítása törli az el nem küldött munkát; újraindításkor nem ismétli meg.",ctx.language)} end
+    if not M.autoInviteEnabled then return {
+        W:T("The organizer must start AutoInvite in MRC. No stopped request is saved for later.","Az AutoInvite-ot a szervezőnek kell indítania az MRC-ben. Leállított állapotban a kérés nem marad későbbre.",ctx.language),
+        "?help invite conditions | ?help invite states"} end
     local word=token()
     local fresh=not M.InviteGuildFresh or M:InviteGuildFresh()
     local share=ctx.localOnly or word=="+" or W.settings.publishInviteWord==true and fresh
     return {share and W:T("Send exactly: ","Pontosan ezt küldd: ",ctx.language)..word or W:T("Ask the raid organizer for the invitation word.","A meghívási szót a raid szervezőjétől kérd.",ctx.language),
-        W:T("AutoInvite is active; current sender, raid and capacity checks still apply.","Az AutoInvite aktív; a küldő-, raid- és létszámfeltételek továbbra érvényesek.",ctx.language)}
+        W:T("AutoInvite is active; current sender, raid and capacity checks still apply.","Az AutoInvite aktív; a küldő-, raid- és létszámfeltételek továbbra érvényesek.",ctx.language),
+        "?help invite conditions | ?help invite states"}
 end
 p.execute=function(ctx,root,arg,text) M:HandleInviteChat("WHISPER",text,ctx.character) end
 W:RegisterProvider(p);M.whisperProvider=true

@@ -68,7 +68,7 @@ function M:ApplyPremadeSelection()
     local f=self.premadeFrame;local pending=f and f.pending and self:Copy(f.pending)
     if not pending or not pending.characterKey then return false,"Choose a character and build first"end
     local c=self.premadeCharacters and self.premadeCharacters[pending.characterKey];local choice,role=self:PremadeSpecChoice(c and c.class,pending.plannedSpec)
-    if not choice then self.managementStatus=self:Text("Choose the specialization to bring.","Válaszd ki a hozott specializációt.");self:RefreshPremadeEditor();return false,self.managementStatus end
+    if not choice then self.managementStatus=self:Text("Choose the specialization to bring.","Válaszd ki a hozott specet.");self:RefreshPremadeEditor();return false,self.managementStatus end
     local ok,why=self:SelectPremadeBuild(pending.mainKey,pending.characterKey,pending.build);if not ok then self.managementStatus=why;self:RefreshPremadeEditor();return false,why end
     local s=self:PremadeSlot(self.premadeSelected)
     s.plannedSpec=choice.id;s.specManual=true;s.role=role;s.roleManual=true;s.roleUncertain=nil;if role~="TANK"then s.mainTank=false end
@@ -134,7 +134,7 @@ function M:RefreshPremadeEditor()
     for i,b in ipairs(f.specs)do local choice=choices[i];self:Visible(b,choice~=nil)
         if choice then b.value=choice.id;b:SetText(choice.text);b:Enable();self:EditorSelectedRow(b,pending.plannedSpec==choice.id);local _,role=self:PremadeSpecChoice(c.class,choice.id);self:EditorTip(b,choice.text.." | "..(role or "?"))end
     end
-    f.specState:SetText(pending.role and(self:Text("Role: ","Szerep: ")..pending.role)or self:Text("Choose a specialization.","Válassz specializációt."))
+    f.specState:SetText(pending.role and(self:Text("Role: ","Szerep: ")..pending.role)or self:Text("Choose a specialization.","Válassz specet."))
     self:Visible(f.moveGroup,s~=nil)
     for key,b in pairs(f.flags)do self:EditorSelectedRow(b,pending[key]);local allowed=c and(key~="mainTank"or pending.role=="TANK")and(key~="assist"or not pending.leader);if allowed then b:Enable()else b:Disable()end end
     f.apply:SetText(s and self:Text("Replace brought character","Hozott karakter cseréje")or self:Text("Add brought character","Hozott karakter felvétele"));if c and pending.plannedSpec then f.apply:Enable()else f.apply:Disable()end
@@ -173,7 +173,7 @@ function M:OpenPremadeEditor()
         f.filters={};for i,role in ipairs({"ALL","TANK","HEAL","DPS"})do local v=role;local b=self:EditorListRow(f,20+(i-1)*48,207,44,23);f.filters[role]=b;b:SetText(role=="ALL"and M:Text("All","Mind")or role);b:SetScript("OnClick",function()f.role=v;M:RefreshPremadeEditor()end)end
         f.mains=self:EditorScroll(f,20,237,194,400,43);f.mains.plain=true;f.mainState=self:EditorLabel(f,"",20,640,190,10)
         f.mainTitle=self:EditorLabel(f,"MAIN: -",242,158,296);f.inRaid=self:EditorLabel(f,"",242,181,296,10);self:EditorLabel(f,"Character / spec / build",242,203,184,10);self:EditorLabel(f,"GS",434,203,46,10);self:EditorLabel(f,"GLS",486,203,46,10)
-        f.characters=self:EditorScroll(f,242,226,298,245,128);f.characters.plain=true;self:EditorLabel(f,self:Text("Specialization to bring","Hozott specializáció"),242,485,296,10)
+        f.characters=self:EditorScroll(f,242,226,298,245,128);f.characters.plain=true;self:EditorLabel(f,self:Text("Specialization to bring","Hozott spec"),242,485,296,10)
         f.specs={};for i=1,6 do local b=self:EditorListRow(f,242+((i-1)%3)*100,506+math.floor((i-1)/3)*29,94,26);f.specs[i]=b;b:SetScript("OnClick",function()M:EditPremadePendingSpec(b.value)end)end
         f.specState=self:EditorLabel(f,"",242,566,296,10)
         f.flags={};for i,item in ipairs({{"mainTank","MT"},{"assist","Assist"},{"leader","RL"},{"lootMaster","LM"}})do local key=item[1];local b=self:EditorListRow(f,242+(i-1)*74,586,68,24);b:SetText(item[2]);b:SetScript("OnClick",function()M:EditPremadePendingFlag(key)end);f.flags[key]=b

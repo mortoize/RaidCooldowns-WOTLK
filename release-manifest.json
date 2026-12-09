@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidCooldowns",
   "repository": "mortoize/RaidCooldowns-WOTLK",
-  "version": "0.1.7-RC7",
-  "previous_version": "0.1.7-RC6",
+  "version": "0.1.8",
+  "previous_version": "0.1.7-RC11",
   "roots": [
     "Mortoizes_RaidCooldowns",
     "Mortoizes_RaidCooldowns_AQ20",
@@ -627,6 +627,15 @@
   },
   "tests": [
     [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_release_integration_gate.py"
+    ],
+    [
       "Development/localization.py",
       "--check"
     ],
@@ -671,10 +680,42 @@
     ],
     [
       "Development/test_native_guild_query.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_terminology_layout.py"
+    ],
+    [
+      "Development/test_documentation_controls.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_design_identity.py"
+    ],
+    [
+      "Development/test_whisper_help.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Local original-WotLK guild query performance revision, unpublished. Native membership queries avoid repeated detailed Lua roster scans; rank/note authorization remains separate. Native FPS/DC acceptance pending.",
-  "previous_local_candidate": "0.1.7-RC2"
+  "release_notes": "Stable release of the latest maintained original-WotLK candidate, including the reviewed functionality and interoperability repairs, complete installation folder lists and current ten-language documentation. API/capability/data schemas remain independently versioned; matching addon release numbers are not required. Offline checks and native client acceptance remain separate.",
+  "previous_local_candidate": "0.1.7-RC2",
+  "integration": {
+    "required": true,
+    "suite": "Development/release_integration.py",
+    "lock": "Development/integration-lock.json",
+    "architecture": "Development/integration-architecture.json",
+    "selection": "candidate_contracts",
+    "schema": 2
+  }
 }

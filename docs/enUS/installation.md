@@ -47,6 +47,7 @@ Addon folders:
 - `Mortoizes_RaidCooldowns_Visual`
 - `Mortoizes_RaidCooldowns_ZG`
 - `Mortoizes_RaidCooldowns_ZulAman`
+- `Mortoizes_RaidCooldowns_Documentation`
 
 Back up SavedVariables with the client closed before an update. Primary stored variables: MortoizesRaidCooldownsDB, MortoizesRaidCooldownsAccountDB. Preserve module folders and old settings; do not overwrite WTF with someone else's files.
 

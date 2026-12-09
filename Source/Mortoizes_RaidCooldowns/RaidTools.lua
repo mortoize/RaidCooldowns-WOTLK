@@ -2,6 +2,7 @@ local M=MortoizesRaidCooldowns
 function M:RaidToolsSettings()
     local d=self.db.raidTools;if type(d)~="table" then d={};self.db.raidTools=d end
     if not d.watchOpenVersion then d.autoReady=true;d.watchOpenVersion=1 end
+    d.autoReady=true -- The response window is required, including legacy RUIS templates.
     d.autoPull=false -- Pull never opens the ready-check sidekick.
     local defaults={rows=2,enabled=true,scale=1,gap=4,pullLeft=10,pullRight=20,pullMiddle=0,breakMinutes=5,autoPull=false,autoReady=true,closeCombat=true,chat=false,countdown=3,finalSound=1}
     for k,v in pairs(defaults) do if d[k]==nil then d[k]=v end end

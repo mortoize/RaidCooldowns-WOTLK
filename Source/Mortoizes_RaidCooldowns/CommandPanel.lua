@@ -370,12 +370,12 @@ function M:CommandPanelOptions()
         local spec=s;args[spec[1]]={type="range",name=self:Text(spec[2],spec[3]),order=6+i,min=spec[4],max=spec[5],step=spec[6],get=function() return d[spec[1]] end,set=function(_,v) d[spec[1]]=v;change() end}
     end
     local choices={type="group",name=self:Text("Abilities","Spellek"),inline=true,order=20,args={}}
-    local classes={all=self:Text("All classes","Minden kaszt")}
+    local classes={all=self:Text("All classes","Minden class")}
     for _,f in ipairs(families) do
         local class=self.abilities[f].class
         classes[class]=self.DocumentationLocale and self.DocumentationLocale:ClassName(class)or LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE[class]or class
     end
-    choices.args.classFilter={type="select",order=0,width="full",name=self:Text("Class","Kaszt"),values=classes,
+    choices.args.classFilter={type="select",order=0,width="full",name=self:Text("Class","Class"),values=classes,
         get=function() return self.panelAbilityClass or "all" end,set=function(_,class) self.panelAbilityClass=class end}
     for i,f in ipairs(families) do local family=f;choices.args[f]={type="toggle",order=i,width=1.5,name=self.warningNames[f],
         hidden=function() return self.panelAbilityClass and self.panelAbilityClass~="all" and self.panelAbilityClass~=self.abilities[family].class end,get=function() return not d.hidden[family] end,set=function(_,v) d.hidden[family]=not v or nil;change() end} end

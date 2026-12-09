@@ -9,7 +9,7 @@ local function phase(rule,m,mode)
     return 4,0
 end
 function M:BossSummaryTiming(rule,boss,mode)
-    if rule.shout then return self:Text("Maintain buff","Fenntartás") end
+    if rule.shout then return self:Text("Maintain buff","Buff fenntartása") end
     if rule.burst then
         if self:BurstMode(rule,mode)=="pull" then return "Pull +"..self:BurstDelay(rule,mode).."s" end
         if self:BurstMode(rule,mode)=="stage" then return "DBM stage "..tostring(rule.burstValue) end

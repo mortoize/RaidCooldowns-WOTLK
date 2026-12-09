@@ -47,6 +47,7 @@
 - `Mortoizes_RaidCooldowns_Visual`
 - `Mortoizes_RaidCooldowns_ZG`
 - `Mortoizes_RaidCooldowns_ZulAman`
+- `Mortoizes_RaidCooldowns_Documentation`
 
 Резервное копирование сохраненных переменных с клиентом, закрытым перед обновлением. Основные хранимые переменные: MortoizesRaidCooldownsDB, MortoisesRaidCooldownsAccountDB. Сохраните папки модулей и старые настройки; не перезаписывайте WTF с чужими файлами.
 

@@ -1,6 +1,6 @@
 ## Interface: 30300
-## Title: MRC - Blackwing Lair
-## Version: 0.1.7-RC7
+## Title: |cffd7b56dMRC - Blackwing Lair|r
+## Version: 0.1.8
 ## LoadOnDemand: 1
 ## Dependencies: Mortoizes_RaidCooldowns
 Encounters.lua

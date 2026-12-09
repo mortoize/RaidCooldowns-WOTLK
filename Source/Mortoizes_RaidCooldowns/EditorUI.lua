@@ -19,7 +19,7 @@ function M:EditorLine(parent,x,y,width)
     local t=parent:CreateTexture(nil,"BORDER");t:SetTexture("Interface\\Buttons\\WHITE8X8");if t.SetVertexColor then t:SetVertexColor(.3,.33,.38,.65)end;t:SetPoint("TOPLEFT",parent,"TOPLEFT",x,-y);t:SetSize(width,1);return t
 end
 function M:EditorWindowStyle(f,title)
-    self:ClearPanelBackdrop(f.header);f.header:SetText(__m("|cffd7b56dMortoize's Raid Cooldowns|r  |cff76b8e7")..title..__m("|r"))
+    self:ClearPanelBackdrop(f.header);f.header:SetText(__m("|cff76b8e7Mortoize's|r |cffd7b56dRaid Cooldowns|r  |cff76b8e7")..title..__m("|r"))
     local label=f.header:GetFontString();if label then label:ClearAllPoints();label:SetPoint("LEFT",f.header,"LEFT",8,0);label:SetPoint("RIGHT",f.header,"RIGHT",-8,0);label:SetJustifyH("LEFT")end
     if not f.editorHeaderLine then f.editorHeaderLine=self:EditorLine(f,10,35,f:GetWidth()-20)end
     f.editorHeaderLine:SetWidth(f:GetWidth()-20)

@@ -1,9 +1,9 @@
 ## Interface: 30300
 ## X-MWH-Provider: 1
-## Title: |cff1784d1ElvUI|r Mortoize's |cffd7b56dRaid|r |cff76b8e7Cooldowns|r
+## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dRaid Cooldowns|r
 ## Notes: Raid assignments, observed effects and DBM timing. Warmane 3.3.5a.
 ## Author: Mortoize
-## Version: 0.1.7-RC7
+## Version: 0.1.8
 ## Dependencies: ElvUI, DBM-Core
 ## X-Part-Of: ElvUI
 ## OptionalDeps: ElvUI_InspectData, Mortoizes_RaidFails, PallyPower, ElvUI_GRM
