@@ -5,7 +5,7 @@ from lupa.lua51 import LuaRuntime
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'Source/Mortoizes_RaidCooldowns'
 DEV = ROOT / 'Development'
-FILES = [f for f in (SRC / 'Mortoizes_RaidCooldowns.toc').read_text().splitlines() if f.endswith('.lua')]
+FILES = [f.replace('\\', '/') for f in (SRC / 'Mortoizes_RaidCooldowns.toc').read_text().splitlines() if f.endswith('.lua')]
 MEMBERS = ['Aegis', 'Grace', 'Shade', 'Ember', 'Ash']
 
 def metadata_fields(source=SRC, addon='Mortoizes_RaidCooldowns'):
@@ -77,7 +77,7 @@ function UnitFactionGroup() return "Alliance" end
         run_chunk = v.eval('function(code,addon,private) return assert(loadstring(code))(addon,private) end')
         for file in toc:
             if file.endswith('.lua'):
-                run_chunk((folder / file).read_text(encoding='utf-8'), addon, private)
+                run_chunk((folder / file.replace('\\', '/')).read_text(encoding='utf-8'), addon, private)
         loaded.append(addon)
         v.globals().event('ADDON_LOADED', addon)
         return True
