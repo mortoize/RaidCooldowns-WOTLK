@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidCooldowns",
   "repository": "mortoize/RaidCooldowns-WOTLK",
-  "version": "0.1.8",
-  "previous_version": "0.1.7-RC11",
+  "version": "0.1.9",
+  "previous_version": "0.1.8",
   "roots": [
     "Mortoizes_RaidCooldowns",
     "Mortoizes_RaidCooldowns_AQ20",
@@ -623,7 +623,9 @@
     "Mortoizes_RaidCooldowns_ZG/Encounters.lua": "Source/Mortoizes_RaidCooldowns_ZG/Encounters.lua",
     "Mortoizes_RaidCooldowns_ZG/Mortoizes_RaidCooldowns_ZG.toc": "Source/Mortoizes_RaidCooldowns_ZG/Mortoizes_RaidCooldowns_ZG.toc",
     "Mortoizes_RaidCooldowns_ZulAman/Encounters.lua": "Source/Mortoizes_RaidCooldowns_ZulAman/Encounters.lua",
-    "Mortoizes_RaidCooldowns_ZulAman/Mortoizes_RaidCooldowns_ZulAman.toc": "Source/Mortoizes_RaidCooldowns_ZulAman/Mortoizes_RaidCooldowns_ZulAman.toc"
+    "Mortoizes_RaidCooldowns_ZulAman/Mortoizes_RaidCooldowns_ZulAman.toc": "Source/Mortoizes_RaidCooldowns_ZulAman/Mortoizes_RaidCooldowns_ZulAman.toc",
+    "Mortoizes_RaidCooldowns/DKPLootBridge.lua": "Source/Mortoizes_RaidCooldowns/DKPLootBridge.lua",
+    "Mortoizes_RaidCooldowns/PremadeNativeRoles.lua": "Source/Mortoizes_RaidCooldowns/PremadeNativeRoles.lua"
   },
   "tests": [
     [
@@ -704,11 +706,26 @@
     ],
     [
       "Development/test_whisper_help.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_raid_loot_roles.py"
+    ],
+    [
+      "Development/test_premade_performance.py"
+    ],
+    [
+      "Development/test_shared_premades.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Stable release of the latest maintained original-WotLK candidate, including the reviewed functionality and interoperability repairs, complete installation folder lists and current ten-language documentation. API/capability/data schemas remain independently versioned; matching addon release numbers are not required. Offline checks and native client acceptance remain separate.",
+  "release_notes": "Fix protected Main Tank assignment during Premade invite/reinvite using an explicit secure click with roster acknowledgement. Preserve subgroup placement and a single Main Tank. Read effective Loot Master context from optional GuildDKP capabilities without changing saved plans or taking over native loot writes. Secure assignment and optional-partner regressions run in mandatory CI. Original WoW 3.3.5a (12340), Lua 5.1. Offline regression evidence is separate from native raid/combat/render acceptance.",
   "previous_local_candidate": "0.1.7-RC2",
   "integration": {
     "required": true,

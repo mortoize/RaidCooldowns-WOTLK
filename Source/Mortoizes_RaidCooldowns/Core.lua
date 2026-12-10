@@ -1,4 +1,4 @@
-local M={version="0.1.8",schema=1,roster={},caps={},tasks={},history={},revision=0}
+local M={version="0.1.9",schema=1,roster={},caps={},tasks={},history={},revision=0}
 MortoizesRaidCooldowns=M
 M.title="|cff76b8e7Mortoize's|r |cffd7b56dRaid Cooldowns|r"
 function M:Copy(v) if type(v)~="table" then return v end local t={} for k,x in pairs(v) do t[k]=self:Copy(x) end return t end

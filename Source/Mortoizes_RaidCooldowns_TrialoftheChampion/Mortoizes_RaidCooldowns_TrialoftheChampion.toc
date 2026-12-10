@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Title: |cffd7b56dMRC - Trial of the Champion|r
-## Version: 0.1.8
+## Version: 0.1.9
 ## Dependencies: Mortoizes_RaidCooldowns
 ## LoadOnDemand: 1
 

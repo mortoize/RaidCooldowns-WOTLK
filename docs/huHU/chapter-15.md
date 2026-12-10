@@ -19,3 +19,9 @@ A `?help invite`, `?help invite conditions` és `?help invite states` az MRC Aut
 A `?help dbm` az aktív bossfight alatti natív `status` whispert írja le. Az AutoRespond, a küldő ellenőrzése és az RL statuswhisper-tiltása a DBM feladata. A Helper nem hívja és nem helyettesíti a DBM válaszolóját.
 
 A `?help cell` a fogadó aktuális Spell Request kulcsszómintáit sorolja, a `?help cell conditions` a feltételeket magyarázza. A kulcsszavak kis- és nagybetűtől független Lua-minták. A Cell előírhat ismert Spellt, szabad Cooldownt, hiányzó Buffot és látható csoporttagot. A kérésjelzés vagy Cooldown-válasz nem cast-visszaigazolás; nincs automatikus cast. Kulcsszó vagy érintett beállítás változásakor a várakozó súgó érvénytelenedik.
+
+## Main Tank és DKP lootbeállítás
+
+Több Tank tervezhető, de csak egy Main Tank jelölhető. A meghívás és az újrahívás nem hívhatja közvetlenül a védett MT-műveletet. Az AutoInvite ablak Main Tank jelölés alkalmazása gombjára harcon kívül kattints. A gomb törli a régi natív MT-jelöléseket és alkalmazza a terv egyetlen MT-jét; MT nélküli tervnél csak töröl. A kattintás után még a raid tényleges visszajelzésére vár. Harc, leállítás, jogvesztés vagy megváltozott célpont nem alkalmazhat korábbi előkészítést.
+
+Az LM kijelzése az azonos raidhez, mérethez és guild/realmhez tartozó DKP-beállítást követi. A mentett terv saját LM-jelzése megmarad. A natív lootmódot és küszöböt a DKP állítja; a Premade nem vált automatikusan Master Lootra. DKP nélkül vagy nem megfelelő profillal külön várakozó állapot látható. A csoportbeosztás, MT, loot és RL-átadás külön eredményt kap; a loot várakozása nem akadályozza a csoportokat vagy az RL átadását. Az új RL-nek külön kell indítania a saját meghívási munkamenetét.

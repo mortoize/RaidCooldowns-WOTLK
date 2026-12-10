@@ -227,7 +227,9 @@ function M:StartPremade()
     self:RefreshWorkspace("management");if self.RefreshPremadeEditor then self:RefreshPremadeEditor()end;return true
 end
 function M:StopPremade()
+    self.lastPremadeResult=self.premadeSession or self.lastPremadeResult
     self.premadeSession=nil
+    if self.InvalidatePremadeMT then self:InvalidatePremadeMT()end
     if self.CancelInviteSource then self:CancelInviteSource("premade")end
     if self.UpdateRaidServiceEvents then self:UpdateRaidServiceEvents()end
 end
@@ -259,9 +261,7 @@ function M:ApplyPremadeMember(slot,unit,session)
     local guid=UnitGUID(unit);if not guid or not self.roster[guid]then return end
     session.applied=session.applied or {};local state=session.applied[guid]or {};session.applied[guid]=state
     if not slot.roleUncertain and not state.role and self:CanEditGroupRole(guid)then state.role=self:SetGroupRole(guid,slot.role,slot.mainTank)and true or nil end
-    if slot.mainTank and SetPartyAssignment and GetPartyAssignment and not GetPartyAssignment("MAINTANK",unit)and not state.nativeMTRequested then
-        state.nativeMTRequested=true;SetPartyAssignment("MAINTANK",unit)
-    end
+    -- Native Main Tank is applied only by the explicit secure UI button.
     local raid=GetNumRaidMembers and GetNumRaidMembers()or 0
     if slot.assist and raid>0 and not state.assist then
         local index=tonumber(unit:match("^raid(%d+)$"));local rank;if index then rank=select(2,GetRaidRosterInfo(index))end

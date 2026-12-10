@@ -19,3 +19,9 @@ Habilitar el Calentador Mana y Combate Tiempo en sus propias páginas EC. Ambos 
 `?help dbm` describes the native `status` whisper during an active boss fight. DBM owns AutoRespond, safe-sender checks and the raid leader's status-whisper restriction. Helper does not invoke or replace DBM's responder.
 
 `?help cell` lists the receiver's current Spell Request keyword patterns; `?help cell conditions` explains the conditions. Patterns are case-insensitive Lua patterns. Cell may require a known Spell, free Cooldown, missing Buff and a visible group unit. A request indicator or Cooldown reply is not a cast confirmation; no automatic cast is performed. Queued help is invalidated if keywords or relevant settings change.
+
+## Main Tank and DKP loot settings
+
+A plan may contain several Tanks and at most one Main Tank. Invitations and reinvites never call protected MT assignment directly. Outside combat, click Apply native Main Tank in AutoInvite. The action clears previous native MT flags and applies the plan's one MT; a plan without MT clears the flags only. The click waits for actual native raid confirmation. Combat, stopping, authority loss or a changed recipient invalidates a prepared action.
+
+The effective LM follows the DKP context for the same raid, size and guild/realm while preserving the saved plan's own LM flag. DKP owns native loot method and threshold; Premade never forces Master Loot. An absent provider or unsuitable profile is reported separately. Group placement, MT, loot and leader handover have independent outcomes. Waiting for loot does not block placement or leader handover. The new leader must start their own invitation session explicitly.

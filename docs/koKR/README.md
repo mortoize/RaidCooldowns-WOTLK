@@ -1,6 +1,6 @@
 # Mortoizes_RaidCooldowns — 한국어
 
-> 버전 `0.1.8` 문서 (정식 릴리스).
+> 버전 `0.1.9` 문서 (정식 릴리스).
 
 - [설치 및 업데이트](installation.md)
 - [Mana 교체/LK 오프닝](chapter-1.md)

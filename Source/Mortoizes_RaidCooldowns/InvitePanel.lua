@@ -16,6 +16,11 @@ function M:RefreshInvitePanel()
     local p=self:ManagementSettings().premades[self:ManagementSettings().selected or ""];f.plan:SetText(p and(p.name.." | "..#p.slots.." / "..p.size)or self:Text("Choose a saved plan","Válassz mentett tervet"))
     local d=self:InviteSettings();f.settings:SetText((d.guildChat and __m("Guild ")or "")..(d.whisper and __m("Whisper")or "").." | "..d.password..__m(" | max ")..d.maximum)
     f.status:SetText(self:ManagementSummary())
+    local session=self.premadeSession;self:RefreshPremadeLoot(session)
+    if f.raidStatus then
+        f.raidStatus:SetText(session and('LM: '..tostring(session.effectiveLM or'-')..' | Loot: '..self:PremadeOperationText(session.lootStatus)..'\nMT: '..self:PremadeOperationText(session.mtStatus))or self:Text('Start the saved plan to apply raid roles.','A raidszerepek alkalmazásához indítsd el a mentett tervet.'))
+    end
+    self:PreparePremadeMT()
     if f.inputs then
         for key,input in pairs(f.inputs)do if not input:HasFocus()then input:SetText(tostring(d[key]or ""))end end
         for key,b in pairs(f.toggles)do local selected=d[key]and true or false;M:EditorSelectedRow(b,selected);b:SetText((selected and __m("[x] ")or "[ ] ")..b.caption)end
@@ -29,8 +34,9 @@ end
 function M:OpenInvitePanel()
     local f=self.inviteFrame
     if not f then
-        f=self:CreateReadOnlyWindow("MRC_InviteControl","AutoInvite",800,610);self.inviteFrame=f;f:SetPoint("CENTER",UIParent,"CENTER",0,0)
+        f=self:CreateReadOnlyWindow("MRC_InviteControl","AutoInvite",800,650);self.inviteFrame=f;f:SetPoint("CENTER",UIParent,"CENTER",0,0)
         self:EditorWindowStyle(f,"AutoInvite");f.inputs={};f.toggles={}
+        f:HookScript('OnHide',function()M:InvalidatePremadeMT()end)
         self:EditorSection(f,"Chat AutoInvite",10,48,780,78)
         f.chat=self:EditorButton(f,"",20,65,300,function()M:ManagementAction(function()return M:SetAutoInvite(not M.autoInviteEnabled)end);M:RefreshInvitePanel()end)
         f.settings=self:EditorLabel(f,"",335,69,440)
@@ -61,15 +67,16 @@ function M:OpenInvitePanel()
         self:EditorSection(f,self:Text("Recent requests","Legutóbbi kérések"),10,323,780,146)
         f.activity=self:EditorLabel(f,"",22,337,750);f.activityRows={}
         for i=1,5 do f.activityRows[i]=self:EditorLabel(f,"",22,358+(i-1)*20,750,11)end
-        self:EditorSection(f,self:Text("Saved Premade","Mentett Premade"),10,492,780,65)
+        self:EditorSection(f,self:Text("Saved Premade","Mentett Premade"),10,492,780,100)
         f.plan=self:EditorButton(f,"",20,512,370,function()
             local items={};for id,p in pairs(M:ManagementSettings().premades)do items[#items+1]={text=p.name.." | "..p.size,value=id}end;table.sort(items,function(a,b)return a.text<b.text end)
             M:EditorChoice(f.plan,"Saved Premade",items,function(id)M:EditorGuard(f.plan,M.premadeDraftDirty,function()return M:SavePremade()end,function()M:LoadPremade(id);M:RefreshInvitePanel()end)end)
         end)
         f.premade=self:EditorButton(f,"",410,512,370,function()if M.premadeSession then M:StopPremade()else M:ManagementAction(function()return M:StartPremade()end)end;M:RefreshInvitePanel()end)
-        self:EditorButton(f,"EC: AutoInvite",20,568,150,function()M:OpenOptions("autoinvite")end)
-        self:EditorButton(f,"Premade",180,568,120,function()M:OpenPremadeGroups()end)
-        f.status=self:EditorLabel(f,"",316,573,465,11)
+        f.raidStatus=self:EditorLabel(f,'',20,544,500,11);f.raidStatus:SetHeight(40)
+        self:EditorButton(f,"EC: AutoInvite",20,608,150,function()M:OpenOptions("autoinvite")end)
+        self:EditorButton(f,"Premade",180,608,120,function()M:OpenPremadeGroups()end)
+        f.status=self:EditorLabel(f,"",316,613,465,11);f.status:SetHeight(24)
     end
     self:ShowToolWindow(f);self:RefreshInvitePanel();return true
 end

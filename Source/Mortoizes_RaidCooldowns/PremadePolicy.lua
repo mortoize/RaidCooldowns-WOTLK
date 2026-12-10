@@ -93,7 +93,8 @@ function M:SetPremadeFlag(id,key,value)
     self:PremadeEdited();return true
 end
 function M:PremadeFlagText(s)
-    local out={};for _,v in ipairs({{"mainTank","MT"},{"assist","Assist"},{"leader","RL"},{"lootMaster","LM"}})do if s[v[1]]then out[#out+1]=v[2]end end;return table.concat(out," / ")
+    local out={};for _,v in ipairs({{"mainTank","MT"},{"assist","Assist"},{"leader","RL"}})do if s[v[1]]then out[#out+1]=v[2]end end
+    if self:PremadeEffectiveLootMaster(s)then out[#out+1]='LM'end;return table.concat(out," / ")
 end
 function M:ChoosePremadeGroup(anchor,id)
     local s=self:PremadeSlot(id);if not s then return end;local list={};local plan=self:PremadeDraft();local counts={}
@@ -109,6 +110,8 @@ function M:ChoosePremadeGroup(anchor,id)
 end
 -- Session-only native changes. Plan editing and saving have no raid side effects.
 function M:ApplyPremadeRaidRoles(session)
+    self:RefreshPremadeLoot(session)
+    self:PreparePremadeMT(session)
     if self.premadeSession~=session or self.raidSetup or InCombatLockdown()or not self:CanInvitePlayers(true)or(GetNumRaidMembers()or 0)==0 then return end
     local now=GetTime()
     -- Completed sessions wake on native roster changes. Keep a slow fallback
@@ -152,14 +155,7 @@ function M:ApplyPremadeRaidRoles(session)
         else session.states[s.id]="GROUP_CONFIRMED"end
     end end
     if not allJoined or not groupsReady then return end
-    if loot then
-        if not GetLootMethod or not SetLootMethod then return end
-        local method,partyIndex,raidIndex=GetLootMethod();local match=method=="master"and raidIndex==loot.index
-        if not match then
-            if(session.lootTries or 0)>=3 then self.managementStatus=M:Text("Loot Master change not confirmed","Loot Master váltás nem igazolt");return end
-            session.lootTries=(session.lootTries or 0)+1;session.nextRaidRole=now+5;SetLootMethod("master",loot.name,GetLootThreshold and GetLootThreshold()or nil);return
-        end
-    end
+    -- DKP loot readiness must not block group moves or the native RL handover.
     -- Finish all join-time promotions before handing off the leader's invite authority.
     for _,s in ipairs(plan.slots)do local r=live[self:InviteNameKey(s.characterName)];if s.assist and(r.rank or 0)<1 then return end end
     if leader and(leader.rank or 0)<2 then

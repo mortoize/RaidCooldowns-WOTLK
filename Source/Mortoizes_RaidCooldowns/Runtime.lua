@@ -390,6 +390,7 @@ f:SetScript("OnEvent",function(_,event,...)
         elseif addon=="Mortoizes_RaidFails" and M.db then M:AttachFails()
         elseif (addon=="ElvUI" or addon=="ElvUI_OptionsUI") and M.db then M:InstallOptions() end
         if M.db and addon=="ElvUI_GRM"and M.AttachPremadeGRM then M:AttachPremadeGRM()end
+        if M.db and M.RefreshPremadeLoot then M:RefreshPremadeLoot(M.premadeSession)end
         if M.db and M.AttachRoleService and M:AttachRoleService() then M:RefreshGroupRoles() end
     elseif M.db then
         local rosterEvent=event=="RAID_ROSTER_UPDATE" or event=="PARTY_MEMBERS_CHANGED"
@@ -407,6 +408,7 @@ f:SetScript("OnEvent",function(_,event,...)
             M.assignmentTimersPaused=nil;M.assignmentCombatQuiet=nil;M.encounterTimersEnded=nil
             M.groupPlayerInCombat=true;M:StartGroupCombat(GetTime())
         elseif event=="PLAYER_REGEN_ENABLED" then
+            if M.PreparePremadeMT then M:PreparePremadeMT()end
             if M.pendingPaladinWindow then M.pendingPaladinWindow=nil;M:OpenPaladinWindow()end
         if M.pendingManagementPage then local page=M.pendingManagementPage;M.pendingManagementPage=nil;M:OpenManagement(page)end
             M.groupPlayerInCombat=nil

@@ -253,6 +253,7 @@ function M:StartRaidOperation()
     p.index=1;p.phase="disband";p.next=GetTime();p.started=p.next;self.raidOperation=p;self:UpdateRaidServiceEvents();return true
 end
 function M:StopRaidOperation()
+    self.reinviteMT=nil;if self.InvalidatePremadeMT then self:InvalidatePremadeMT()end
     self.raidOperation=nil;self.raidOperationPreview=nil;self:CancelInviteSource("reinvite");self:UpdateRaidServiceEvents()
 end
 function M:RaidOperationTick(now)
@@ -285,13 +286,23 @@ function M:RaidOperationTick(now)
                     if index then
                         if r.group and SetRaidSubgroup then SetRaidSubgroup(index,r.group)end
                         if r.rank==1 and PromoteToAssistant then PromoteToAssistant(r.name)end
-                        if r.mainTank and SetPartyAssignment then SetPartyAssignment("MAINTANK",unit)end
+                        -- Native MT restoration requires the secure UI action.
                         op.restored[guid]=true
                     end
                 end
             end
         end
-        if missing==0 then self.managementStatus="Reinvite completed";self:StopRaidOperation()end
+        if missing==0 then
+            if op.restore then
+                if not self.reinviteMT then
+                    local slots={};for _,r in ipairs(op.roster)do slots[#slots+1]={characterName=r.name,role=r.mainTank and'TANK'or'DPS',mainTank=r.mainTank}end
+                    self.reinviteMT={plan={slots=slots},guild=op.guild,started=op.started}
+                end
+                self:PreparePremadeMT(self.reinviteMT)
+                if not self:NativeMTConfirmed(self.reinviteMT)then self.managementStatus=self:Text('Apply Main Tank in AutoInvite','Alkalmazd a Main Tank jelölést az AutoInvite ablakban');return end
+            end
+            self.managementStatus="Reinvite completed";self:StopRaidOperation()
+        end
     end
 end
 function M:InviteSystemMessage(message)

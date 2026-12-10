@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Title: |cffd7b56dMRC - Ruins of Ahn'Qiraj|r
-## Version: 0.1.8
+## Version: 0.1.9
 ## LoadOnDemand: 1
 ## Dependencies: Mortoizes_RaidCooldowns
 Encounters.lua

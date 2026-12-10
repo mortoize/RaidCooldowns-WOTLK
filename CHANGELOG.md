@@ -1,3 +1,7 @@
+## 0.1.9 - 2026-12-10
+
+Fix protected Main Tank assignment during Premade invite/reinvite using an explicit secure click with roster acknowledgement. Preserve subgroup placement and a single Main Tank. Read effective Loot Master context from optional GuildDKP capabilities without changing saved plans or taking over native loot writes. Secure assignment and optional-partner regressions run in mandatory CI. Original WoW 3.3.5a (12340), Lua 5.1. Offline regression evidence is separate from native raid/combat/render acceptance.
+
 ## 0.1.8 - 2026-12-09
 
 Stable release of the latest maintained 0.1.7-RC12 candidate, with audited documentation and installer metadata. Original-WotLK APIs, storage ownership, protocols and optional capability contracts are preserved; addon release labels may differ. Required interoperability and product regressions are rerun for this release. Native server/raid/render acceptance is documented separately.

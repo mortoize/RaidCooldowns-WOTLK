@@ -1,6 +1,6 @@
 # Mortoizes_RaidCooldowns — Français
 
-> Documentation de la version `0.1.8` (version stable).
+> Documentation de la version `0.1.9` (version stable).
 
 - [Installation et mises à jour](installation.md)
 - [Rotation Mana / Ouverture LK](chapter-1.md)

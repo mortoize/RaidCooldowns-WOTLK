@@ -1,6 +1,6 @@
 # Mortoizes_RaidCooldowns — Magyar
 
-> A `0.1.8` verzió dokumentációja (stabil kiadás).
+> A `0.1.9` verzió dokumentációja (stabil kiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Manakör / LK első átmenet](chapter-1.md)

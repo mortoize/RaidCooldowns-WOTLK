@@ -3,7 +3,7 @@
 ## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dRaid Cooldowns|r
 ## Notes: Raid assignments, observed effects and DBM timing. Warmane 3.3.5a.
 ## Author: Mortoize
-## Version: 0.1.8
+## Version: 0.1.9
 ## Dependencies: ElvUI, DBM-Core
 ## X-Part-Of: ElvUI
 ## OptionalDeps: ElvUI_InspectData, Mortoizes_RaidFails, PallyPower, ElvUI_GRM
@@ -77,6 +77,8 @@ PremadeTemplates.lua
 PremadeTemplateUI.lua
 RaidAbilityUI.lua
 PremadePolicy.lua
+DKPLootBridge.lua
+PremadeNativeRoles.lua
 PremadeEditor.lua
 InvitePanel.lua
 PaladinOverview.lua

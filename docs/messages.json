@@ -12228,6 +12228,30 @@
       "koKR": "sent/expired/invalidated/failed: ",
       "zhCN": "sent/expired/invalidated/failed: ",
       "zhTW": "sent/expired/invalidated/failed: "
+    },
+    "RAID_LOOT_67501D3100": {
+      "enUS": "Apply native Main Tank",
+      "huHU": "Main Tank jelölés alkalmazása",
+      "deDE": "Apply native Main Tank",
+      "frFR": "Apply native Main Tank",
+      "esES": "Apply native Main Tank",
+      "esMX": "Apply native Main Tank",
+      "ruRU": "Apply native Main Tank",
+      "koKR": "Apply native Main Tank",
+      "zhCN": "Apply native Main Tank",
+      "zhTW": "Apply native Main Tank"
+    },
+    "RAID_LOOT_6BCA7F7B25": {
+      "enUS": "Apply Main Tank in AutoInvite",
+      "huHU": "Alkalmazd a Main Tank jelölést az AutoInvite ablakban",
+      "deDE": "Apply Main Tank in AutoInvite",
+      "frFR": "Apply Main Tank in AutoInvite",
+      "esES": "Apply Main Tank in AutoInvite",
+      "esMX": "Apply Main Tank in AutoInvite",
+      "ruRU": "Apply Main Tank in AutoInvite",
+      "koKR": "Apply Main Tank in AutoInvite",
+      "zhCN": "Apply Main Tank in AutoInvite",
+      "zhTW": "Apply Main Tank in AutoInvite"
     }
   },
   "sourceIndex": {
@@ -14155,7 +14179,11 @@
     "Output queue: ": "WHISPER_AEF6AA0218DC",
     "Válaszsor: ": "WHISPER_AEF6AA0218DC",
     "sent/expired/invalidated/failed: ": "WHISPER_3E1EEE8B5979",
-    "elküldött/lejárt/érvénytelenített/hibás: ": "WHISPER_3E1EEE8B5979"
+    "elküldött/lejárt/érvénytelenített/hibás: ": "WHISPER_3E1EEE8B5979",
+    "Apply native Main Tank": "RAID_LOOT_67501D3100",
+    "Main Tank jelölés alkalmazása": "RAID_LOOT_67501D3100",
+    "Apply Main Tank in AutoInvite": "RAID_LOOT_6BCA7F7B25",
+    "Alkalmazd a Main Tank jelölést az AutoInvite ablakban": "RAID_LOOT_6BCA7F7B25"
   },
   "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency. Expanded whisper help: authored HU/EN; new untranslated entries use explicit English fallback; existing translations and source aliases retained.",
   "reviewed_hungarian": [
@@ -14190,6 +14218,8 @@
     "SPECIALIZATION_TO_BRING_43411AFD",
     "SPELL_NOT_USABLE_NOW_DDED01AF",
     "SPELL_ON_COOLDOWN_A72CD545",
-    "WEAPON_ENCHANT_1C2E2B52"
+    "WEAPON_ENCHANT_1C2E2B52",
+    "RAID_LOOT_67501D3100",
+    "RAID_LOOT_6BCA7F7B25"
   ]
 }

@@ -14,7 +14,7 @@
 
 **Coordinate raid cooldowns, assignments and encounter tools from one ElvUI workspace.**
 
-[Download](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.8/RaidCooldowns-WOTLK-0.1.8.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidCooldowns-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.9/RaidCooldowns-WOTLK-0.1.9.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidCooldowns-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -45,9 +45,9 @@ Original, unmodified native-client capture from an earlier development candidate
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Download the installable ZIP:** [RaidCooldowns-WOTLK-0.1.8.zip](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.8/RaidCooldowns-WOTLK-0.1.8.zip)
+**Download the installable ZIP:** [RaidCooldowns-WOTLK-0.1.9.zip](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.9/RaidCooldowns-WOTLK-0.1.9.zip)
 
-Current version: **0.1.8** — stable release. [Release notes and SHA256 checksums](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/tag/v0.1.8). Use this installer; GitHub's automatic **Source code (zip)** archive is the development checkout.
+Current version: **0.1.9** — stable release. [Release notes and SHA256 checksums](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/tag/v0.1.9). Use this installer; GitHub's automatic **Source code (zip)** archive is the development checkout.
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.
