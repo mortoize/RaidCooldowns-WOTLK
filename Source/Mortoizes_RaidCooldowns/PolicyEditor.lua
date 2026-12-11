@@ -48,7 +48,7 @@ function M:WritePolicyCell(field, key, rule, value, changedMember)
     if not self.receivingEdit then write(self.db) end
     if self.sessionAssignments then write(self.sessionAssignments) end
     self.policyFloor=(self.policyRevision or 0)+1
-    self.policyDirty=true
+    self:MarkPolicyDirty()
 end
 
 function M:ConfigEditor(guid)
@@ -67,6 +67,7 @@ local function endRequest(m, status)
 end
 
 function M:ResetConfigSession()
+    self:CancelPolicyTransfer()
     self.configGeneration=(self.configGeneration or 0)+1
     self.configJoined=time()
     self.configToken=self.selfGUID and table.concat({self.epoch,self.db.serial,self.configGeneration,self.selfGUID},":")
@@ -76,6 +77,7 @@ function M:ResetConfigSession()
     self.configPending=nil;self.configEditStatus=nil
     self.publishedDungeonPlan=nil
     self.sessionAssignments=nil;self.policyFloor=(self.policyRevision or 0)+1
+    self:InvalidatePolicyInput()
 end
 
 function M:ConfigRosterUpdated()
@@ -88,8 +90,8 @@ function M:ConfigRosterUpdated()
     local key=table.concat({name or "",kind or "",mode or 0,self.leaderGUID or "",table.concat(ids,",")},"|")
     if key==self.configRosterKey then return end
     self.configRosterKey=key;self.configHelloAt=0;self.configSweepAt=0
-    self.policyIncoming=nil;self.policySending=nil;self.nextPolicyRequest=0
-    self.policyFloor=(self.policyRevision or 0)+1;self.policyDirty=true
+    self.policyIncoming=nil;self:CancelPolicyTransfer();self.nextPolicyRequest=0
+    self.policyFloor=(self.policyRevision or 0)+1;self:MarkPolicyDirty()
     for i=#(self.outbox or {}),1,-1 do
         local msg=self.outbox[i]
         if type(msg)=="string" and (msg=="Q" or msg:match("^[PJKY]|")) then table.remove(self.outbox,i) end
@@ -127,7 +129,7 @@ function M:SelectConfigOwner(now)
     if self.rosterKind=="party" or self.remotePolicy and self.remotePolicy.guid~=owner then self.remotePolicy=nil end
     self.sessionAssignments=handover and sessionCopy(self,previous) or owner==self.selfGUID and self.promotedAssignments and sessionCopy(self,self.promotedAssignments) or nil
     self.promotedAssignments=nil
-    self.policyIncoming=nil;self.policySending=nil;self.policyDirty=true;self.policyAcks=nil
+    self.policyIncoming=nil;self:CancelPolicyTransfer();self:MarkPolicyDirty();self.policyAcks=nil
     self.policyFloor=(self.policyRevision or 0)+1
     self.nextPolicyRequest=0;self.policyRequestAt=0
     endRequest(self,nil)
@@ -158,11 +160,15 @@ function M:UpdateConfigPresence(now)
 end
 
 function M:QueuePolicy(message)
+    local ch=channel(self);if not ch then return false end
     if self.rosterKind~="party" and self:PolicyOwner()==self.leaderGUID then return self:Queue(message) end
     if not self.configOwnerToken or self.raidSetup or not self.db.enabled then return false end
     local packet="S|"..self.configOwnerToken.."|"..message
     if #packet>254 then return false end
-    SendAddonMessage(self.configPrefix,packet,channel(self))
+    local sending=self.policySending
+    if sending and message==sending.messages[sending.index] and self:FlushPolicyAux(GetTime()) then return false end
+    SendAddonMessage(self.configPrefix,packet,ch)
+    self:PolicyPacketSent(message,GetTime())
     return true
 end
 
@@ -281,7 +287,7 @@ function M:ReceiveConfigMessage(message,sender,ch,now)
         self.configPeers[guid]={token=a[2],joined=joined,at=now}
         if self.PaladinPeerKnown then self:PaladinPeerKnown(guid) end
         self.configHelloAt=0;self:SelectConfigOwner(now)
-        if self:IsPolicyOwner() then self.policyDirty=true end
+        if self:IsPolicyOwner() then self:MarkPolicyDirty() end
         return true
     end
     if not peer or now-peer.at>40 or a[2]~=self.configOwnerToken then return false end

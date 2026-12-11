@@ -25,6 +25,7 @@
     "Development/native_dialog_fixture.lua",
     "Development/native_personal_click_fixture.lua",
     "Development/party_clients.py",
+    "Development/policy_work_fixture.py",
     "Development/publication.py",
     "Development/publish_release.py",
     "Development/regression.py",
@@ -32,6 +33,7 @@
     "Development/test_assignment_sync.py",
     "Development/test_assignment_view.lua",
     "Development/test_automatic.lua",
+    "Development/test_aux_fairness_work.py",
     "Development/test_cd_scope.lua",
     "Development/test_compact.lua",
     "Development/test_core.lua",
@@ -42,6 +44,9 @@
     "Development/test_lazy_documentation.py",
     "Development/test_localization.py",
     "Development/test_native_guild_query.py",
+    "Development/test_policy_candidate_work.py",
+    "Development/test_policy_rejection_work.py",
+    "Development/test_policy_transfer_work.py",
     "Development/test_premade_performance.py",
     "Development/test_presentation.lua",
     "Development/test_publication.py",
@@ -650,6 +655,10 @@
     "docs/zhTW/localization.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt"
+    "requirements-ci.txt",
+    "Development/task_panel_fixture.py",
+    "Development/test_task_panel_work.py",
+    "Development/tests/tracking_before.lua",
+    "Development/tests/uistyle_before.lua"
   ]
 }

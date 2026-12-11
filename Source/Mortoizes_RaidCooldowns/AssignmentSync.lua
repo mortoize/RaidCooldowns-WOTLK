@@ -7,6 +7,57 @@ end
 local function newer(e,s,v,p)
     return not p or e>p.epoch or e==p.epoch and (s>p.serial or s==p.serial and v>p.revision)
 end
+
+local inputKeys={"db","sessionAssignments","caps","catalogBosses","catalogRaids","navigationRaids","raidCatalog","dungeonModules",
+    "viewRaid","worldRaid","dungeonZone","dungeonDifficulty","configOwner","configOwnerToken","configRosterKey","leaderGUID","selfGUID",
+    "rosterKind","roleRevision","policyRevision","policyEditMode","BuildPolicySnapshot","ViewedRaid","SetupMode","PolicyStore",
+    "BuildRaidAssignments","AssignmentCandidates","SetupData","PaladinAMAllowed","ShoutCandidates"}
+local function nativeScope()
+    local name,kind,mode,unusedA,unusedB,dynamic,isDynamic,instance
+    if GetInstanceInfo then name,kind,mode,unusedA,unusedB,dynamic,isDynamic,instance=GetInstanceInfo() end
+    return name,kind,mode,dynamic,isDynamic,instance,GetRealZoneText and GetRealZoneText()
+end
+local function inputContext(m)
+    local r={generation=m.policyInputGeneration or 0,at=GetTime(),epoch=m.epoch,serial=m.db and m.db.serial,enabled=m.db and m.db.enabled}
+    for _,key in ipairs(inputKeys) do r[key]=m[key] end
+    r.zone,r.instanceKind,r.mode,r.dynamic,r.isDynamic,r.instance,r.realZone=nativeScope()
+    return r
+end
+local function sameInput(m,r)
+    if not r or r.generation~=(m.policyInputGeneration or 0) or r.epoch~=m.epoch or r.serial~=(m.db and m.db.serial)
+        or r.enabled~=(m.db and m.db.enabled) then return false end
+    for _,key in ipairs(inputKeys) do if r[key]~=m[key] then return false end end
+    local zone,kind,mode,dynamic,isDynamic,instance,realZone=nativeScope()
+    return r.zone==zone and r.instanceKind==kind and r.mode==mode and r.dynamic==dynamic
+        and r.isDynamic==isDynamic and r.instance==instance and r.realZone==realZone
+end
+local function rejectedInputCurrent(m,now)
+    local r=m.policyRejected
+    return r and m:Finite(now) and now>=r.at and now<r.retryAt and sameInput(m,r) or false
+end
+local function reject(m,r,reason,volatile,incomplete)
+    m.policyError=true
+    local now=GetTime()
+    if incomplete or not m:Finite(now) or not m:Finite(r.at) or not sameInput(m,r)
+        or type(m.raidModuleErrors)=="table" and next(m.raidModuleErrors)
+        or type(m.dungeonModuleErrors)=="table" and next(m.dungeonModuleErrors) then return false end
+    local retryAt=now+(volatile and 1 or 30)
+    for _,caps in pairs(m.caps or {}) do if type(caps)=="table" then
+        for _,c in pairs(caps) do if type(c)=="table" then
+            if c.source~="sample" and m:Finite(c.stamp) then
+                local ttl=c.source=="observed" and m:Finite(c.cd) and c.cd+20 or 25
+                local expiry=c.stamp+ttl+0.001
+                if expiry>now then retryAt=math.min(retryAt,expiry)
+                elseif expiry>=r.at then retryAt=now end
+            end
+            if reason=="bytes" and m.rosterKind=="party" and m.dungeonZone and m:Finite(c.ready) and c.ready>now then
+                retryAt=math.min(retryAt,now+1)
+            end
+        end end
+    end end
+    r.at,r.retryAt,r.reason=now,retryAt,reason;m.policyRejected=r
+    return false
+end
 function M:AssignmentSyncStatus()
     if self.raidSetup and self.raidSetup.size==5 then return self:Text("Sample party assignments are temporary.","A mintaparty kiosztásai ideiglenesek.") end
     if self.raidSetup then return "MINTARAID: szabadon módosítható; a módosítás csak helyi próba, nem kerül raidbe vagy mentésbe." end
@@ -35,8 +86,48 @@ function M:AssignmentSyncStatus()
     end
     return self:Text("Waiting for the group assignments. Local preview is available.","Várakozás a csoport kiosztására. A helyi előnézet elérhető.")
 end
+-- A transfer remains in flight until its final K reaches the native send API.
+-- Content invalidation may queue a follow-up, but must not reset its revision.
+local transferKeys={"db","epoch","policyRevision","configToken","configOwnerToken","configRosterKey","leaderGUID","selfGUID","rosterKind"}
+local function transferContext(m)
+    local c={owner=m:PolicyOwner(),serial=m.db.serial}
+    for _,key in ipairs(transferKeys) do c[key]=m[key] end
+    return c
+end
+local function transferPacket(s,message)
+    if type(message)~="string" then return false end
+    return message=="K|"..s.prefix or message:sub(1,#s.prefix+3)=="P|"..s.prefix.."|" or message:sub(1,#s.prefix+3)=="J|"..s.prefix.."|"
+end
+function M:CancelPolicyTransfer()
+    local s=self.policySending
+    if not s then return end
+    self.policySending=nil;self.policyDirty=true
+    if s.prefix then for i=#(self.outbox or {}),1,-1 do
+        if transferPacket(s,self.outbox[i]) then table.remove(self.outbox,i) end
+    end end
+end
+function M:CheckPolicyTransfer()
+    local s=self.policySending;local c=s and s.context
+    if not c then return s end
+    local current=self.db and self.db.enabled and not self.raidSetup and self:PolicyOwner()==c.owner and self:IsPolicyOwner() and self.db.serial==c.serial
+    if current then for _,key in ipairs(transferKeys) do if self[key]~=c[key] then current=false;break end end end
+    if not current then self:CancelPolicyTransfer();return end
+    return s
+end
+function M:PolicyPacketSent(message,now)
+    local s=self:CheckPolicyTransfer()
+    if s and s.prefix and transferPacket(s,message) then
+        s.policyPackets=(s.policyPackets or 0)+1
+        if s.policyPackets%3==0 then s.auxCredit=math.min(53,(s.auxCredit or 53)+1) end
+    end
+    if s and s.prefix and s.index>=#s.messages and message==s.messages[#s.messages] then
+        self.policySending=nil;self.nextPolicy=now+30
+    end
+end
 function M:BuildPolicySnapshot()
+    self.policyRejected=nil
     if self.raidSetup or self.active or not self:IsPolicyOwner() then return false end
+    local context=inputContext(self);local incomplete,volatile=false,false
     local records={}
     local store=self:PolicyStore()
     local party=self.rosterKind=="party"
@@ -46,7 +137,9 @@ function M:BuildPolicySnapshot()
     end
     for key in pairs(configured) do
         local zone=key:match("^(Dungeon_%w+):[^:]+:[12]$")
-        if zone and self.dungeonModules[zone] and not self.catalogRaids[zone] then self:LoadDungeonModule(zone) end
+        if zone and self.dungeonModules[zone] and not self.catalogRaids[zone] then
+            if not self:LoadDungeonModule(zone) then incomplete=true end
+        end
     end
     for boss,b in pairs(self.catalogBosses) do for mode=1,(party and b.support and 1 or b.raid and self.dungeonModules[b.raid] and 2 or 4) do
         local key=self:RuleStorageKey(boss,mode)
@@ -105,6 +198,8 @@ function M:BuildPolicySnapshot()
     end
     local overview={}
     for _,entry in ipairs((dungeon or not party) and self:BuildRaidAssignments(raid.id,not party) or {}) do for _,row in ipairs(entry.rows) do
+        if row.rule.shout then volatile=true end
+        for _,family in ipairs(row.rule.families or {}) do if family=="AM" then volatile=true end end
         -- Core transfer candidates are derived from shared policy and cooldowns.
         -- Older clients can still consume the existing raid overview rows.
         if not (entry.boss.support and row.rule.transfer) then
@@ -125,27 +220,32 @@ function M:BuildPolicySnapshot()
             end
         end
     end end
-    if #records>1024 then self.policyError=true;return false end
-    self.policyError=nil;self.policyRevision=(self.policyRevision or 0)+1
-    local prefix=table.concat({self.epoch,self.db.serial,self.policyRevision},"|")
+    if #records>1024 then return reject(self,context,"records",volatile,incomplete) end
+    -- Keep the candidate private until every record and byte limit passes.
+    -- A rejected build must not invalidate ACKs for the published revision.
+    local revision=(self.policyRevision or 0)+1
+    local prefix=table.concat({self.epoch,self.db.serial,revision},"|")
     local messages={"P|"..prefix.."|"..#records.."|"..(dungeon and dungeon.id or party and "PARTY" or raid.id).."|"..mode}
     for i,row in ipairs(records) do messages[#messages+1]="J|"..prefix.."|"..i.."|"..table.concat(row,"|") end
     messages[#messages+1]="K|"..prefix
-    for _,message in ipairs(messages) do if #message>240 then self.policyError=true;return false end end
+    for _,message in ipairs(messages) do if #message>240 then return reject(self,context,"bytes",volatile,incomplete) end end
+    self:CancelPolicyTransfer()
+    self.policyError=nil;self.policyRevision=revision
     self.publishedDungeonPlan=dungeon and {raid=dungeon.id,mode=mode,overview=overview} or nil
-    self.policySending={messages=messages,index=1};self.policyDirty=false;self.policyAcks={};return true
+    self.policySending={messages=messages,index=1,prefix=prefix,context=transferContext(self),auxCredit=53,policyPackets=0};self.policyDirty=false;self.policyAcks={};return true
 end
 function M:UpdatePolicySync(now)
+    self:CheckPolicyTransfer()
     if not self.db.enabled or self.raidSetup or self.active or self.observedEncounter and self.observedEncounter.navigationOnly or not self:PolicyOwner() or self.rosterKind=="solo" then return end
     if self:IsPolicyOwner() then
-        if not self.policySending and (self.policyDirty or now>=(self.nextPolicy or 0)) then
-            self.nextPolicy=now+30;self:BuildPolicySnapshot()
+        local parked=rejectedInputCurrent(self,now)
+        if not self.policySending and not parked and (self.policyDirty or self.policyRejected or now>=(self.nextPolicy or 0)) then
+            self.policyRejected=nil;self.nextPolicy=now+30;self:BuildPolicySnapshot()
         end
         local s=self.policySending
-        if s and #(self.outbox or {})<10 and now>=(self.nextPolicyRow or 0) then
+        if s and s.index<=#s.messages and #(self.outbox or {})<10 and now>=(self.nextPolicyRow or 0) then
             self.nextPolicyRow=now+0.13
-            self:QueuePolicy(s.messages[s.index]);s.index=s.index+1
-            if s.index>#s.messages then self.policySending=nil end
+            if self:QueuePolicy(s.messages[s.index]) then s.index=s.index+1 end
         end
     elseif now>=(self.nextPolicyRequest or 0) then
         self.nextPolicyRequest=now+30;self:QueuePolicy("Q")

@@ -64,7 +64,8 @@ function M:UpdateRoster(onlyChanged)
         end
     end
     local kind=raid>0 and "raid" or GetNumPartyMembers and GetNumPartyMembers()>0 and "party" or "solo"
-    if onlyChanged and self.rosterKind==kind and self.leaderGUID==leader and self.selfGUID==UnitGUID("player") and sameRoster(roster,self.roster or {}) and sameRoster(all,self.authorityRoster or {}) then return false end
+    local rosterChanged=not (self.rosterKind==kind and self.leaderGUID==leader and self.selfGUID==UnitGUID("player") and sameRoster(roster,self.roster or {}) and sameRoster(all,self.authorityRoster or {}))
+    if onlyChanged and not rosterChanged then return false end
     self.planViewDirty=true
     local changedKind=self.rosterKind and self.rosterKind~=kind
     local previous=self.roster or {}
@@ -84,14 +85,14 @@ function M:UpdateRoster(onlyChanged)
     if self.ppExternalHold and (changedKind or not self:PaladinEditor(self:Resolve(self.ppExternalHold.sender))) then
         self.ppExternalHold=nil
     end
-    self.policyDirty=true;self.inlineCache=nil
+    if rosterChanged then self:MarkPolicyDirty() else self.policyDirty=true end;self.inlineCache=nil
     if changedParty then self.groupPeers=nil;self.groupQuery=nil;self.nextGroupQuery=0 end
     for guid in pairs(self.tankDefenses or {}) do if not roster[guid] then self.tankDefenses[guid]=nil end end
     for guid in pairs(self.caps) do if not roster[guid] then self.caps[guid]=nil end end
     self.inRate=self.inRate or {};for guid in pairs(self.inRate) do if not roster[guid] then self.inRate[guid]=nil end end
     for guid in pairs(self.manualSeen or {}) do if not roster[guid] then self.manualSeen[guid]=nil end end
     if changedKind or kind~="party" and old~=leader then
-        self.remotePolicy=nil;self.policyIncoming=nil;self.policySending=nil;self.policyAcks=nil;self.policyDirty=true;self.nextPolicyRequest=0
+        self.remotePolicy=nil;self.policyIncoming=nil;self:CancelPolicyTransfer();self.policyAcks=nil;self.policyDirty=true;self.nextPolicyRequest=0
     end
     if changedKind then
         self.nextRaidPanelQuery=nil;self.nextRaidPanelReport=nil
@@ -365,6 +366,7 @@ function M:HandleCombat(timestamp,event,source,sname,sflags,target,tname,tflags,
     engine:Observe({time=GetTime(),event=event,source=source,target=target,spell=spell,amount=(event=="SPELL_ENERGIZE" or event=="SPELL_PERIODIC_ENERGIZE") and auraType or nil,power=amount})
 end
 function M:StopPlan(reason)
+    self:CancelPolicyTransfer()
     local coordinator=self:IsCoordinator();self.manualStopped=true;self:StopGroupCombat()
     if self.active then self:EndPull(reason,GetTime()) end
     self.armed=false;self.preview=nil;self.planDirty=false;self.outbox={};self.queuedCapabilities=nil;self.queuedDefenses=nil

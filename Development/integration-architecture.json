@@ -812,7 +812,16 @@
       "responsibility": "Raid/Party cooldown-feladatok, koordinátor, Premade, Ready Check válaszablak, native pull/break és Visual Plan.",
       "module_responsibilities": "Runtime/AssignmentSync/Comm: aktív feladat és revision/epoch; encounter adatmodulok: boss-szabályok; ReadyBuffs/RaidTools: Ready Check és DBM timer; FailsBridge: bizonyíték-export; PaladinProtocol: natív vagy privát PLPWR adapter; Visual: régi visual-adatok gazdája.",
       "storage_semantics": "MortoizesRaidCooldownsAccountDB account Premade; MortoizesRaidCooldownsDB karakterbeállítás/policy/history; Visual modul saját TOC-SV táblái. Aktív koordináció és visszajelzések RAM-ban is élnek.",
-      "absence_and_takeover": "ElvUI vagy DBM-Core hiányában hard dependency miatt nem töltődik be. RaidFails hiányában saját encounter/feladat marad, nincs incidensexport. PallyPower hiányában meglévő privát PLPWR adapter; visszatérő natív PallyPower elsőbbséget kap, globálját nem gyártjuk. GRM nélkül nincs kitalált main-kapcsolat."
+      "absence_and_takeover": "ElvUI vagy DBM-Core hiányában hard dependency miatt nem töltődik be. RaidFails hiányában saját encounter/feladat marad, nincs incidensexport. PallyPower hiányában meglévő privát PLPWR adapter; visszatérő natív PallyPower elsőbbséget kap, globálját nem gyártjuk. GRM nélkül nincs kitalált main-kapcsolat.",
+      "internal_task_panel_work_contract": {
+        "producer": "Actual native manual/automatic tasks, existing cast/aura spell-family maps and32task admission; current native ElvUI profile fonts and real panel widgets.",
+        "consumer": "Owned Observe task traversal and StyleFont called by same existing six-panel StyleActivePanels/cadence/combat path.",
+        "storage_owner": "Same MRC native task/result/evidence/capability/book/wire ownership. Private RAM font string memo holds one scalar font/style context and up to16size strings, no widget/profile/unknown owner retention.",
+        "freshness": "Current effective font/size/style read each call; exact original mrcFont string compared before native apply, external reset works. Colors still restored every call; hidden/visible full traversal and native font/skin cache retained. Current profile changes replace bounded memo; unsupported mutable tostring/NaN uses original path.",
+        "limits": "Existing32task limit and original family maps stay; only unnecessary empty cast/aura iterator tables removed. No index/lifecycle/retention/wire/ABI change. Full six-panel output, fonts, colors, callback behavior retained.",
+        "absence": "No new dependencies, ownership takeover or foreign SV writes. ElvUI/profile absence and return use previous defaults. Task completion remains FINAL/idempotent; all MRC/RaidFails snapshot/revision/native guards retained.",
+        "remaining": "Native StabilityMonitor per-relevant-CLEU/frame max+total, heap/GC/taskCount/panelCount normalized costs, actual hidden/visible/profile-change burst/raid/combat/ACK/render acceptance."
+      }
     },
     "Mortoizes_Auctions": {
       "repository": "mortoize/Auctions-WOTLK",

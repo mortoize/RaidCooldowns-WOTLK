@@ -26,6 +26,7 @@ function M:RegisterDungeonModule(id, bosses)
     end
     if self.dungeonModuleErrors then self.dungeonModuleErrors[id]=nil end
     self.planViewDirty, self.bossPanelSignature = true, nil
+    self:InvalidatePolicyInput()
     return true
 end
 

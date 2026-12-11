@@ -1,10 +1,18 @@
-local M={version="0.1.9",schema=1,roster={},caps={},tasks={},history={},revision=0}
+local M={version="0.1.10-RC1",schema=1,roster={},caps={},tasks={},history={},revision=0}
 MortoizesRaidCooldowns=M
 M.title="|cff76b8e7Mortoize's|r |cffd7b56dRaid Cooldowns|r"
 function M:Copy(v) if type(v)~="table" then return v end local t={} for k,x in pairs(v) do t[k]=self:Copy(x) end return t end
 function M:Finite(n) return type(n)=="number" and n==n and n~=math.huge and n~=-math.huge end
 function M:Text(en,hu) return self.db and self.db.language=="huHU" and hu or en end
 function M:Dirty() self.dirty=true;self.displayRevision=(self.displayRevision or 0)+1 end
+-- Input validity is separate from UI dirtiness and periodic policy resync.
+function M:InvalidatePolicyInput()
+    self.policyInputGeneration=(self.policyInputGeneration or 0)+1
+    if self.policyRejected then self.policyDirty=true;self.policyRejected=nil end
+end
+function M:MarkPolicyDirty()
+    self:InvalidatePolicyInput();self.policyDirty=true
+end
 function M:Init(db)
     if type(db)~="table" or (db.schema and db.schema>self.schema) then return nil,"future_schema" end
     if self.InitPremadeStorage then
@@ -69,11 +77,13 @@ function M:SetCapability(guid,family,known,ready,cd,now,source)
     if not self.roster[guid] or not self.abilities[family] or not self:Finite(now) or not self:Finite(ready) or not self:Finite(cd) or cd<1 or cd>1800 then return false end
     self.caps[guid]=self.caps[guid] or {}
     local old=self.caps[guid][family];source=source or "reported";known=known==true
+    local inputChanged=not old or old.known~=known or old.ready~=ready or old.cd~=cd or old.stamp~=now or old.source~=source
     local changed=not old or old.known~=known or old.cd~=cd or old.source~=source or now-old.stamp>25 or
         (old.ready~=ready and not (old.ready<=now and ready<=now))
     if old then old.known=known;old.ready=ready;old.cd=cd;old.stamp=now;old.source=source
     else self.caps[guid][family]={known=known,ready=ready,cd=cd,stamp=now,source=source} end
     self.caps[guid][family].unusable=nil
+    if inputChanged then self:InvalidatePolicyInput() end
     if changed then self:Dirty() end;return true
 end
 function M:Available(guid,family,at,now)

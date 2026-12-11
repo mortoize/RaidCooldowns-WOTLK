@@ -1,3 +1,11 @@
+## Bounded policy rejection lifecycle (PerformanceS10)
+
+`python -X utf8 -B Development/test_policy_rejection_work.py` uses the full original-client TOC fixture. Source/ZIP/old-peer selectors are shared with the atomic policy suite. RAM input generation distinguishes policy/capability/catalog/session/roster/view changes from Q/stale requests. Rejected record/byte generations park until input/scope changes or necessary time recovery: capability freshness expiry, conservative1s AM/shout/dungeon-countdown recheck, and30s fallback for unnotified inputs. Guards, incomplete modules, changed-during-build context and native errors do not permanently park. Valid-state cadence stays unchanged. Actual saved-policy overflow -> quiet -> native exclusions removal -> paced Queue/Flush/Receive/peer ACK is required, alongside editor rollback, native loader/view callbacks, clock reversal and override recovery. No native CPU/FPS claim; transfer completion/admission/cadence/fairness are later steps.
+
+## Atomic policy candidate (PerformanceS9)
+
+`python -X utf8 -B Development/test_policy_candidate_work.py` uses actual complete TOC/AssignmentSync/PolicyEditor/Receive code with the maintained original-client host fixture. `MRC_TEST_ARCHIVE` selects exact installer bytes; `MRC_POLICY_TEST_SOURCE` selects isolated main-addon Lua files; `MRC_POLICY_PEER_ARCHIVE` selects an earlier peer installer. Synthetic row producers exercise record1023/1024/1025 and byte239/240/241 boundaries (ASCII/UTF8), while separate actual catalogs/assignments drive full P/J/K/Y and edit F replies. Rejected/serialization/guard failures preserve published revision/ACK/transfer/dungeon plan; valid commit and correction advance once. Build return boolean and wire ABI/cadence/admission remain unchanged. Bounded rejection parking is covered by PerformanceS10; completion cadence, fairness and native StabilityMonitor acceptance remain separate.
+
 # Testing
 
 Python 3.13 and the Lupa Lua 5.1 backend are used for portable checks.
@@ -37,3 +45,20 @@ Whisper help/bridge regressions: `python -B -X utf8 Development/test_whisper_hel
 `python Development/publication.py ci` runs these required checks, alongside all existing product and pinned-peer integration gates. Empty, skipped or failed mandatory checks block release.
 
 - `python -m unittest discover -s Development -p test_raid_loot_roles.py`
+
+Policy transfer: `python -X utf8 -B Development/test_policy_transfer_work.py` checks failed admission, actual last-packet API-send completion, fresh periodic revisions, ACK and scope/session/StopPlan recovery. `MRC_TEST_ARCHIVE` selects exact installer bytes, `MRC_POLICY_PEER_ARCHIVE` a reviewed old peer. Native delivery/latency/CPU and auxiliary fairness remain separate.
+
+Auxiliary fairness: `python -X utf8 -B Development/test_aux_fairness_work.py` exercises shared FIFO/direct policy-slot substitution, urgent precedence,53-credit/3-policy budget,4normal:1low ordering, role pre-B reservation, native errors and actual full Runtime/40-role/max-policy/old-peer chain. `MRC_TEST_ARCHIVE` selects exact installer bytes. Native CPU/heap/latency/low-FPS acceptance remains separate.
+
+
+PerformanceS33 B16: test_task_panel_work.py is mandatory. Portable full-TOC VM
+uses actual native manual planner/Observe and six native sample panels. Frozen
+own Tracking/UIStyle controls preserve complete task/capability/lockout/wire and
+font signature/default/color behavior. Existing32task/family routing remains;
+missing cast/aura arrays no longer allocate empty iterators per task. Bounded
+one-profile/sixteen-size scalar font signature memo avoids repeated conversions;
+native skin/font/style/visible/hidden/cadence/combat/locale behavior remains.
+Unknown mutable tostring owners and NaN use the original path. No unbounded task
+index or hidden skip; original result FINAL/idempotence/native owners retained.
+Host stoppedGC/count/clock/retention evidence is separate from native
+StabilityMonitor CLEU/frame CPU/heap/GC/panel/raid/combat/ACK acceptance.

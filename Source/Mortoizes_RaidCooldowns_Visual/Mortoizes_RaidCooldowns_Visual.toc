@@ -2,7 +2,7 @@
 ## Title: |cff76b8e7Mortoize's|r |cffd7b56dRaid Cooldowns|r - Visual Plan
 ## Notes: Room plans, private library and PARTY/RAID sharing.
 ## Author: Mortoize; map/icon catalogs derived from Ilja / ExoJdi (GPL-3.0)
-## Version: 0.1.9
+## Version: 0.1.10-RC1
 ## Dependencies: Mortoizes_RaidCooldowns
 ## LoadOnDemand: 1
 ## SavedVariables: MortoizesRaidCooldownsVisualDB, VMTR_WotLK_Visual_Plan, VMRT_VICC

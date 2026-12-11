@@ -1,4 +1,21 @@
 local M=MortoizesRaidCooldowns
+local fontSignatures={}
+local function fontSignature(font,size,style)
+    local kind=type(size)
+    if kind~="string"and(kind~="number"or size~=size)then return tostring(font)..":"..size..":"..style end
+    local cache=fontSignatures
+    if not cache.valid or cache.font~=font or cache.style~=style then
+        local fk,sk=type(font),type(style)
+        if fk~="nil"and fk~="string"and fk~="number"and fk~="boolean"or sk~="string"and sk~="number"or font~=font or style~=style then return tostring(font)..":"..size..":"..style end
+        cache={valid=true,font=font,style=style,sizes={},count=0};fontSignatures=cache
+    end
+    local signature=cache.sizes[size];if signature then return signature end
+    signature=tostring(font)..":"..size..":"..style
+    -- One current scalar profile, at most sixteen size strings. No widget,
+    -- profile table or unsupported tostring owner is captured by this memo.
+    if cache.count<16 then cache.sizes[size]=signature;cache.count=cache.count+1 end
+    return signature
+end
 function M:UpdateCooldownSweep(frame,start,duration,enabled)
     if not CooldownFrame_SetTimer then return end
     if frame.mrcSweepStart==start and frame.mrcSweepDuration==duration and frame.mrcSweepEnabled==enabled then return end
@@ -13,7 +30,7 @@ function M:StyleFont(text,size,color)
     self.styledTexts=self.styledTexts or setmetatable({},{__mode="k"});local registered=self.styledTexts[text];if not registered then self.styledTexts[text]={size=size}elseif registered.size~=size then registered.size=size end
     local E=ElvUI and ElvUI[1];local general=E and E.db and E.db.general or {};local media=E and E.media or {}
     local font=media.normFont or STANDARD_TEXT_FONT;local style=general.fontStyle or "OUTLINE";size=size or general.fontSize or 12
-    local signature=tostring(font)..":"..size..":"..style
+    local signature=fontSignature(font,size,style)
     if text.mrcFont~=signature then
         if text.FontTemplate and E and E.db and E.db.general then text:FontTemplate(font,size,style) elseif font and text.SetFont then text:SetFont(font,size,style) end
         text.mrcFont=signature

@@ -1,6 +1,6 @@
 # Mortoizes_RaidCooldowns — 繁體中文
 
-> 版本 `0.1.9` 文件（穩定版本）。
+> 版本 `0.1.10-RC1` 文件（RC 預先發行版本）。
 
 - [安裝和更新](installation.md)
 - [瑪娜旋轉/ LK 開啟](chapter-1.md)

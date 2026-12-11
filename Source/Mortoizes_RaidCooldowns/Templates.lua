@@ -482,7 +482,7 @@ function M:TemplatePlanOptions()
                     if raid and raid.bosses[1] then self:SetNavigationBoss(raid.bosses[1].id,true) end
                     self:RefreshTestPanels()
                 end
-                self.policyDirty=true;self:Dirty();self:InstallOptions()
+                self:MarkPolicyDirty();self:Dirty();self:InstallOptions()
             end},
         setup5={type="execute",name=self:Text("5-player sample party","5 fős mintaparty"),order=2.9,disabled=blocked,func=function() self:LoadRaidSetup(5) end},
         setup10={type="execute",name=function() return __m("10 fős mintaraid") end,order=3,disabled=blocked,func=function() self:LoadRaidSetup(10) end},

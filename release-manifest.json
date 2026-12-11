@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidCooldowns",
   "repository": "mortoize/RaidCooldowns-WOTLK",
-  "version": "0.1.9",
-  "previous_version": "0.1.8",
+  "version": "0.1.10-RC1",
+  "previous_version": "0.1.9",
   "roots": [
     "Mortoizes_RaidCooldowns",
     "Mortoizes_RaidCooldowns_AQ20",
@@ -721,11 +721,32 @@
     ],
     [
       "Development/test_shared_premades.py"
+    ],
+    [
+      "Development/test_policy_candidate_work.py"
+    ],
+    [
+      "Development/test_policy_rejection_work.py"
+    ],
+    [
+      "Development/test_policy_transfer_work.py"
+    ],
+    [
+      "Development/test_aux_fairness_work.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_task_panel_work.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Fix protected Main Tank assignment during Premade invite/reinvite using an explicit secure click with roster acknowledgement. Preserve subgroup placement and a single Main Tank. Read effective Loot Master context from optional GuildDKP capabilities without changing saved plans or taking over native loot writes. Secure assignment and optional-partner regressions run in mandatory CI. Original WoW 3.3.5a (12340), Lua 5.1. Offline regression evidence is separate from native raid/combat/render acceptance.",
+  "release_notes": "Reduces repeated premade/policy generation, paces transfer completion and auxiliary fairness, removes empty task iterators and memoizes bounded font signatures. Existing wire protocol, evidence, ACK, task ownership and operational controls remain intact. RC release of the previously installed performance candidate PerformanceS33_20261211_1. The user reports a game test without errors. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.",
   "previous_local_candidate": "0.1.7-RC2",
   "integration": {
     "required": true,

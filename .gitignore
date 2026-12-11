@@ -721,3 +721,18 @@
 !/Development/IntegrationFixtures/integration_whisper335.lua
 !/Development/test_documentation_controls.py
 !/Development/test_whisper_help.py
+
+!Development/test_policy_candidate_work.py
+!Development/policy_work_fixture.py
+
+!Development/test_policy_rejection_work.py
+
+!Development/test_policy_transfer_work.py
+
+!Development/test_aux_fairness_work.py
+
+# PerformanceS33 bounded native task/font work.
+!/Development/task_panel_fixture.py
+!/Development/test_task_panel_work.py
+!/Development/tests/tracking_before.lua
+!/Development/tests/uistyle_before.lua

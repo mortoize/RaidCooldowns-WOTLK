@@ -24,13 +24,40 @@ function M:QueueAux(prefix,message,channel,target,low)
     self[key][#self[key]+1]={prefix,message,channel,target,leader=self.leaderGUID,kind=self.rosterKind}
     return true
 end
-function M:FlushAux(now)
-    if not self.db.enabled or self.raidSetup then self.auxQueue=nil;self.auxLow=nil;return end
-    if now<(self.auxSendAt or 0) or self.outbox and #self.outbox>0 or self.policySending then return end
-    local queue=self.auxQueue and #self.auxQueue>0 and self.auxQueue or self.auxLow
-    if not queue or #queue==0 then return end
-    local p=table.remove(queue,1)
-    if p.leader~=self.leaderGUID or p.kind~=self.rosterKind then return end
-    if p[3]=="WHISPER" and not self:GroupMember(p[4]) then return end
-    self.auxSendAt=now+.15;SendAddonMessage(p[1],p[2],p[3],p[4])
+-- Substitute auxiliary work for existing policy slots; never add a parallel pump.
+-- 53 credits cover a maximal42-packet role snapshot plus up to11 low packets.
+function M:FlushPolicyAux(now)
+    local s=self:CheckPolicyTransfer()
+    if not s or not s.prefix or (s.auxCredit or 0)<=0 or self.active or self.groupCombat then return false end
+    for _,message in ipairs(self.outbox or {}) do
+        if type(message)~="string" or not message:match("^[PJK]|") then return false end
+    end
+    local head=self.auxQueue and self.auxQueue[1]
+    if head and head[1]=="MRCroles" then
+        local n=head[2]:match("^B|[^|]+|%d+|(%d+)|")
+        n=tonumber(n)
+        -- Wait before B; once begun, its whole normal FIFO snapshot fits20s.
+        -- Low traffic must not consume the credits needed to start that snapshot.
+        if n and n<=40 and s.auxCredit<n+2+math.ceil((n+2)/4) then return false end
+    end
+    if self:FlushAux(now,true) then s.auxCredit=s.auxCredit-1;return true end
+    return false
+end
+function M:FlushAux(now,policySlot)
+    if not self.db.enabled or self.raidSetup then self.auxQueue=nil;self.auxLow=nil;return false end
+    if now<(self.auxSendAt or 0) then return false end
+    if not policySlot and (self.outbox and #self.outbox>0 or self.policySending) then return false end
+    local normal=self.auxQueue and #self.auxQueue>0 and self.auxQueue
+    local low=self.auxLow and #self.auxLow>0 and self.auxLow
+    local queue=normal and (not low or (self.auxNormalBurst or 0)<4) and normal or low
+    if not queue then return false end
+    local p=queue[1]
+    if p.leader~=self.leaderGUID or p.kind~=self.rosterKind or p[3]=="WHISPER" and not self:GroupMember(p[4]) then
+        table.remove(queue,1);return false
+    end
+    self.auxSendAt=now+.15
+    SendAddonMessage(p[1],p[2],p[3],p[4])
+    table.remove(queue,1)
+    self.auxNormalBurst=queue==normal and math.min(4,(self.auxNormalBurst or 0)+1) or 0
+    return true
 end

@@ -45,8 +45,8 @@ function M:Observe(e)
     for _,t in ipairs(self.tasks) do
         if t.due and t.state~="FINAL" and e.time>=t.due-t.lead-2 and e.time<=t.due+t.window+2 then
             local a=self.abilities[t.family];local isCast,isAura=false,false
-            for _,f in ipairs(castFamilies or {}) do if f==t.family then isCast=true end end
-            for _,f in ipairs(auraFamilies or {}) do if f==t.family then isAura=true end end
+            if castFamilies then for _,f in ipairs(castFamilies) do if f==t.family then isCast=true end end end
+            if auraFamilies then for _,f in ipairs(auraFamilies) do if f==t.family then isAura=true end end end
             if isCast and a.resurrect and e.event=="SPELL_RESURRECT" and e.source==t.primary and e.target==self:Resolve(t.target) then
                 t.cast=t.cast or e.time;t.castTarget=e.target;self:Evidence(t,e);self:FinishTask(t,"SUCCESS","OBSERVED_RESURRECTION_OFFER",e.time)
             end

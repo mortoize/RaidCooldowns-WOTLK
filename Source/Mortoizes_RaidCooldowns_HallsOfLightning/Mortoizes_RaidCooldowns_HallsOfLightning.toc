@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Title: |cffd7b56dMRC - Halls of Lightning|r
-## Version: 0.1.9
+## Version: 0.1.10-RC1
 ## Dependencies: Mortoizes_RaidCooldowns
 ## LoadOnDemand: 1
 

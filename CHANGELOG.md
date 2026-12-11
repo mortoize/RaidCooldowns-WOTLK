@@ -1,3 +1,7 @@
+## 0.1.10-RC1 - 2026-12-11
+
+Reduces repeated premade/policy generation, paces transfer completion and auxiliary fairness, removes empty task iterators and memoizes bounded font signatures. Existing wire protocol, evidence, ACK, task ownership and operational controls remain intact. RC release of the previously installed performance candidate PerformanceS33_20261211_1. The user reports a game test without errors. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.
+
 ## 0.1.9 - 2026-12-10
 
 Fix protected Main Tank assignment during Premade invite/reinvite using an explicit secure click with roster acknowledgement. Preserve subgroup placement and a single Main Tank. Read effective Loot Master context from optional GuildDKP capabilities without changing saved plans or taking over native loot writes. Secure assignment and optional-partner regressions run in mandatory CI. Original WoW 3.3.5a (12340), Lua 5.1. Offline regression evidence is separate from native raid/combat/render acceptance.

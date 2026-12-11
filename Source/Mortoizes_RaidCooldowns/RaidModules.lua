@@ -74,6 +74,7 @@ function M:RegisterRaidModule(id,definitions,settings)
     self:InstallModuleProfile(raid)
     self.raidModuleErrors[id]=nil
     self.planViewDirty,self.bossPanelSignature=true,nil
+    self:InvalidatePolicyInput()
     return true
 end
 

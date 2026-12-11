@@ -2,19 +2,32 @@ local M=MortoizesRaidCooldowns
 M.prefix="MRC1"
 local function split(s) local t={} for v in (s.."|"):gmatch("(.-)|") do t[#t+1]=v end return t end
 local function num(s,lo,hi) local n=tonumber(s);if M:Finite(n) and n>=lo and n<=hi then return n end end
+local function policyMessage(message)return type(message)=="string" and message:match("^[PJK]|") end
 function M:Queue(message)
     self.outbox=self.outbox or {};if #self.outbox>=150 then return false end
+    -- Keep live messages in their original order, ahead of background policy.
+    if not policyMessage(message) and policyMessage(self.outbox[#self.outbox]) then
+        local i=#self.outbox
+        while i>1 and policyMessage(self.outbox[i-1]) do i=i-1 end
+        table.insert(self.outbox,i,message);return true
+    end
     self.outbox[#self.outbox+1]=message;return true
 end
 function M:Flush(now)
+    self:CheckPolicyTransfer()
     local party=GetNumRaidMembers()==0
     if party and (self.rosterKind~="party" or not self:LiveCooldownContext()) then self.outbox={};self.queuedCapabilities=nil;self.queuedDefenses=nil;return end
     if now<(self.nextSend or 0) then return end;self.nextSend=now+0.12
-    local msg=self.outbox and table.remove(self.outbox,1)
+    local msg=self.outbox and self.outbox[1]
+    if policyMessage(msg) and self:FlushPolicyAux(now) then return end
+    local queuedString=type(msg)=="string"
+    if not queuedString and self.outbox then table.remove(self.outbox,1) end
     if type(msg)=="function" then if self.autoCallPackets then self.autoCallPackets[msg]=nil end;msg=msg(now) end
     if type(msg)=="string" and #msg<=240 and (not party or msg:match("^[CD]|")) then
         SendAddonMessage(self.prefix,msg,party and "PARTY" or "RAID")
-    end
+        if queuedString then table.remove(self.outbox,1) end
+        self:PolicyPacketSent(msg,now)
+    elseif queuedString then table.remove(self.outbox,1) end
 end
 function M:QueueCapability(family)
     self.queuedCapabilities=self.queuedCapabilities or {}

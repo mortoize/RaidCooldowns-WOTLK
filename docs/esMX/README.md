@@ -1,6 +1,6 @@
 # Mortoizes_RaidCooldowns — Español (Latinoamérica)
 
-> Documentación de la versión `0.1.9` (versión estable).
+> Documentación de la versión `0.1.10-RC1` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Rotación Mana / Apertura LK](chapter-1.md)
