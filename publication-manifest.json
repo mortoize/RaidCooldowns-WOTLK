@@ -659,6 +659,8 @@
     "Development/task_panel_fixture.py",
     "Development/test_task_panel_work.py",
     "Development/tests/tracking_before.lua",
-    "Development/tests/uistyle_before.lua"
+    "Development/tests/uistyle_before.lua",
+    "Development/lua_compat.py",
+    "Development/test_lua_compat.py"
   ]
 }

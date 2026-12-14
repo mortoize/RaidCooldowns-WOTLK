@@ -736,3 +736,7 @@
 !/Development/test_task_panel_work.py
 !/Development/tests/tracking_before.lua
 !/Development/tests/uistyle_before.lua
+
+# Mandatory shared Lua 5.1/LuaJIT compatibility checks.
+!/Development/lua_compat.py
+!/Development/test_lua_compat.py
