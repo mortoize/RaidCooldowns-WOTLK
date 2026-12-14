@@ -1,6 +1,6 @@
 # Mortoizes_RaidCooldowns
 
-> Documentation for version `0.1.10-RC1` (RC prerelease).
+> Documentation for version `0.1.10-RC2` (RC prerelease).
 
 ## Support development
 

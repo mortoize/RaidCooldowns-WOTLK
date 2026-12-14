@@ -1,6 +1,6 @@
 # Mortoizes_RaidCooldowns — Magyar
 
-> A `0.1.10-RC1` verzió dokumentációja (RC előzetes kiadás).
+> A `0.1.10-RC2` verzió dokumentációja (RC előzetes kiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Manakör / LK első átmenet](chapter-1.md)
