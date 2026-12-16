@@ -1,7 +1,7 @@
 {
   "addon": "Mortoizes_RaidCooldowns",
   "repository": "mortoize/RaidCooldowns-WOTLK",
-  "version": "0.1.11-RC1",
+  "version": "0.1.11-RC2",
   "previous_version": "0.1.10-RC2",
   "roots": [
     "Mortoizes_RaidCooldowns",
@@ -758,7 +758,7 @@
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Reject losing zero-blessing DP candidates before allocation; preserve original copy hooks, priorities, effect calls, ties and assignment behavior. Both Lua5.1 and LuaJIT supported; candidate native acceptance pending.",
+  "release_notes": "Reject losing zero-blessing DP candidates before allocation; preserve original copy hooks, priorities, effect calls, ties and assignment behavior. Both Lua5.1 and LuaJIT supported; User accepted normal operation; no quantified FPS/full classical-client acceptance claimed. Installer links and accepted-state documentation refreshed.",
   "previous_local_candidate": "0.1.7-RC2",
   "integration": {
     "required": true,
