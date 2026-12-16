@@ -1,6 +1,6 @@
 <div align="center">
 
-Accepted Lua 5.1/LuaJIT optimization **0.1.11-RC2**. Normal operation accepted by the user; broader native/performance claims remain separate.
+Accepted Lua 5.1/LuaJIT optimization **0.1.12-RC1**. Normal operation accepted by the user; broader native/performance claims remain separate.
 
 # Mortoize's Raid Cooldowns
 
@@ -134,3 +134,5 @@ CI checks original Lua 5.1, the explicit TOC/XML/asset manifest and selected beh
 ## Credits and licenses
 
 Original Mortoize code, publication tooling and new artwork use MIT. Inherited code, data, fonts, media and bundled libraries retain their own terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+ElvUI7 feature candidate: see [required versions and upgrade/downgrade instructions](COMPATIBILITY.md). Native acceptance is pending.

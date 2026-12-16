@@ -7,7 +7,7 @@ function M:WorkspaceLibraries()
     local function lib(n)return E and E.Libs and E.Libs[fields[n]]or LibStub and(LibStub(n.."-ElvUI",true)or LibStub(n,true))end
     local gui,registry,dialog=lib("AceGUI-3.0"),lib("AceConfigRegistry-3.0"),lib("AceConfigDialog-3.0")
     if not gui or not registry or not dialog then
-        if LoadAddOn and not InCombatLockdown() then LoadAddOn("ElvUI_OptionsUI") end
+        if LoadAddOn and not InCombatLockdown() then LoadAddOn("ElvUI_Options") end
         gui,registry,dialog=lib("AceGUI-3.0"),lib("AceConfigRegistry-3.0"),lib("AceConfigDialog-3.0")
     end
     return gui,registry,dialog

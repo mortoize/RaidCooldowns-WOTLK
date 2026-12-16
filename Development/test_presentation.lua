@@ -53,7 +53,7 @@ check(inline.player_1.type=="toggle" and inline.up_1.type=="execute","controls b
 inline.down_1.func();inline.up_2.func()
 check(M:RuleSetting("raidOrders","Festergut","1",4)[1]=="Alpha" and M.db.selected==old,"player binding saved without changing legacy data")
 M.selfGUID="T";check(not root.args.overview.args.live.disabled and not p.setup10.disabled(),"viewer can inspect and load sample without leader rights")
-local path;ElvUI[1].ToggleOptionsUI=function(_,v) path=v end
+local path;ElvUI[1].MortoizeOpenOptions=function(_,v) path=v end
 SlashCmdList.MORTOIZESRAIDCOOLDOWNS("")
 check(path=="mortoizesRaidCooldowns,plan","slash opens native ElvUI plan page")
 local options=ElvUI[1].Options.args.mortoizesRaidCooldowns.args

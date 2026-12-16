@@ -1,3 +1,8 @@
+-- Select only at the native constructor boundary; base retains its semantic kind.
+local function MortoizeNativeWidget(gui,kind)
+ if gui and gui.GetWidgetVersion and gui:GetWidgetVersion(kind..'-ElvUI')then return kind..'-ElvUI'end
+ return kind
+end
 local M=MortoizesRaidCooldowns
 local blue={118/255,184/255,231/255,1}
 local controls={input="MRCInputEditBox",multiline="MRCInputMultiLine",range="MRCInputSlider"}
@@ -73,7 +78,7 @@ function M:InputWidgetControl(which)
         local base=which=="range" and "Slider" or which=="multiline" and "MultiLineEditBox" or "EditBox"
         gui:RegisterWidgetType(kind,function()
             -- Use a separate pool; keep the complete native widget and callbacks.
-            local w=gui:Create(base);w.type=kind;w.mrcInputBase=base
+            local w=gui:Create(MortoizeNativeWidget(gui,base));w.type=kind;w.mrcInputBase=base
             local edit=w.editbox or w.editBox
             local acquire,release,disable=w.OnAcquire,w.OnRelease,w.SetDisabled
             local owner=function()return w.mrcInputLease and not w.mrcInputDisabled end

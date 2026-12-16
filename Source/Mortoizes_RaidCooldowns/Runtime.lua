@@ -390,7 +390,7 @@ f:SetScript("OnEvent",function(_,event,...)
         elseif addon=="PallyPower" and M.db then M:AttachPaladinBridge();M:QueuePaladinRefresh(true)
         elseif addon=="DBM-Core" and M.db then M:AttachDBM();if M.AttachServiceDBM then M:AttachServiceDBM()end
         elseif addon=="Mortoizes_RaidFails" and M.db then M:AttachFails()
-        elseif (addon=="ElvUI" or addon=="ElvUI_OptionsUI") and M.db then M:InstallOptions() end
+        elseif (addon=="ElvUI" or addon=="ElvUI_Options") and M.db then M:InstallOptions() end
         if M.db and addon=="ElvUI_GRM"and M.AttachPremadeGRM then M:AttachPremadeGRM()end
         if M.db and M.RefreshPremadeLoot then M:RefreshPremadeLoot(M.premadeSession)end
         if M.db and M.AttachRoleService and M:AttachRoleService() then M:RefreshGroupRoles() end

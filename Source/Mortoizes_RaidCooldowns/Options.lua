@@ -73,13 +73,13 @@ function M:OpenOptions(page)
     if page=="passive"then page="mana"elseif page=="composition"then page="launcher"elseif page=="assignments"then page="overview"elseif page=="management"then page="premade"end
     if page=="history" then self.showDiagnostics=true;page="help" end
     local E=ElvUI and ElvUI[1]
-    if not E or not E.ToggleOptionsUI then self:Print(self:Text("ElvUI is required for configuration.","A konfigurációhoz ElvUI szükséges."));return false end
+    if not E or not E.MortoizeOpenOptions then self:Print(self:Text("ElvUI is required for configuration.","A konfigurációhoz ElvUI szükséges."));return false end
     if InCombatLockdown() then self.pendingOptionsPage=page or "overview";self:Print(self:Text("ElvUI configuration will open after combat.","Az ElvUI konfiguráció harc után nyílik meg."));return false end
     if self.HideToolWindows then self:HideToolWindows()end
     self:InstallOptions()
     local dialog=E.Libs and E.Libs.AceConfigDialog
     if dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI and dialog.SelectGroup then dialog:SelectGroup("ElvUI","mortoizesRaidCooldowns",page or "overview")
-    else E:ToggleOptionsUI("mortoizesRaidCooldowns,"..(page or "overview")) end
+    else E:MortoizeOpenOptions("mortoizesRaidCooldowns,"..(page or "overview")) end
     return true
 end
 function M:LanguageOption(order)
