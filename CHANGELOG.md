@@ -444,3 +444,9 @@ Moved existing development tests and helpers beside Source, retained compatibili
 ## Local 0.1.7-RC7 — guild performance (unpublished)
 
 Native original-client guild membership checks replace detailed roster walks for boolean questions. Shared Whisper library minor3 keeps group/friend paths and local-realm guards; no new mandatory addon dependency. Rank, level and note authorization paths retain their existing checks. Native startup/FPS/disconnect acceptance remains separate.
+
+## 0.1.11-RC1 development candidate
+
+Reject losing zero-blessing DP candidates before allocation; preserve original copy hooks, priorities, effect calls, ties and assignment behavior.
+
+`python -X utf8 -B Development/test_luajit_runtime.py` checks actual runtime code against frozen previous behavior in real Lua5.1/LuaJIT, including optional module absence. `LUAJIT_KERNEL_ARCHIVE` selects actual installer bytes. Full publication CI remains required; no native WoW/FPS acceptance claimed.

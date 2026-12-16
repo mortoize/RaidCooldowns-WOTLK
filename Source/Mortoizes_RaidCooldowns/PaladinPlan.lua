@@ -1,4 +1,5 @@
 local M=MortoizesRaidCooldowns
+local nativeCopy=M.Copy
 M.ppClasses={WARRIOR=1,ROGUE=2,PRIEST=3,DRUID=4,PALADIN=5,HUNTER=6,MAGE=7,WARLOCK=8,SHAMAN=9,DEATHKNIGHT=10}
 M.ppBlessings={[0]="—",[1]="Wisdom",[2]="Might",[3]="Kings",[4]="Sanctuary"}
 M.ppNormalSpells={19742,19740,20217,20911}
@@ -190,6 +191,12 @@ function M:MatchBlessings(providers,wanted,tankPaladin,preferred)
         local ownSanctuary=p.name==tankPaladin and p.enabled and p.bless[4] and weights[4]
         for mask=0,15 do local state=states[mask];if state then
             local function keep(m,score,b)
+                -- A zero-blessing candidate does not change comparison fields.
+                -- Avoid three discarded copies only with the original pure copier
+                -- and ordinary inputs; extension hooks keep the original sequence.
+                if b==0 and self.Copy==nativeCopy and getmetatable(p)==nil
+                    and getmetatable(wanted)==nil and type(p.name)=="string"
+                    and not better(state,nextStates[m])then return end
                 local a=self:Copy(state.assign);a[p.name]=b~=0 and b or nil
                 local q=self:Copy(state.quality);local addons=self:Copy(state.addons);local stable=state.stable
                 if b~=0 then addons[b]=p.addonPriority==nil and 1 or p.addonPriority;q[b]=self:PaladinEffectValue(b,p.bless[b]);stable=stable+(preferred and preferred[p.name]==b and 2 or 0)+(p.greater and p.greater[b] and 1 or 0) end
