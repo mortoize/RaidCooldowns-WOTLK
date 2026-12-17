@@ -1,3 +1,12 @@
+-- Route only this addon's ElvUI pages through the optional owned adapter.
+local function MortoizeSelectGroup(dialog, app, ...)
+ local engine = ElvUI and ElvUI[1]
+ if app == 'ElvUI' and engine and engine.Mortoize and type(engine.Mortoize.SelectOptionsPath) == 'function' and type(engine.MortoizeOpenOptions) == 'function' then
+  return engine:MortoizeOpenOptions({...})
+ end
+ return dialog:SelectGroup(app, ...)
+end
+-- End owned options route adapter.
 local function __m(value) local L=_G["Mortoizes_RaidCooldowns_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizesRaidCooldowns
 function M:LoadOptionDraft()
@@ -78,7 +87,7 @@ function M:OpenOptions(page)
     if self.HideToolWindows then self:HideToolWindows()end
     self:InstallOptions()
     local dialog=E.Libs and E.Libs.AceConfigDialog
-    if dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI and dialog.SelectGroup then dialog:SelectGroup("ElvUI","mortoizesRaidCooldowns",page or "overview")
+    if dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI and dialog.SelectGroup then MortoizeSelectGroup(dialog, "ElvUI","mortoizesRaidCooldowns",page or "overview")
     else E:MortoizeOpenOptions("mortoizesRaidCooldowns,"..(page or "overview")) end
     return true
 end
@@ -136,7 +145,8 @@ function M:InstallOptions()
             status={type="description",name=function() return M.title.."\n"..M:LivePanelStatus() end,order=0},
             language=M:LanguageOption(1)}}
         assignments.inline=true;assignments.order=20;overview.args.live=assignments
-        E.Options.args.mortoizesRaidCooldowns={type="group",name=M.title,order=96.1,childGroups="tree",args={intro={type="description",name=M:Text("Choose a page in the tree. Your own calls remain required in Player and RL mode.","Válassz oldalt a fában. Saját call Player és RL nézetben is kötelező."),order=-10},overview=overview,plan=plan,raid=raid,tools=M.RaidToolsOptions and M:RaidToolsOptions() or nil,mana=M:PassivePanelOptions().args.mana,clock=M:PassivePanelOptions().args.clock,watch=M:BuffWatchOptions(),launcher=M:LauncherOptions(3.08),autoinvite=M:AutoInviteConfigOptions(),premade=M:PremadeConfigOptions(),notifications=M:NotificationOptions(),paladins=M:PaladinOptions(),commands=M:CommandPanelOptions(),personal=M:PersonalOptions(),buffs=M.BuffOptions and M:BuffOptions() or nil,panelTest=M.PanelTestOptions and M:PanelTestOptions() or nil,bosses=M.BossPanelOptions and M:BossPanelOptions() or nil,display=display,help=help}}
+        overview.args.intro={type="description",name=M:Text("Choose a page in the tree. Your own calls remain required in Player and RL mode.","Válassz oldalt a fában. Saját call Player és RL nézetben is kötelező."),order=-10}
+        E.Options.args.mortoizesRaidCooldowns={type="group",name=M.title,order=96.1,childGroups="tree",args={overview=overview,plan=plan,raid=raid,tools=M.RaidToolsOptions and M:RaidToolsOptions() or nil,mana=M:PassivePanelOptions().args.mana,clock=M:PassivePanelOptions().args.clock,watch=M:BuffWatchOptions(),launcher=M:LauncherOptions(3.08),autoinvite=M:AutoInviteConfigOptions(),premade=M:PremadeConfigOptions(),notifications=M:NotificationOptions(),paladins=M:PaladinOptions(),commands=M:CommandPanelOptions(),personal=M:PersonalOptions(),buffs=M.BuffOptions and M:BuffOptions() or nil,panelTest=M.PanelTestOptions and M:PanelTestOptions() or nil,bosses=M.BossPanelOptions and M:BossPanelOptions() or nil,display=display,help=help}}
         E.Options.args.mortoizesRaidCooldowns.args.mana.order=4;E.Options.args.mortoizesRaidCooldowns.args.clock.order=4.1
         local pages=E.Options.args.mortoizesRaidCooldowns.args
         for _,key in ipairs({"clock","launcher"})do local page=pages[key];page.args={layout={type="group",inline=true,name=page.name,order=1,args=page.args}}end
