@@ -757,3 +757,10 @@
 !/Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/THIRD_PARTY.json
 !/Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibStub/LibStub.lua
 !/Development/wrath-api-vendor-lock.json
+!/Development/wrath_backlog_baseline/
+!/Development/WRATH_BACKLOG.md
+!/Development/test_wrath_backlog.py
+!/Development/wrath_backlog_baseline/BuffWatch.txt
+!/Development/wrath_backlog_baseline/ReadyBuffs.txt
+!/Development/wrath_backlog_baseline/PIN.json
+!/Source/Mortoizes_RaidCooldowns/WrathData.lua

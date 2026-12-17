@@ -57,7 +57,7 @@ function M:ConsumableItem(key,me)
     return value>0 and value or nil
 end
 function M:ConsumableName(id)
-    return id and ((GetItemInfo and GetItemInfo(id)) or self.consumableItems[id] and self.consumableItems[id].name or ("Item "..id)) or self:Text("Reminder only","Csak emlékeztető")
+    return id and ((self.WrathItemName and self:WrathItemName(id)or not self.WrathItemName and GetItemInfo and GetItemInfo(id)) or self.consumableItems[id] and self.consumableItems[id].name or ("Item "..id)) or self:Text("Reminder only","Csak emlékeztető")
 end
 function M:BuffConsumableEntries(entries,me,food,flasks,battle,guardian)
     local d=self:BuffSettings()
@@ -183,7 +183,7 @@ function M:ConsumableOptions(args)
                 local out={[0]=self:Text("Reminder only / off","Csak emlékeztető / ki")}
                 out[-1]=self:Text("Level 80 raid default: ","80-as raid alap: ")..self:ConsumableName(self:ConsumableDefaults(actor())[key])
                 for _,id in ipairs(choices[key]) do out[id]=self:ConsumableName(id) end
-                if GetContainerNumSlots and GetContainerItemLink then for bag=0,4 do for slot=1,GetContainerNumSlots(bag) do local link=GetContainerItemLink(bag,slot);local id=link and tonumber(link:match("item:(%d+)"));if id then out[id]=self:ConsumableName(id) end end end end
+                if GetContainerNumSlots and GetContainerItemLink then for bag=0,4 do for slot=1,(self.WrathContainerSlots and self:WrathContainerSlots(bag)or GetContainerNumSlots(bag))do local link;if self.WrathContainerLink then link=self:WrathContainerLink(bag,slot)else link=GetContainerItemLink(bag,slot)end;local id=link and tonumber(link:match("item:(%d+)"));if id then out[id]=self:ConsumableName(id) end end end end
                 if d[key] and d[key]>0 then out[d[key]]=self:ConsumableName(d[key]) end
                 return out
             end,get=function() return d[key] end,set=function(_,v) if type(v)=="number" and v>=-1 and v%1==0 then set(key,v) end end}

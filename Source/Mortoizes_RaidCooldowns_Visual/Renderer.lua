@@ -6,7 +6,7 @@ local function texture(canvas)
 end
 function V:Dot(c,x,y,size,color,alpha)
     if (c.used or 0)>=6000 then return end
-    local t=texture(c);t:SetTexture("Interface\\Buttons\\WHITE8X8");t:SetSize(size,size);t:SetPoint("CENTER",c,"TOPLEFT",x,-y);t:SetVertexColor(unpack(color));t:SetAlpha(math.max(0,math.min(1,alpha or 1)))
+    local t=texture(c);if M.WrathSolidColor then M:WrathSolidColor(t,color)else t:SetTexture("Interface\\Buttons\\WHITE8X8");t:SetVertexColor(unpack(color))end;t:SetSize(size,size);t:SetPoint("CENTER",c,"TOPLEFT",x,-y);t:SetAlpha(math.max(0,math.min(1,alpha or 1)))
 end
 function V:Segment(c,x,y,x2,y2,size,color)
     local dist=math.sqrt((x2-x)^2+(y2-y)^2);local n=math.min(256,math.max(1,math.ceil(dist/math.max(1,size*.65))))

@@ -76,6 +76,15 @@ end
 function M:ReadyBuffSnapshot(r)
     local a={};local visible=r.unit and UnitGUID(r.unit) and (not UnitIsVisible or UnitIsVisible(r.unit)) and r.online~=false
     if not visible then return a,false end
+    local snapshot,why;if self.WrathAuraSnapshot then snapshot,why=self:WrathAuraSnapshot(r.unit,"HELPFUL",40)end
+    if why=="unit-changed"then return a,false end
+    if snapshot then
+        for _,row in ipairs(snapshot.records)do
+            local buff={name=row.name,icon=row.icon,duration=row.duration or 0,expires=row.expirationTime or 0,caster=row.sourceUnit,id=row.spellId}
+            a[row.name]=buff;if row.spellId then a[row.spellId]=buff end
+        end
+        return a,true
+    end
     for i=1,40 do local name,_,icon,_,_,duration,expires,caster,_,_,id=UnitBuff(r.unit,i);if not name then break end
         local buff={name=name,icon=icon,duration=duration or 0,expires=expires or 0,caster=caster,id=id};a[name]=buff;if id then a[id]=buff end
     end
@@ -83,7 +92,7 @@ function M:ReadyBuffSnapshot(r)
 end
 local spellCache={}
 local function spell(id)
-    local cached=spellCache[id];if not cached then local name,_,icon=GetSpellInfo(id);cached={name=name,icon=icon};spellCache[id]=cached end;return cached
+    local cached=spellCache[id];if not cached then local name,icon;if M.WrathSpellNameIcon then name,icon=M:WrathSpellNameIcon(id)else local n,_,i=GetSpellInfo(id);name,icon=n,i end;cached={name=name,icon=icon};spellCache[id]=cached end;return cached
 end
 local function findAura(a,ids)
     for _,id in ipairs(ids or {}) do local name=spell(id).name;if a[id] or name and a[name] then return a[id] or a[name] end end

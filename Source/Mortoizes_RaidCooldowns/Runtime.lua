@@ -377,7 +377,10 @@ function M:ArmSelected()
     self.db.automatic=true;self.manualStopped=nil;self:Print(self:Text("Automatic assignment enabled; encounter detection uses DBM.","Automatikus kiosztás bekapcsolva; az encountert a DBM ismeri fel."))
 end
 for _,event in ipairs({"ZONE_CHANGED","ZONE_CHANGED_INDOORS","ZONE_CHANGED_NEW_AREA","UPDATE_INSTANCE_INFO","PLAYER_ROLES_ASSIGNED","LFG_ROLE_UPDATE","UNIT_FLAGS","UNIT_CONNECTION","READY_CHECK","READY_CHECK_CONFIRM","READY_CHECK_FINISHED","UNIT_AURA","ADDON_LOADED","PLAYER_ENTERING_WORLD","RAID_ROSTER_UPDATE","PARTY_MEMBERS_CHANGED","PLAYER_TALENT_UPDATE","SPELLS_CHANGED","ACTIVE_TALENT_GROUP_CHANGED","GLYPH_ADDED","GLYPH_REMOVED","GLYPH_UPDATED","COMBAT_LOG_EVENT_UNFILTERED","CHAT_MSG_ADDON","PLAYER_LOGOUT","PLAYER_TARGET_CHANGED","PLAYER_REGEN_DISABLED","PLAYER_REGEN_ENABLED","PLAYER_DEAD","PLAYER_ALIVE","PLAYER_UNGHOST"}) do f:RegisterEvent(event) end
+local modernRoster={GROUP_ROSTER_UPDATE=true,GROUP_JOINED=true,GROUP_FORMED=true,GROUP_LEFT=true}
+for event in pairs(modernRoster)do pcall(f.RegisterEvent,f,event)end
 f:SetScript("OnEvent",function(_,event,...)
+    if modernRoster[event]then event="RAID_ROSTER_UPDATE"end
     if event=="ADDON_LOADED" then
         local addon=...
         if addon=="Mortoizes_RaidCooldowns" then
@@ -597,6 +600,10 @@ SlashCmdList.MORTOIZESRAIDCOOLDOWNS=function(msg)
     elseif msg=="visual" then M:OpenVisualEditor()
     elseif msg=="premade"or msg=="invites"or msg=="operations"or msg=="panels"then M:OpenManagement(msg)
     elseif msg=="perf" then M:PerformanceCommand()
+    elseif msg=="wrath aura"then M:SetWrathAuraPilot(true);M:Print(M:Text("Native aura session pilot enabled; current-workload acceptance is still required.","Natív aura próbamód bekapcsolva erre a sessionre; a teljes terhelés elfogadása még szükséges."))
+    elseif msg=="wrath legacy"then M:SetWrathAuraPilot(false);M.wrathSolidColorPilot=nil;M.wrathChatPilot=nil;M:Print(M:Text("Legacy reads and transport restored.","Legacy olvasás és üzenetküldés visszaállítva."))
+    elseif msg=="wrath color"then M.wrathSolidColorPilot=true;M:Print(M:Text("Native solid-color session pilot enabled.","Natív tömörszín-próbamód bekapcsolva erre a sessionre."))
+    elseif msg=="wrath chat"then M.wrathChatPilot=true;M:Print(M:Text("Native addon-message session pilot enabled for the existing queue.","Natív addonüzenet-próbamód bekapcsolva a meglévő sorhoz erre a sessionre."))
     elseif msg=="sim" then M:OpenOptions("plan")
     elseif msg=="stop" then if M:IsCoordinator() then M:StopPlan("MANUAL") end
     elseif msg=="raid" then M.preview=nil;M:ShowUI(2)

@@ -232,7 +232,7 @@ function M:BuffCoverage(entry,cache)
     end
     if entry.aspect and entry.canViper then return self:HunterAspectCoverage(entry,cache) end
     local result={missing=0,total=0,left=math.huge};local accepted={}
-    for _,id in ipairs(entry.auras or {}) do local n=GetSpellInfo(id);if n then accepted[n]=true end end
+    for _,id in ipairs(entry.auras or {}) do local n;if self.WrathSpellName then n=self:WrathSpellName(id)else n=GetSpellInfo(id)end;if n then accepted[n]=true end end
     if entry.aspect and UnitPower and UnitPowerMax then
         local max=UnitPowerMax("player",0) or 0
         if max>0 and (UnitPower("player",0) or 0)<max*.9 then local n=GetSpellInfo(34074);if n then accepted[n]=true end end
@@ -243,7 +243,14 @@ function M:BuffCoverage(entry,cache)
         if not unit or not UnitBuff or UnitIsVisible and not UnitIsVisible(unit) then result.unknown=true
         else
             local a=cache[unit]
-            if not a then a={};cache[unit]=a;for i=1,40 do local n,_,_,_,_,duration,expires=UnitBuff(unit,i);if not n then break end;a[n]={duration=duration or 0,expires=expires or 0} end end
+            local invalid=false
+            if not a then
+                a={};local snapshot,why;if self.WrathAuraSnapshot then snapshot,why=self:WrathAuraSnapshot(unit,"HELPFUL",40)end
+                if why=="unit-changed"then result.unknown=true;invalid=true
+                elseif snapshot then for _,row in ipairs(snapshot.records)do a[row.name]={duration=row.duration or 0,expires=row.expirationTime or 0}end;cache[unit]=a
+                else for i=1,40 do local n,_,_,_,_,duration,expires=UnitBuff(unit,i);if not n then break end;a[n]={duration=duration or 0,expires=expires or 0}end;cache[unit]=a end
+            end
+            if not invalid then
             local best
             for n in pairs(accepted) do local buff=a[n];if buff then local left=buff.expires==0 and math.huge or math.max(0,buff.expires-GetTime());if not best or left>best then best=left end end end
             if entry.key=="flask" and not best then
@@ -251,6 +258,7 @@ function M:BuffCoverage(entry,cache)
                 local battle,guardian=elixir(entry.battleAuras or battleElixirs),elixir(entry.guardianAuras or guardianElixirs);if battle and guardian then best=math.min(battle,guardian) end
             end
             if best then result.left=math.min(result.left,best) else result.missing=result.missing+1;result.left=0 end
+            end
         end
     end end
     return result

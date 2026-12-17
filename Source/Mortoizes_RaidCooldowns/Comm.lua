@@ -24,7 +24,7 @@ function M:Flush(now)
     if not queuedString and self.outbox then table.remove(self.outbox,1) end
     if type(msg)=="function" then if self.autoCallPackets then self.autoCallPackets[msg]=nil end;msg=msg(now) end
     if type(msg)=="string" and #msg<=240 and (not party or msg:match("^[CD]|")) then
-        SendAddonMessage(self.prefix,msg,party and "PARTY" or "RAID")
+        if self.WrathSendAddonMessage then self:WrathSendAddonMessage(self.prefix,msg,party and "PARTY"or "RAID")else SendAddonMessage(self.prefix,msg,party and "PARTY"or "RAID")end
         if queuedString then table.remove(self.outbox,1) end
         self:PolicyPacketSent(msg,now)
     elseif queuedString then table.remove(self.outbox,1) end

@@ -38,7 +38,7 @@ for family,a in pairs(M.abilities) do
     for _,id in ipairs(a.casts) do M.castFamilies[id]=M.castFamilies[id] or {};table.insert(M.castFamilies[id],family) end
     for _,id in ipairs(a.auras) do M.auraFamilies[id]=M.auraFamilies[id] or {};table.insert(M.auraFamilies[id],family) end
 end
-function M:FamilyName(family) if family=="DG" then return "Divine Sacrifice / Divine Guardian" end;local a=self.abilities[family];return a and GetSpellInfo and GetSpellInfo(a.auras[1] or a.cast) or family end
+function M:FamilyName(family) if family=="DG" then return "Divine Sacrifice / Divine Guardian" end;local a=self.abilities[family];if not a then return family end;if self.WrathSpellName then return self:WrathSpellName(a.auras[1]or a.cast)or family end;return GetSpellInfo and GetSpellInfo(a.auras[1]or a.cast)or family end
 function M:AbilityClassAllowed(a,class)
     return a and (a.class==class or a.classes and a.classes[class]) or false
 end

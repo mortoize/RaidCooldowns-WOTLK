@@ -22,7 +22,7 @@ class WrathConsumers(unittest.TestCase):
                 else:raw=(root/path).read_bytes()
                 self.assertEqual(expected,hashlib.sha256(raw).hexdigest(),name)
             v.run('''local lib=assert(LibStub:GetLibrary('LibMortoizeWrathAPI-1.0',true))
-              assert(lib.API_VERSION==1 and lib.MINOR==1 and select(2,lib:GetContractVersion())==1)
+              assert(lib.API_VERSION==1 and lib.MINOR==2 and select(2,lib:GetContractVersion())==2)
               local state,provider=lib:GetCapability('combatlog');assert(state=='available'and provider=='native')
               assert(lib:GetCapability('combatlog.nativeOnly')=='unqualified')
               WStart(1);WEmit(WLegacy('SPELL_AURA_APPLIED',33206));assert(Wrath.getterCalls==1 and #M.tasks[1].evidence==1)''')
@@ -82,12 +82,12 @@ class WrathConsumers(unittest.TestCase):
         for engine in ENGINES:
             v=client(engine,'native')
             v.run('''OriginalShared=LibStub:GetLibrary('LibMortoizeWrathAPI-1.0');local original=OriginalShared.GetCombatLogEventInfo
-              local upgrade=assert(LibStub:NewLibrary('LibMortoizeWrathAPI-1.0',2));assert(rawequal(upgrade,OriginalShared))
-              upgrade.MINOR=2;upgrade.GetCombatLogEventInfo=function(self,...)Wrath.upgradeCalls=(Wrath.upgradeCalls or 0)+1;return original(self,...)end
+              local upgrade=assert(LibStub:NewLibrary('LibMortoizeWrathAPI-1.0',3));assert(rawequal(upgrade,OriginalShared))
+              upgrade.MINOR=3;upgrade.GetCombatLogEventInfo=function(self,...)Wrath.upgradeCalls=(Wrath.upgradeCalls or 0)+1;return original(self,...)end
               WStart(1);WEmit(WLegacy('SPELL_AURA_APPLIED',33206));assert(Wrath.upgradeCalls==1)''')
             v.v.execute(v.source('Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibMortoizeWrathAPI-1.0.lua'))
             v.run('''WEmit(WLegacy('SPELL_AURA_APPLIED',33206))
-              assert(OriginalShared.MINOR==2 and Wrath.upgradeCalls==2 and Wrath.getterCalls==2 and #M.tasks[1].evidence==2)''')
+              assert(OriginalShared.MINOR==3 and Wrath.upgradeCalls==2 and Wrath.getterCalls==2 and #M.tasks[1].evidence==2)''')
 
     def test_actual_capability_wire_is_received_without_native_peer_dependency(self):
         for engine in ENGINES:

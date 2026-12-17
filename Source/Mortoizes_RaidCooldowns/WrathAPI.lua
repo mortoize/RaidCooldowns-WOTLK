@@ -9,16 +9,22 @@ local function sharedHelper()
         if type(getter)=="function" then return lib,getter end
     end
 end
-local function dispatch(self,count,ok,...)
-    if ok and select("#",...)==count then self:HandleCombat(...);return true end
-    return false
+local function pack(...)return {n=select("#",...),...}end
+local function nativeGetterPresent()
+    if type(rawget(_G,"CombatLogGetCurrentEventInfo"))=="function"then return true end
+    local ns=rawget(_G,"C_CombatLog");return type(ns)=="table"and type(rawget(ns,"GetCurrentEventInfo"))=="function"
 end
 -- The shared helper compares the native packet to this actual callback. It
 -- does not synthesize native-only events or move any MRC context/family gate.
 function M:HandleCombatLogEvent(...)
     local count=select("#",...)
     if count<8 then return end
+    if not nativeGetterPresent()then self:HandleCombat(...);return end
     local lib,getter=sharedHelper()
-    if lib and dispatch(self,count,pcall(getter,lib,...)) then return end
+    if lib then
+        local result=pack(pcall(getter,lib,...));local equal=result[1]and result.n==count+1
+        if equal then for i=1,count do if not rawequal(result[i+1],(select(i,...)))then equal=false;break end end end
+        if equal then self:HandleCombat(unpack(result,2,result.n));return end
+    end
     self:HandleCombat(...)
 end

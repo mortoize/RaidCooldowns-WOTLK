@@ -1,0 +1,213 @@
+"""Actual TOC/data/projector/queue tests; source or MRC_TEST_ARCHIVE bytes."""
+import hashlib
+import json
+from pathlib import Path
+import unittest
+from policy_work_fixture import VM
+
+HERE=Path(__file__).resolve().parent
+PINS={'BuffWatch.txt':'6f48d98edab18557377a22c13868103fbb701007b4fd8c29798c9d1eeaafc079',
+      'ReadyBuffs.txt':'3f98fa1d622e02742640435d904193f2d27840de8c1ddca45f678791c0c7a6a9'}
+BOOT=r'''
+Rows={};legacyAuraReads=0;nativeAuraReads=0;guid='A'
+function UnitGUID()return guid end
+function UnitExists()return true end
+function UnitIsVisible()return true end
+function UnitName()return 'Alpha'end
+function Aura(id,n,expiry,caster)
+ return{name=n or('Spell'..id),icon='icon'..id,spellId=id,applications=0,
+   duration=10,expirationTime=expiry or 120,sourceUnit=caster or 'player',isStealable=false,auraInstanceID=id}
+end
+function UnitBuff(u,i)
+ legacyAuraReads=legacyAuraReads+1;local a=Rows[i]
+ if a then return a.name,'Rank',a.icon,a.applications,a.dispelName,a.duration,a.expirationTime,a.sourceUnit,a.isStealable,true,a.spellId end
+end
+C_UnitAuras={GetAuraDataByIndex=function(u,i,f)nativeAuraReads=nativeAuraReads+1;assert(f=='HELPFUL');return Rows[i]end}
+function Canon(v)
+ if type(v)=='table'then local t={};for k,x in pairs(v)do t[#t+1]=tostring(k)..'='..Canon(x)end;table.sort(t);return '{'..table.concat(t,';')..'}'end
+ return type(v)..':'..tostring(v)
+end
+'''
+
+
+class Backlog(unittest.TestCase):
+    def run_each(self,body,boot=False):
+        for engine in ('lua51','luajit21'):
+            with self.subTest(engine=engine):
+                v=VM(engine=engine)
+                if boot:v.run(BOOT)
+                v.run(body)
+
+    def test_baseline_pins_and_additive_cold_toc(self):
+        pin=json.loads((HERE/'wrath_backlog_baseline/PIN.json').read_text('utf-8'))
+        self.assertEqual(PINS,pin['files'])
+        for name,expected in PINS.items():self.assertEqual(expected,hashlib.sha256((HERE/'wrath_backlog_baseline'/name).read_bytes()).hexdigest())
+        self.run_each("assert(type(M.WrathAuraSnapshot)=='function'and type(M.WrathSpellNameIcon)=='function'and M.wrathAuraPilot==nil and M.wrathChatPilot==nil)")
+
+    def test_actual_ready_and_buffcoverage_source_order_and_alias_identity(self):
+        self.run_each('''
+        Rows={Aura(11,'Spell11',110),Aura(12,'Spell11',140),Aura(13,'Spell13',0,'raid1')}
+        local r={unit='player',online=true,name='Alpha'}
+        local old,visible=M:ReadyBuffSnapshot(r);assert(visible and nativeAuraReads==0)
+        M:SetWrathAuraPilot(true);local a,ok=M:ReadyBuffSnapshot(r)
+        assert(ok and Canon(a)==Canon(old)and rawequal(a[12],a.Spell11)and a.Spell11.id==12 and a[13].expires==0 and a[13].caster=='raid1')
+        M:SetWrathAuraPilot(false);local entry={key='test',auras={11},targets={r}}
+        local b=M:BuffCoverage(entry,{})
+        M:SetWrathAuraPilot(true);local c=M:BuffCoverage(entry,{})
+        assert(Canon(b)==Canon(c)and c.left==40 and c.missing==0)
+        ''',True)
+
+    def test_default_no_native_empty_and_40_41_coverage(self):
+        self.run_each('''
+        for i=1,41 do Rows[i]=Aura(i)end
+        local r={unit='player',online=true};local a=M:ReadyBuffSnapshot(r)
+        assert(nativeAuraReads==0 and a[40]and not a[41])
+        M:SetWrathAuraPilot(true);a=M:ReadyBuffSnapshot(r)
+        assert(a[40]and not a[41]and nativeAuraReads==40)
+        Rows={};local b,visible=M:ReadyBuffSnapshot(r);assert(visible and next(b)==nil)
+        ''',True)
+
+    def test_frozen_original_actual_aura_projectors_match_both_candidate_modes(self):
+        code='''
+        Rows={Aura(11,'Spell11',110),Aura(12,'Spell11',140),Aura(13,'Spell13',0,'raid1')}
+        local r={unit='player',online=true,name='Alpha'}
+        Result=Canon({ready=M:ReadyBuffSnapshot(r),coverage=M:BuffCoverage({key='test',auras={11,13},targets={r}},{})})
+        '''
+        for engine in ('lua51','luajit21'):
+            v=VM(engine=engine);v.run(BOOT);v.run(code);legacy=v.v.globals().Result
+            v.run('M:SetWrathAuraPilot(true)');v.run(code);self.assertEqual(legacy,v.v.globals().Result)
+            for name in ('BuffWatch','ReadyBuffs'):v.v.execute((HERE/'wrath_backlog_baseline'/(name+'.txt')).read_text('utf-8-sig'))
+            v.run(code);self.assertEqual(legacy,v.v.globals().Result)
+
+    def test_compiling_native_first_instead_of_last_mutation_is_caught(self):
+        for engine in ('lua51','luajit21'):
+            v=VM(engine=engine);v.run(BOOT)
+            source=v.source('Mortoizes_RaidCooldowns/ReadyBuffs.lua')
+            needle='a[row.name]=buff;if row.spellId then a[row.spellId]=buff end'
+            self.assertIn(needle,source)
+            mutant=source.replace(needle,'a[row.name]=a[row.name]or buff;if row.spellId then a[row.spellId]=buff end',1)
+            v.v.execute(mutant)
+            with self.assertRaises(AssertionError):
+                v.run("Rows={Aura(1,'Same'),Aura(2,'Same')};M:SetWrathAuraPilot(true);local a=M:ReadyBuffSnapshot({unit='player',online=true});assert(a.Same.id==2)")
+
+    def test_native_malformed_whole_fallback_preserves_projection(self):
+        self.run_each('''
+        Rows={Aura(1),Aura(2)};local r={unit='player',online=true};local before=M:ReadyBuffSnapshot(r)
+        local valid=C_UnitAuras.GetAuraDataByIndex
+        C_UnitAuras.GetAuraDataByIndex=function(u,i,f)if i==2 then return false end;return valid(u,i,f)end
+        legacyAuraReads=0;M:SetWrathAuraPilot(true);local after,visible=M:ReadyBuffSnapshot(r)
+        assert(visible and Canon(before)==Canon(after)and legacyAuraReads==3)
+        ''',True)
+
+    def test_native_identity_change_is_unknown_and_never_legacy_new_unit(self):
+        self.run_each('''
+        Rows={Aura(1)};C_UnitAuras.GetAuraDataByIndex=function(u,i)guid='B';return Rows[i]end
+        M:SetWrathAuraPilot(true);local a,visible=M:ReadyBuffSnapshot({unit='player',online=true})
+        assert(not visible and next(a)==nil and legacyAuraReads==0)
+        guid='A';local b=M:BuffCoverage({key='test',auras={1},targets={{unit='player',online=true,name='Alpha'}}},{})
+        assert(b.unknown and b.total==1 and b.missing==0 and legacyAuraReads==0)
+        ''',True)
+
+    def test_partial_or_missing_shared_capture_keeps_legacy(self):
+        self.run_each('''
+        Rows={Aura(1)};M:SetWrathAuraPilot(true)
+        local lib=LibStub:GetLibrary('LibMortoizeWrathAPI-1.0');lib.CaptureUnitAuras=nil
+        local a,visible=M:ReadyBuffSnapshot({unit='player',online=true});assert(visible and a[1]and nativeAuraReads==0)
+        lib.CaptureUnitAuras=function()return 'ok',{records={false},count=1,guid='A',filter='HELPFUL',limit=40}end
+        local b=M:ReadyBuffSnapshot({unit='player',online=true});assert(b[1])
+        ''',True)
+
+    def test_scalar_spell_name_icon_fallback_does_not_change_full_tuple(self):
+        self.run_each('''
+        local calls=0;GetSpellInfo=function(id)calls=calls+1;return 'Legacy'..id,'Rank','legacyicon',99,false,0,1000,0,30 end
+        C_Spell={GetSpellName=function(id)return 'Native'..id end,GetSpellInfo=function(id)return{name='Native'..id,iconID=123}end}
+        assert(M:WrathSpellName(5)=='Native5');local n,i=M:WrathSpellNameIcon(5);assert(n=='Native5'and i==123 and calls==0)
+        C_Spell={GetSpellInfo=function()return{}end};n,i=M:WrathSpellNameIcon(5);assert(n=='Legacy5'and i=='legacyicon')
+        local full={GetSpellInfo(5)};assert(full[2]=='Rank'and full[4]==99 and full[7]==1000 and full[9]==30)
+        ''')
+
+    def test_item_and_container_nil_zero_are_valid_not_duplicate_requests(self):
+        self.run_each('''
+        local old=0;GetItemInfo=function()old=old+1;return 'legacy'end;GetContainerNumSlots=function()old=old+1;return 20 end
+        GetContainerItemLink=function()old=old+1;return 'legacy'end
+        C_Item={GetItemInfo=function()return nil end};C_Container={GetContainerNumSlots=function()return 0 end,GetContainerItemLink=function()return nil end}
+        assert(M:WrathItemName(1)==nil and M:WrathContainerSlots(0)==0 and M:WrathContainerLink(0,1)==nil and old==0)
+        C_Item.GetItemInfo=function()error('provider')end;assert(M:WrathItemName(1)=='legacy'and old==1)
+        C_Container.GetContainerNumSlots=function()return '20'end;assert(M:WrathContainerSlots(0)==20 and old==2)
+        ''')
+
+    def test_social_exact_name_level_zero_false_and_fault_fallback(self):
+        self.run_each('''
+        local reads=0;GetNumFriends=function()reads=reads+1;return 1 end
+        GetFriendInfo=function()return 'Same-Realm',80 end;IsIgnored=function()reads=reads+1;return true end
+        C_FriendList={GetFriendInfo=function(n)return{name=n,level=0}end,IsIgnored=function()return false end}
+        local f=M:WrathFriendInfo('Same-Realm');assert(f.level==0 and not M:WrathIsIgnored('Same-Realm')and reads==0)
+        C_FriendList.GetFriendInfo=function()return{name='Same-OtherRealm',level=80}end
+        f=M:WrathFriendInfo('Same-Realm');assert(f.level==80 and reads==1)
+        C_FriendList.IsIgnored=function()error('fault')end;assert(M:WrathIsIgnored('Same-Realm')and reads==2)
+        C_FriendList.GetFriendInfo=function()return nil end;assert(M:WrathFriendInfo('Same-Realm')==nil and reads==2)
+        ''')
+
+    def test_solid_color_exact_byte_and_quantization_exception(self):
+        self.run_each('''
+        local t={};function t:SetTexture(v)self.file=v end;function t:SetVertexColor(...)self.vertex={...}end
+        function t:SetColorTexture(...)self.native={...}end
+        assert(M:WrathSolidColor(t,{1,0,0,1})and t.native[1]==1 and t.file==nil)
+        t.native=nil;assert(not M:WrathSolidColor(t,{.123,.456,.789,.5})and t.native==nil and t.vertex[1]==.123)
+        M.wrathSolidColorPilot=true;assert(M:WrathSolidColor(t,{.123,.456,.789,.5})and t.native[4]==.5)
+        t.SetColorTexture=function()error('setter')end;assert(not M:WrathSolidColor(t,{1,0,0,1})and t.vertex[1]==1)
+        ''')
+
+    def test_actual_renderer_6000_cap_pool_reset_alpha_and_native_writer(self):
+        for engine in ('lua51','luajit21'):
+            v=VM(engine=engine)
+            v.v.globals().VisualPrivate=v.v.table()
+            v.v.execute(v.source('Mortoizes_RaidCooldowns_Visual/Renderer.lua'),'Visual',v.v.globals().VisualPrivate)
+            v.run('''
+            local c=CreateFrame('Frame');function c:CreateTexture()
+              local t={};function t:ClearAllPoints()end;function t:SetTexCoord(...)self.uv={...}end
+              function t:SetAlpha(a)self.alpha=a end;function t:SetVertexColor(...)self.vertex={...}end
+              function t:SetTexture(p)self.file=p end;function t:SetColorTexture(...)self.native={...}end
+              function t:SetPoint(...)self.point={...}end;function t:SetSize(...)self.size={...}end;function t:Show()self.shown=true end
+              return t
+            end
+            VisualPrivate:Dot(c,3,4,2,{1,0,0,.8},.5)
+            local t=c.pool[1];assert(t.native[1]==1 and t.native[4]==.8 and t.alpha==.5 and t.vertex[1]==1 and t.uv[2]==1)
+            c.used=0;VisualPrivate:Dot(c,5,6,3,{.123,.456,.789,.5},.7);assert(c.pool[1]==t and t.vertex[1]==.123 and t.alpha==.7)
+            c.used=6000;VisualPrivate:Dot(c,0,0,1,{1,1,1});assert(c.used==6000)
+            ''')
+
+    def test_group_events_enter_actual_legacy_coalescing_path(self):
+        self.run_each('''
+        local scans=0;local old=M.UpdateRoster;M.UpdateRoster=function(self,only)scans=scans+1;return old(self,only)end
+        local ready=0;M.ReadyBuffEvent=function()ready=ready+1 end
+        M.frame.scripts.OnEvent(M.frame,'GROUP_ROSTER_UPDATE')
+        M.frame.scripts.OnEvent(M.frame,'RAID_ROSTER_UPDATE')
+        assert(scans==2 and ready<=1)
+        ''')
+
+    def test_actual_outbox_wire_legacy_and_native_session_and_no_retry_on_error(self):
+        self.run_each('''
+        M:WrathSendAddonMessage('MRC1','C|binary\0x','RAID');assert(wire[#wire][2]=='C|binary\0x')
+        local native=0;C_ChatInfo={SendAddonMessage=function(p,t,c,target)native=native+1;return SendAddonMessage(p,t,c,target)end}
+        M.wrathChatPilot=true;M.outbox={};M:Queue('C|payload');M.nextSend=0;M:Flush(100.2)
+        assert(native==1 and #M.outbox==0 and wire[#wire][2]=='C|payload')
+        local before=#wire;C_ChatInfo.SendAddonMessage=function()native=native+1;error('native sender')end
+        M:Queue('C|next');M.nextSend=0;local ok=pcall(M.Flush,M,101);assert(not ok and #wire==before and #M.outbox==1)
+        M.wrathChatPilot=nil;M.nextSend=0;M:Flush(102);assert(#wire==before+1 and #M.outbox==0)
+        ''')
+
+    def test_broken_same_arity_helper_cannot_change_combat_callback(self):
+        self.run_each('''
+        CombatLogGetCurrentEventInfo=function()return end
+        local lib=LibStub:GetLibrary('LibMortoizeWrathAPI-1.0')
+        lib.GetCombatLogEventInfo=function(...)return 99,'BAD','source','Name',1,'dest','Other',2 end
+        local got;M.HandleCombat=function(self,...)got={n=select('#',...),...}end
+        M:HandleCombatLogEvent(100,'SPELL_DAMAGE','source','Name',1,'dest','Other',2)
+        assert(got.n==8 and got[1]==100 and got[2]=='SPELL_DAMAGE')
+        CombatLogGetCurrentEventInfo=nil;LibStub={GetLibrary=function()error('must bypass')end}
+        M:HandleCombatLogEvent(101,'SPELL_DAMAGE','source','Name',1,'dest','Other',2);assert(got[1]==101)
+        ''')
+
+
+if __name__=='__main__':unittest.main(verbosity=2)

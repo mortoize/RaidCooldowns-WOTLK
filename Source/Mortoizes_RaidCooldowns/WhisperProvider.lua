@@ -16,7 +16,7 @@ local function token()
 end
 local function audience(ctx)
     if ctx.localOnly then return true end
-    if not ctx.character or IsIgnored and IsIgnored(ctx.character) then return false end
+    if not ctx.character or (M.WrathIsIgnored and M:WrathIsIgnored(ctx.character)or not M.WrathIsIgnored and IsIgnored and IsIgnored(ctx.character))then return false end
     local p=settings()
     if p.whisper==false then return false end
     local member,friend
@@ -28,7 +28,8 @@ local function audience(ctx)
             end
         end
     end
-    if GetNumFriends and GetFriendInfo then
+    if M.WrathFriendInfo then friend=M:WrathFriendInfo(ctx.character)
+    elseif GetNumFriends and GetFriendInfo then
         for i=1,GetNumFriends() do local n,level=GetFriendInfo(i);if n and n:lower()==ctx.character:lower() then friend={level=tonumber(level)} end end
     end
     local allowed=p.anyone==true or p.guild~=false and member and (not p.rankFilter or p.ranks and p.ranks[member.rank+1]) or p.friends and friend

@@ -1,7 +1,7 @@
 {
   "addon": "Mortoizes_RaidCooldowns",
   "repository": "mortoize/RaidCooldowns-WOTLK",
-  "version": "0.1.14-RC1",
+  "version": "0.1.15-RC1",
   "previous_version": "0.1.13-RC1",
   "roots": [
     "Mortoizes_RaidCooldowns",
@@ -632,7 +632,8 @@
     "Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibMortoizeWrathAPI-1.0.xml": "Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibMortoizeWrathAPI-1.0.xml",
     "Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LICENSE": "Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LICENSE",
     "Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/THIRD_PARTY.json": "Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/THIRD_PARTY.json",
-    "Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibStub/LibStub.lua": "Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibStub/LibStub.lua"
+    "Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibStub/LibStub.lua": "Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibStub/LibStub.lua",
+    "Mortoizes_RaidCooldowns/WrathData.lua": "Source/Mortoizes_RaidCooldowns/WrathData.lua"
   },
   "tests": [
     [
@@ -776,6 +777,9 @@
     ],
     [
       "Development/test_wrath_helper.py"
+    ],
+    [
+      "Development/test_wrath_backlog.py"
     ]
   ],
   "ci_dependencies": [
@@ -786,7 +790,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "ElvUI7 EC presentation: native product navigation, bounded topic pages and preserved operational callbacks. Optional optionsNavigation API1; reviewed core 2026.12.17-Mortoize-RC4 / 690863b950af8e8dbc40f799b5273ffed6795882. Native acceptance pending. See COMPATIBILITY.md.",
+  "release_notes": "Wrath API remaining-work candidates: optional ordered aura snapshots, native-first narrow metadata/social and exact-byte solid colors; modern roster coalescing; guarded existing CLEU. Explicit session aura/chat/color pilots retain legacy defaults where native workload or wire/pixel contracts need qualification. Profiles, authority, saved data and codecs unchanged.",
   "previous_local_candidate": "0.1.7-RC2",
   "integration": {
     "required": true,

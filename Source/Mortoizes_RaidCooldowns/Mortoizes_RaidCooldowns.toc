@@ -4,7 +4,7 @@
 ## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dRaid Cooldowns|r
 ## Notes: Raid assignments, observed effects and DBM timing. Warmane 3.3.5a.
 ## Author: Mortoize
-## Version: 0.1.14-RC1
+## Version: 0.1.15-RC1
 ## Dependencies: ElvUI, DBM-Core
 ## X-Part-Of: ElvUI
 ## OptionalDeps: ElvUI_InspectData, Mortoizes_RaidFails, PallyPower, ElvUI_GRM
@@ -17,6 +17,7 @@ MortoizeGuide.lua
 Libs\LibMortoizeWrathAPI-1.0\LibMortoizeWrathAPI-1.0.xml
 Core.lua
 WrathAPI.lua
+WrathData.lua
 Abilities.lua
 Planner.lua
 Tracking.lua
