@@ -23,3 +23,4 @@ Component notice files:
 - [Source/Mortoizes_RaidCooldowns_Visual/CREDITS.txt](https://github.com/mortoize/RaidCooldowns-WOTLK/blob/main/Source/Mortoizes_RaidCooldowns_Visual/CREDITS.txt)
 - [Source/Mortoizes_RaidCooldowns_Visual/LICENSE.txt](https://github.com/mortoize/RaidCooldowns-WOTLK/blob/main/Source/Mortoizes_RaidCooldowns_Visual/LICENSE.txt)
 - [Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWhisper-1.0/LICENSE.txt](https://github.com/mortoize/RaidCooldowns-WOTLK/blob/main/Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWhisper-1.0/LICENSE.txt)
+- `Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LICENSE`: original Mortoize MIT helper. Its `THIRD_PARTY.json` preserves the embedded public-domain LibStub2 provenance. Exact source commit and per-file hashes are recorded in `Development/wrath-api-vendor-lock.json`.

@@ -1,5 +1,12 @@
 # ElvUI7 candidate compatibility
 
+MRC0.1.14-RC1 embeds LibMortoizeWrathAPI-1.0 API1/minor1. An available native
+combat-log getter is accepted only when its complete packet matches the supplied
+actual callback. Missing, partial, throwing or stale native data retains the
+original callback. Native-only events are not synthesized. The helper adds no
+shared event frame, aura cache or scheduler; MRC task/storage/comm owners remain
+unchanged. Native workload/FPS acceptance is separate from offline regressions.
+
 This feature candidate belongs to cohort **2026.12.16-Mortoize-ElvUI7-RC1**.
 It targets original WotLK 3.3.5a (12340 / Interface 30300), Lua 5.1 and LuaJIT.
 

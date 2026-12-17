@@ -1,3 +1,9 @@
+## 0.1.14-RC1 - 2026-12-17
+
+- Embed the pinned LibMortoizeWrathAPI-1.0 API1/minor1 helper and route actual combat-log callbacks through its guarded native/legacy adapter.
+- Preserve complete callback arity, payloads, duplicate events, context ordering, task evidence, capability messages and legacy fallback; native-only ingress remains unqualified.
+- Add portable Lua5.1/LuaJIT full-TOC and actual-installer consumer tests. Native raid/FPS acceptance remains separate.
+
 ## 0.1.13-RC1 - 2026-12-17
 
 - Adapt EC navigation and topic pages to ElvUI 7; retain setting owners and operational controls.

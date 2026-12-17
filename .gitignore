@@ -746,3 +746,14 @@
 !/Development/luajit_reference/PaladinPlan.lua
 
 !/Development/test_ec_navigation.py
+!/Development/test_wrath_helper.py
+!/Development/wrath_helper_fixture.py
+!/Source/Mortoizes_RaidCooldowns/WrathAPI.lua
+!/Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/
+!/Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibStub/
+!/Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibMortoizeWrathAPI-1.0.lua
+!/Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibMortoizeWrathAPI-1.0.xml
+!/Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LICENSE
+!/Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/THIRD_PARTY.json
+!/Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibStub/LibStub.lua
+!/Development/wrath-api-vendor-lock.json

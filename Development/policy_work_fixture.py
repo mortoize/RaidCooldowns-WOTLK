@@ -1,5 +1,6 @@
 """Full original-WotLK TOC with controlled host and optional exact ZIP/source."""
-import os,zipfile
+import importlib,os,posixpath,zipfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from lupa.lua51 import LuaRuntime,LuaError
 HERE=Path(__file__).resolve().parent
@@ -7,11 +8,14 @@ FIELDS=('raidBindings','raidExclusions','raidOrders','raidDisabled','raidTargets
 
 
 class VM:
-    def __init__(self,follower=False,archive=None,override=None):
+    def __init__(self,follower=False,archive=None,override=None,engine='lua51',prelude=None):
         self.archive=archive or os.environ.get('MRC_TEST_ARCHIVE')
         self.override=Path(override or os.environ['MRC_POLICY_TEST_SOURCE']) if override or os.environ.get('MRC_POLICY_TEST_SOURCE') else None
-        self.v=LuaRuntime(unpack_returned_tuples=True)
+        backend=importlib.import_module('lupa.'+engine)
+        self.v=backend.LuaRuntime(unpack_returned_tuples=True)
+        self.lua_error=backend.LuaError
         self.v.execute((HERE/'mock335.lua').read_text('utf-8-sig'))
+        if prelude:self.v.execute(prelude)
         self.v.globals().ReadAddonSource=self.optional_source
         self.v.execute('''
           function LoadAddOn(addon)
@@ -24,8 +28,9 @@ class VM:
         ''')
         toc=self.source('Mortoizes_RaidCooldowns/Mortoizes_RaidCooldowns.toc')
         for name in toc.splitlines():
-            if name.endswith('.lua'):
-                self.v.execute(self.source('Mortoizes_RaidCooldowns/'+name.replace('\\','/')))
+            name=name.strip()
+            if name and not name.startswith('#'):
+                self.load('Mortoizes_RaidCooldowns/'+name.replace('\\','/'))
         self.run('''
           M=MortoizesRaidCooldowns;M.frame.scripts.OnEvent(M.frame,'ADDON_LOADED','Mortoizes_RaidCooldowns')
           for _,g in ipairs({'A','B'})do for f,a in pairs(M.abilities)do if a.class=='PALADIN'then M:SetCapability(g,f,true,100,a.cd,100,'reported')end end end
@@ -54,9 +59,18 @@ class VM:
         try:return self.source(name)
         except (FileNotFoundError,KeyError):return None
 
+    def load(self,name):
+        if name.endswith('.lua'):
+            self.v.execute(self.source(name))
+        elif name.endswith('.xml'):
+            for entry in ET.fromstring(self.source(name)).iter():
+                if entry.tag.rsplit('}',1)[-1]in ('Script','Include')and entry.get('file'):
+                    self.load(posixpath.normpath(posixpath.dirname(name)+'/'+entry.get('file').replace('\\','/')))
+        else:raise ValueError('Unsupported TOC entry '+name)
+
     def run(self,body):
         try:return self.v.execute(body)
-        except LuaError as e:
+        except self.lua_error as e:
             if 'assertion failed!' in str(e):raise AssertionError(str(e))from e
             raise
 

@@ -2,6 +2,7 @@
 -- Existing warning tests explicitly exercise the own-only preference. New default/migration tests clear it.
 MortoizesRaidCooldownsDB={callView="self"}
 now=100;epoch=1794474000;leaderIndex=1;raidCount=3;wire={};alerts=0
+strmatch=string.match
 UIParent={};SlashCmdList={};UISpecialFrames={};BOOKTYPE_SPELL="spell"
 function GetTime() return now end
 function time() return epoch end

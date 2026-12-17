@@ -1,3 +1,19 @@
+## Wrath helper callback integration
+
+`python -X utf8 -B Development/test_wrath_helper.py` loads the actual TOC and
+transitive embedded XML on Lua5.1 and LuaJIT. `MRC_TEST_ARCHIVE` selects exact
+installer bytes. Vendor-lock SHA checks and a cold bootstrap/native-call
+positive control prevent a skipped XML library from producing a false pass.
+The host provides original-client APIs and sends no game/network messages.
+
+The consumer suite checks missing/partial/faulty APIs, full tuple arity and
+trailing nils, native equality/staleness, no native-only ingress, reentrant
+callbacks, visible consumer errors, duplicate embedding and compatible minor
+replacement. Actual Runtime/Observe/task/mana/lockout/damage/potion and paced
+capability Queue/Flush/Receive paths retain their existing context, wire and
+bounded evidence. Bursts use200/2000/10000 callbacks and0/32 tasks. These host
+checks do not qualify native client C cost, callback context or FPS.
+
 ## Bounded policy rejection lifecycle (PerformanceS10)
 
 `python -X utf8 -B Development/test_policy_rejection_work.py` uses the full original-client TOC fixture. Source/ZIP/old-peer selectors are shared with the atomic policy suite. RAM input generation distinguishes policy/capability/catalog/session/roster/view changes from Q/stale requests. Rejected record/byte generations park until input/scope changes or necessary time recovery: capability freshness expiry, conservative1s AM/shout/dungeon-countdown recheck, and30s fallback for unnotified inputs. Guards, incomplete modules, changed-during-build context and native errors do not permanently park. Valid-state cadence stays unchanged. Actual saved-policy overflow -> quiet -> native exclusions removal -> paced Queue/Flush/Receive/peer ACK is required, alongside editor rollback, native loader/view callbacks, clock reversal and override recovery. No native CPU/FPS claim; transfer completion/admission/cadence/fairness are later steps.

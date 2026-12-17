@@ -422,7 +422,7 @@ f:SetScript("OnEvent",function(_,event,...)
             M.potionUsedInCombat=nil;M.potionCombatWarned=nil; M:QueuePaladinRefresh();M:UpdatePersonalActions();M.buffPlanDirty=true;if M.UpdateBuffWatch then M:UpdateBuffWatch() end
         elseif event=="PLAYER_DEAD" or event=="PLAYER_ALIVE" or event=="PLAYER_UNGHOST" or event=="UNIT_FLAGS" then
             M:ReconcileLocalWipe(GetTime());M:CheckGroupCombat(GetTime())
-        elseif event=="COMBAT_LOG_EVENT_UNFILTERED" then M:HandleCombat(...)
+        elseif event=="COMBAT_LOG_EVENT_UNFILTERED" then M:HandleCombatLogEvent(...)
         elseif event=="CHAT_MSG_ADDON" then
             local prefix,msg,channel,sender=...
             if prefix==M.configPrefix then M:ReceiveConfigMessage(msg,sender,channel,GetTime())

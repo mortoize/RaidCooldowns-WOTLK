@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidCooldowns",
   "repository": "mortoize/RaidCooldowns-WOTLK",
-  "version": "0.1.13-RC1",
-  "previous_version": "0.1.12-RC1",
+  "version": "0.1.14-RC1",
+  "previous_version": "0.1.13-RC1",
   "roots": [
     "Mortoizes_RaidCooldowns",
     "Mortoizes_RaidCooldowns_AQ20",
@@ -626,7 +626,13 @@
     "Mortoizes_RaidCooldowns_ZulAman/Mortoizes_RaidCooldowns_ZulAman.toc": "Source/Mortoizes_RaidCooldowns_ZulAman/Mortoizes_RaidCooldowns_ZulAman.toc",
     "Mortoizes_RaidCooldowns/DKPLootBridge.lua": "Source/Mortoizes_RaidCooldowns/DKPLootBridge.lua",
     "Mortoizes_RaidCooldowns/PremadeNativeRoles.lua": "Source/Mortoizes_RaidCooldowns/PremadeNativeRoles.lua",
-    "Mortoizes_RaidCooldowns/COMPATIBILITY.md": "COMPATIBILITY.md"
+    "Mortoizes_RaidCooldowns/COMPATIBILITY.md": "COMPATIBILITY.md",
+    "Mortoizes_RaidCooldowns/WrathAPI.lua": "Source/Mortoizes_RaidCooldowns/WrathAPI.lua",
+    "Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibMortoizeWrathAPI-1.0.lua": "Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibMortoizeWrathAPI-1.0.lua",
+    "Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibMortoizeWrathAPI-1.0.xml": "Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibMortoizeWrathAPI-1.0.xml",
+    "Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LICENSE": "Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LICENSE",
+    "Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/THIRD_PARTY.json": "Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/THIRD_PARTY.json",
+    "Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibStub/LibStub.lua": "Source/Mortoizes_RaidCooldowns/Libs/LibMortoizeWrathAPI-1.0/LibStub/LibStub.lua"
   },
   "tests": [
     [
@@ -767,6 +773,9 @@
       "Development",
       "-p",
       "test_ec_navigation.py"
+    ],
+    [
+      "Development/test_wrath_helper.py"
     ]
   ],
   "ci_dependencies": [
