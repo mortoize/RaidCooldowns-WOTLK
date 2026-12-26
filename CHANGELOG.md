@@ -1,5 +1,11 @@
 ## 0.1.14-RC1 - 2026-12-17
 
+## 0.1.16-RC1 — 2026-12-26
+
+- Repair audited Hungarian authoring text; preserve original English game names, technical tokens and user/native data.
+- Verify actual locale routes in Lua 5.1 and LuaJIT; reject stale reviewed translations and invalid extraction bindings where a catalog is used.
+- Native rendering and live raid/server acceptance remain separate.
+
 - Embed the pinned LibMortoizeWrathAPI-1.0 API1/minor1 helper and route actual combat-log callbacks through its guarded native/legacy adapter.
 - Preserve complete callback arity, payloads, duplicate events, context ordering, task evidence, capability messages and legacy fallback; native-only ingress remains unqualified.
 - Add portable Lua5.1/LuaJIT full-TOC and actual-installer consumer tests. Native raid/FPS acceptance remains separate.

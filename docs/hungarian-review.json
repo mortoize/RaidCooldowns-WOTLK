@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "policy": "wotlk-hungarian-localization/2026-12-26",
+  "reviewed_messages": {
+    "ELIXIR_1_2_9E3E30CD": {
+      "enUS": " | Elixir 1/2",
+      "huHU": " | Elixir 1/2",
+      "audit_id": "HU-017",
+      "category": "unrelated_content"
+    },
+    "MISSING_2B424DBF": {
+      "enUS": " | Missing: ",
+      "huHU": " | Hiányzik: ",
+      "audit_id": "HU-018",
+      "category": "unrelated_content"
+    },
+    "PENDING_D67197C9": {
+      "enUS": " | Pending",
+      "huHU": " | Függőben",
+      "audit_id": "HU-019",
+      "category": "unrelated_content"
+    },
+    "UNKNOWN_34C6DD2E": {
+      "enUS": " | Unknown: ",
+      "huHU": " | Ismeretlen: ",
+      "audit_id": "HU-020",
+      "category": "unrelated_content"
+    },
+    "COOLDOWNS_ABILITIES_49E21FC2": {
+      "enUS": "Cooldowns & abilities (",
+      "huHU": "Cooldownok és képességek (",
+      "audit_id": "HU-145",
+      "category": "protected_name_or_term"
+    },
+    "ASSIST_AC9E2CAC": {
+      "enUS": "Assist",
+      "huHU": "Assist",
+      "audit_id": "HU-146",
+      "category": "protected_name_or_term"
+    },
+    "BOSS_PANEL_E8D60DDC": {
+      "enUS": "Boss Panel",
+      "huHU": "Bosspanel",
+      "audit_id": "HU-247",
+      "category": "meaning_or_operation"
+    },
+    "PULL_B66D0441": {
+      "enUS": "Pull",
+      "huHU": "Pull",
+      "audit_id": "HU-248",
+      "category": "meaning_or_operation"
+    },
+    "PULL_8394A63F": {
+      "enUS": "Pull: ",
+      "huHU": "Pull: ",
+      "audit_id": "HU-249",
+      "category": "meaning_or_operation"
+    },
+    "UTILITY_9450D833": {
+      "enUS": "Utility",
+      "huHU": "Utility",
+      "audit_id": "HU-250",
+      "category": "meaning_or_operation"
+    },
+    "CAM_RAS_DE_REFLEXI_N_450C7078": {
+      "enUS": "Halls of Reflection",
+      "huHU": "Halls of Reflection",
+      "audit_id": "HU-278",
+      "category": "source_pair_corruption"
+    },
+    "DIE_HALLEN_DER_BLITZE_D05966BC": {
+      "enUS": "Halls of Lightning",
+      "huHU": "Halls of Lightning",
+      "audit_id": "HU-279",
+      "category": "source_pair_corruption"
+    },
+    "DIE_HALLEN_DES_STEINS_6FB30638": {
+      "enUS": "Halls of Stone",
+      "huHU": "Halls of Stone",
+      "audit_id": "HU-280",
+      "category": "source_pair_corruption"
+    },
+    "MOLTEN_CORE_3F9C34F5": {
+      "enUS": "Molten Core",
+      "huHU": "Molten Core",
+      "audit_id": "HU-281",
+      "category": "source_pair_corruption"
+    },
+    "GROUP_1CA0F75F": {
+      "enUS": "Group ",
+      "huHU": "Csoport ",
+      "audit_id": "HU-289",
+      "category": "untranslated_operation"
+    },
+    "IN_COMBAT_E9E9A0D2": {
+      "enUS": "In Combat: ",
+      "huHU": "Harcban: ",
+      "audit_id": "HU-290",
+      "category": "untranslated_operation"
+    },
+    "BUFFS_DRAG_3467D61E": {
+      "enUS": "Buffs - drag",
+      "huHU": "Buffok — húzással mozgatható",
+      "audit_id": "HU-291",
+      "category": "untranslated_operation"
+    }
+  },
+  "excluded_source_literals": {
+    "Camáras de Reflexión": "native_alias",
+    "Cámaras de Reflexión": "native_alias",
+    "Die Hallen der Blitze": "native_alias",
+    "Cámaras de Relámpagos": "native_alias",
+    "Die Hallen des Steins": "native_alias",
+    "Cámaras de Piedra": "native_alias",
+    "Núcleo de Magma": "native_alias"
+  },
+  "native_aliases": [
+    "Camáras de Reflexión",
+    "Cámaras de Piedra",
+    "Cámaras de Reflexión",
+    "Cámaras de Relámpagos",
+    "Die Hallen der Blitze",
+    "Die Hallen des Steins",
+    "Núcleo de Magma"
+  ]
+}

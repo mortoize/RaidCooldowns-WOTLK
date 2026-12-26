@@ -764,3 +764,8 @@
 !/Development/wrath_backlog_baseline/ReadyBuffs.txt
 !/Development/wrath_backlog_baseline/PIN.json
 !/Source/Mortoizes_RaidCooldowns/WrathData.lua
+
+# Reviewed Hungarian localization regression inputs.
+!/Development/hungarian_review.py
+!/Development/test_hungarian_review.py
+!/docs/hungarian-review.json

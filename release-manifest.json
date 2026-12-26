@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidCooldowns",
   "repository": "mortoize/RaidCooldowns-WOTLK",
-  "version": "0.1.15-RC1",
-  "previous_version": "0.1.13-RC1",
+  "version": "0.1.16-RC1",
+  "previous_version": "0.1.15-RC1",
   "roots": [
     "Mortoizes_RaidCooldowns",
     "Mortoizes_RaidCooldowns_AQ20",
@@ -780,6 +780,15 @@
     ],
     [
       "Development/test_wrath_backlog.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_hungarian_review.py"
     ]
   ],
   "ci_dependencies": [
@@ -790,7 +799,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Wrath API remaining-work candidates: optional ordered aura snapshots, native-first narrow metadata/social and exact-byte solid colors; modern roster coalescing; guarded existing CLEU. Explicit session aura/chat/color pilots retain legacy defaults where native workload or wire/pixel contracts need qualification. Profiles, authority, saved data and codecs unchanged.",
+  "release_notes": "Hungarian localization repair: reviewed authored labels, original English game names, accurate operations and permissions. Adds regression checks for actual Lua 5.1/LuaJIT locale routes and, where applicable, rejected stale translation/extraction inputs. Native client rendering and live raid/server acceptance remain separate.",
   "previous_local_candidate": "0.1.7-RC2",
   "integration": {
     "required": true,
