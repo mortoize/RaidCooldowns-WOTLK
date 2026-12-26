@@ -90,3 +90,7 @@ Reject losing zero-blessing DP candidates before allocation; preserve original c
 ## Hungarian localization review — 2026-12-26
 
 Run `python -X utf8 -B -m unittest discover -s Development -p test_hungarian_review.py`. Both Lua 5.1 and LuaJIT backends are mandatory. The tests execute actual locale selection and presentation functions; native rendering/raid acceptance remains separate. Set `HU_LOCALIZATION_ARCHIVE` to the actual installer ZIP to verify its locale code against the reviewed source oracle. The compiler validates `docs/hungarian-review.json` before generating output; stale cache values and excluded data/native-alias bindings fail closed. Update reviewed values only after source, meaning and call-site review, never by copying a failing catalog into the oracle.
+
+## Support and Talent recovery — 2026-12-26
+
+Run `python -X utf8 -B Development/test_support_recovery.py`. Both Lua 5.1 and LuaJIT are mandatory; the test loads the actual TOC. `MRC_TEST_ARCHIVE` selects exact installer bytes. Real Rebirth creation and Observe/UpdateSupport transitions cover living/dead/unobservable/reused units, assigned/foreign resurrection evidence, manual rules and valid/malformed threshold observations. Native UI/font/caret/combat/server acceptance is separate from these isolated host checks.

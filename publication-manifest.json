@@ -68,6 +68,7 @@
     "Development/test_simulation.lua",
     "Development/test_startup.lua",
     "Development/test_support.lua",
+    "Development/test_support_recovery.py",
     "Development/test_tank_defense.lua",
     "Development/test_task_panel_work.py",
     "Development/test_terminology_layout.py",

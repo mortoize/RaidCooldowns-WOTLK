@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidCooldowns",
   "repository": "mortoize/RaidCooldowns-WOTLK",
-  "version": "0.1.16-RC1",
-  "previous_version": "0.1.15-RC1",
+  "version": "0.1.17-RC1",
+  "previous_version": "0.1.16-RC1",
   "roots": [
     "Mortoizes_RaidCooldowns",
     "Mortoizes_RaidCooldowns_AQ20",
@@ -789,6 +789,9 @@
       "Development",
       "-p",
       "test_hungarian_review.py"
+    ],
+    [
+      "Development/test_support_recovery.py"
     ]
   ],
   "ci_dependencies": [
@@ -799,7 +802,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Hungarian localization repair: reviewed authored labels, original English game names, accurate operations and permissions. Adds regression checks for actual Lua 5.1/LuaJIT locale routes and, where applicable, rejected stale translation/extraction inputs. Native client rendering and live raid/server acceptance remain separate.",
+  "release_notes": "Dispatch support recovery by task kind. A living Rebirth target cancels an uncast request without claiming a resurrection; reject unknown thresholds and stale unit identity. Native client/raid/server acceptance remains separate.",
   "previous_local_candidate": "0.1.7-RC2",
   "integration": {
     "required": true,

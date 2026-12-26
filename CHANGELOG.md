@@ -1,5 +1,10 @@
 ## 0.1.14-RC1 - 2026-12-17
 
+## 0.1.17-RC1 — 2026-12-26
+
+- Dispatch support recovery by task kind. A living Rebirth target cancels an uncast request without claiming a resurrection; reject unknown thresholds and stale unit identity.
+- Actual source/installer transition tests run on Lua 5.1 and LuaJIT. Native gameplay acceptance remains separate.
+
 ## 0.1.16-RC1 — 2026-12-26
 
 - Repair audited Hungarian authoring text; preserve original English game names, technical tokens and user/native data.

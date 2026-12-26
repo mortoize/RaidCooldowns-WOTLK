@@ -769,3 +769,5 @@
 !/Development/hungarian_review.py
 !/Development/test_hungarian_review.py
 !/docs/hungarian-review.json
+
+!/Development/test_support_recovery.py

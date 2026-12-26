@@ -112,6 +112,9 @@ function M:IsSupportHealer(r)
     return r.class=="PALADIN" and spec=="HOLY" or r.class=="PRIEST" and (spec=="DISC" or spec=="HOLY") or (r.class=="SHAMAN" or r.class=="DRUID") and spec=="RESTO" or false
 end
 function M:SupportCondition(rule,guid,r,tank,caster)
+    -- Only these rules have state-based maintenance. Rebirth and manual
+    -- defensive requests have no health threshold.
+    if rule.support~="mana" and rule.support~="health" and rule.support~="shield" then return false end
     if not r.online or r.dead or not r.unit or UnitIsVisible and not UnitIsVisible(r.unit) then return false end
     if rule.support=="mana" and self:ManaPhase()~="normal" then return false end
     local chosen=rule.support~="mana" and self:RuleSetting("raidTargets","RaidSupport",rule.id,self.active.mode)
@@ -134,8 +137,9 @@ function M:SupportCondition(rule,guid,r,tank,caster)
         if not UnitHealth or not UnitHealthMax then return false end
         value,maximum=UnitHealth(r.unit),UnitHealthMax(r.unit)
     end
-    if not value or not maximum or maximum<=0 or value<=0 and rule.support=="health" then return false end
+    if not self:Finite(value) or not self:Finite(maximum) or maximum<=0 or value<0 or value==0 and rule.support=="health" then return false end
     local percent=value/maximum*100;local threshold=self:SupportThreshold(rule)
+    if not self:Finite(percent) or not self:Finite(threshold) or threshold<0 or threshold>100 then return false end
     return percent<=threshold,nil,percent>=math.min(95,threshold+10),percent
 end
 function M:SupportCasterAllowed(c,target,owner,rule)
@@ -195,6 +199,19 @@ function M:CreateSupportTask(rule,target,owner,now)
     requests[t.primary..":"..t.family]=now
     self:PlanChanged();self:SendAutoCall(t,now);return t
 end
+function M:SupportTaskRecovered(rule,guid,r,tank,caster)
+    if rule.combatRes then
+        -- A living target no longer needs an uncast Rebirth. This is a
+        -- cancellation, never evidence that our assigned druid cast it.
+        -- Revalidate the live unit: an old roster token must not cancel a
+        -- request for another character or an unobservable target.
+        return r.online and not r.dead and r.unit and UnitGUID and UnitGUID(r.unit)==guid
+            and UnitIsDeadOrGhost and not UnitIsDeadOrGhost(r.unit)
+            and (not UnitIsVisible or UnitIsVisible(r.unit)) or false
+    end
+    local _,_,recovered=self:SupportCondition(rule,guid,r,tank,caster)
+    return recovered or false
+end
 function M:UpdateSupport(now)
     if not self.active or not self.autoState or not self:IsCoordinator() or self.raidSetup or now<(self.nextSupport or 0) then return end
     self.nextSupport=now+1;self.autoState.support=self.autoState.support or {}
@@ -203,7 +220,7 @@ function M:UpdateSupport(now)
         local target=self:Resolve(t.target);local r=target and self.roster[target]
         local rule=self.supportBoss.rules[tonumber(t.supportRuleId)]
         if r and rule then
-            local _,_,recovered=self:SupportCondition(rule,target,r,tank,t.primary)
+            local recovered=self:SupportTaskRecovered(rule,target,r,tank,t.primary)
             if recovered then self:FinishTask(t,"CANCELLED","SUPPORT_CONDITION_RECOVERED",now);self:PlanChanged() end
         end
     end end

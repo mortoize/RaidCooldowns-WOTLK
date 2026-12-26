@@ -114,7 +114,7 @@
       },
       "responsibility": "Egyetlen saját GS/GLS számoló és item/karakter értékelő.",
       "module_responsibilities": "LegacyScore: GS; CharacterScore: GLS/signature; ObservedProfile és inspect watcher: közös megfigyelés; Talent/Plans/Upgrade/Tooltip: olvasó UI és tervek.",
-      "storage_semantics": "GS/GLS közös eredménye az InspectData SetMetric API-jába kerül; talenttár/nyelv account, tervek és összehasonlítás karakterhelyi. ElvUI profilbeállítások az ElvUI saját DB-jében is lehetnek.",
+      "storage_semantics": "GS/GLS közös eredménye az InspectData SetMetric API-jába kerül; talenttár/nyelv account, tervek és összehasonlítás karakterhelyi. ElvUI profilbeállítások az ElvUI saját DB-jében is lehetnek. Talent schema1: only a recognized legacy UI table is recovered; recovery.original preserves the complete previous value. Valid unique personal rows retain their IDs; cached references are not promoted. Allocation diagnostics are bounded RAM-only data, without character GUID or personal template name.",
       "absence_and_takeover": "Hiányában GRM és GuildDKP hard dependency miatt nem töltődik be. Más opcionális fogyasztó nem számol saját helyettesítő GLS-t. Merfin/Talented nélkül csak a hozzájuk kötött katalógus/import képesség hiányzik.",
       "partial_display_cache": "Private scalar result cache may reuse incomplete enhancement/profession labels for <2s, keyed by native computation input/model/profile; never SetMetric for displayOnly. Readiness/profession changes or retry expiry recompute; revocation blocks reads before cache."
     },
@@ -907,7 +907,7 @@
         }
       },
       "responsibility": "Raid/Party cooldown-feladatok, koordinátor, Premade, Ready Check válaszablak, native pull/break és Visual Plan.",
-      "module_responsibilities": "Runtime/AssignmentSync/Comm: aktív feladat és revision/epoch; encounter adatmodulok: boss-szabályok; ReadyBuffs/RaidTools: Ready Check és DBM timer; FailsBridge: bizonyíték-export; PaladinProtocol: natív vagy privát PLPWR adapter; Visual: régi visual-adatok gazdája.",
+      "module_responsibilities": "Runtime/AssignmentSync/Comm: aktív feladat és revision/epoch; encounter adatmodulok: boss-szabályok; ReadyBuffs/RaidTools: Ready Check és DBM timer; FailsBridge: bizonyíték-export; PaladinProtocol: natív vagy privát PLPWR adapter; Visual: régi visual-adatok gazdája. Support/CombatRes: task-kind-specific recovery; a fresh living unit cancels an uncast Rebirth without claiming a resurrection. Native assigned SPELL_RESURRECT evidence remains the success owner.",
       "storage_semantics": "MortoizesRaidCooldownsAccountDB account Premade; MortoizesRaidCooldownsDB karakterbeállítás/policy/history; Visual modul saját TOC-SV táblái. Aktív koordináció és visszajelzések RAM-ban is élnek.",
       "absence_and_takeover": "ElvUI vagy DBM-Core hiányában hard dependency miatt nem töltődik be. RaidFails hiányában saját encounter/feladat marad, nincs incidensexport. PallyPower hiányában meglévő privát PLPWR adapter; visszatérő natív PallyPower elsőbbséget kap, globálját nem gyártjuk. GRM nélkül nincs kitalált main-kapcsolat.",
       "internal_task_panel_work_contract": {
@@ -937,7 +937,398 @@
         "fallback": "Original full legacy read on absent/partial/fault; explicit native aura pilot if full-workload unqualified",
         "identity": "Pre/post GUID plus existing pull/session/epoch ownership retained",
         "source_implementation_pending": false
-      }
+      },
+      "accepted_wrath_release": {
+        "product": "Mortoizes_RaidCooldowns",
+        "repository": "mortoize/RaidCooldowns-WOTLK",
+        "worktree": "D:\\WotLK\\Addons\\Development\\Mortoizes_RaidCooldowns",
+        "version": "0.1.15-RC1",
+        "commit": "2de055fd5ff716414fc0077fc9bbc5dc804c6906",
+        "package": "D:\\WotLK\\Addons\\Mortoizes_RaidCooldowns\\Package\\0.1.15-RC1\\GitHub\\RaidCooldowns-WOTLK-0.1.15-RC1.zip",
+        "sha256": "d1af9e1e5ead8b2db6a83f2b8500d2e2ad23a2973656f736c048ac5369a73d38",
+        "payload_files": 582,
+        "roots": [
+          "Mortoizes_RaidCooldowns",
+          "Mortoizes_RaidCooldowns_AQ20",
+          "Mortoizes_RaidCooldowns_AQ40",
+          "Mortoizes_RaidCooldowns_AhnKahet",
+          "Mortoizes_RaidCooldowns_AzjolNerub",
+          "Mortoizes_RaidCooldowns_BWL",
+          "Mortoizes_RaidCooldowns_BlackTemple",
+          "Mortoizes_RaidCooldowns_Documentation",
+          "Mortoizes_RaidCooldowns_DrakTharon",
+          "Mortoizes_RaidCooldowns_EOE",
+          "Mortoizes_RaidCooldowns_ForgeofSouls",
+          "Mortoizes_RaidCooldowns_Gruul",
+          "Mortoizes_RaidCooldowns_Gundrak",
+          "Mortoizes_RaidCooldowns_HallsOfLightning",
+          "Mortoizes_RaidCooldowns_HallsOfReflection",
+          "Mortoizes_RaidCooldowns_HallsOfStone",
+          "Mortoizes_RaidCooldowns_Hyjal",
+          "Mortoizes_RaidCooldowns_ICC",
+          "Mortoizes_RaidCooldowns_Karazhan",
+          "Mortoizes_RaidCooldowns_MC",
+          "Mortoizes_RaidCooldowns_Magtheridon",
+          "Mortoizes_RaidCooldowns_NAXX",
+          "Mortoizes_RaidCooldowns_ONY",
+          "Mortoizes_RaidCooldowns_OS",
+          "Mortoizes_RaidCooldowns_OldStratholme",
+          "Mortoizes_RaidCooldowns_PitofSaron",
+          "Mortoizes_RaidCooldowns_RS",
+          "Mortoizes_RaidCooldowns_Serpentshrine",
+          "Mortoizes_RaidCooldowns_Sunwell",
+          "Mortoizes_RaidCooldowns_TOC",
+          "Mortoizes_RaidCooldowns_TheEye",
+          "Mortoizes_RaidCooldowns_TheNexus",
+          "Mortoizes_RaidCooldowns_TheOculus",
+          "Mortoizes_RaidCooldowns_TrialoftheChampion",
+          "Mortoizes_RaidCooldowns_ULDUAR",
+          "Mortoizes_RaidCooldowns_UtgardeKeep",
+          "Mortoizes_RaidCooldowns_UtgardePinnacle",
+          "Mortoizes_RaidCooldowns_VOA",
+          "Mortoizes_RaidCooldowns_VioletHold",
+          "Mortoizes_RaidCooldowns_Visual",
+          "Mortoizes_RaidCooldowns_ZG",
+          "Mortoizes_RaidCooldowns_ZulAman"
+        ],
+        "result": "PASS",
+        "source_and_actual_CI_package_verified": true,
+        "source_manifest_CRC_all_Git_bytes_equal": true,
+        "source_dirty": false,
+        "maintained_actual_ZIP_reruns": [
+          {
+            "command": [
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "Development",
+              "-p",
+              "test_release_integration_gate.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 24
+          },
+          {
+            "command": [
+              "Development/localization.py",
+              "--check"
+            ],
+            "result": "PASS",
+            "unittest_methods": 0
+          },
+          {
+            "command": [
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "Development",
+              "-p",
+              "test_publication.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 19
+          },
+          {
+            "command": [
+              "Development/test_assignment_sync.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 0
+          },
+          {
+            "command": [
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "Development",
+              "-p",
+              "test_localization.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 25
+          },
+          {
+            "command": [
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "Development",
+              "-p",
+              "test_display_labels.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 2
+          },
+          {
+            "command": [
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "Development",
+              "-p",
+              "test_lazy_documentation.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 3
+          },
+          {
+            "command": [
+              "Development/test_native_guild_query.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 4
+          },
+          {
+            "command": [
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "Development",
+              "-p",
+              "test_terminology_layout.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 7
+          },
+          {
+            "command": [
+              "Development/test_documentation_controls.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 3
+          },
+          {
+            "command": [
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "Development",
+              "-p",
+              "test_design_identity.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 2
+          },
+          {
+            "command": [
+              "Development/test_whisper_help.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 2
+          },
+          {
+            "command": [
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "Development",
+              "-p",
+              "test_raid_loot_roles.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 6
+          },
+          {
+            "command": [
+              "Development/test_premade_performance.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 0
+          },
+          {
+            "command": [
+              "Development/test_shared_premades.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 0
+          },
+          {
+            "command": [
+              "Development/test_policy_candidate_work.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 13
+          },
+          {
+            "command": [
+              "Development/test_policy_rejection_work.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 25
+          },
+          {
+            "command": [
+              "Development/test_policy_transfer_work.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 20
+          },
+          {
+            "command": [
+              "Development/test_aux_fairness_work.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 19
+          },
+          {
+            "command": [
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "Development",
+              "-p",
+              "test_task_panel_work.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 12
+          },
+          {
+            "command": [
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "Development",
+              "-p",
+              "test_lua_compat.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 9
+          },
+          {
+            "command": [
+              "Development/test_luajit_runtime.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 2
+          },
+          {
+            "command": [
+              "Development/elvui7_gate.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 0
+          },
+          {
+            "command": [
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "Development",
+              "-p",
+              "test_ec_navigation.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 1
+          },
+          {
+            "command": [
+              "Development/test_wrath_helper.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 17
+          },
+          {
+            "command": [
+              "Development/test_wrath_backlog.py"
+            ],
+            "result": "PASS",
+            "unittest_methods": 16
+          }
+        ],
+        "CI_integration_tests": 16,
+        "user_accepted": true,
+        "installed": true,
+        "branch": "main",
+        "CI_runs": [
+          50033564022
+        ],
+        "default_branch_merged": true,
+        "release_created": true,
+        "source_commit": "2de055fd5ff716414fc0077fc9bbc5dc804c6906",
+        "canonical_repo": "D:\\WotLK\\Addons\\Development\\Mortoizes_RaidCooldowns",
+        "canonical_source": "D:\\WotLK\\Addons\\Development\\Mortoizes_RaidCooldowns\\Source",
+        "default_branch": "main",
+        "main_commit": "2de055fd5ff716414fc0077fc9bbc5dc804c6906",
+        "tag": "v0.1.15-RC1",
+        "release": "https://github.com/mortoize/RaidCooldowns-WOTLK/releases/tag/v0.1.15-RC1",
+        "release_url": "https://github.com/mortoize/RaidCooldowns-WOTLK/releases/tag/v0.1.15-RC1",
+        "prerelease": true,
+        "code_accepted": true,
+        "own_main_merged": true,
+        "native_game_or_FPS_acceptance": false,
+        "native_game_acceptance": false,
+        "native_client_accepted": false,
+        "status": "accepted_own_base_merged_RC_published_native_qualification_separate",
+        "proof": "_Knowledge/WrathBacklogCompletion_20261217/Publication/ACCEPTED_REGISTRY_UPDATE.json",
+        "release_verification": "D:\\WotLK\\Addons\\_Knowledge\\WrathBacklogCompletion_20261217\\Publication\\RELEASES_FINAL.json",
+        "served_assets_sha256": {
+          "build-manifest.json": "8bf34feb682971a5b9446f6760c9d83607f2027c10447f782dc086d812e21f80",
+          "integration-results.json": "37ec5eae9febcaf7ec47df78176541005377d008bf610de1b1225760297eca16",
+          "RaidCooldowns-WOTLK-0.1.15-RC1.zip": "d1af9e1e5ead8b2db6a83f2b8500d2e2ad23a2973656f736c048ac5369a73d38",
+          "SHA256SUMS.txt": "0fe93cc82a9a4c094ec3bba23d884ffdcaf6589694d175df7cab0eebab92d446"
+        },
+        "branch_retirement_proof": "D:\\WotLK\\Addons\\_Knowledge\\WrathBacklogCompletion_20261217\\Publication\\BRANCH_RETIREMENT.json",
+        "installed_runtime_matches_published_release": true,
+        "deployment_proof": "_Knowledge/WrathBacklogCompletion_20261217/Deployment/INSTALLATION.json",
+        "new_game_deployment": false,
+        "toc_versions": {
+          "Mortoizes_RaidCooldowns/Mortoizes_RaidCooldowns.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_AQ20/Mortoizes_RaidCooldowns_AQ20.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_AQ40/Mortoizes_RaidCooldowns_AQ40.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_AhnKahet/Mortoizes_RaidCooldowns_AhnKahet.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_AzjolNerub/Mortoizes_RaidCooldowns_AzjolNerub.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_BWL/Mortoizes_RaidCooldowns_BWL.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_BlackTemple/Mortoizes_RaidCooldowns_BlackTemple.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_Documentation/Mortoizes_RaidCooldowns_Documentation.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_DrakTharon/Mortoizes_RaidCooldowns_DrakTharon.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_EOE/Mortoizes_RaidCooldowns_EOE.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_ForgeofSouls/Mortoizes_RaidCooldowns_ForgeofSouls.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_Gruul/Mortoizes_RaidCooldowns_Gruul.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_Gundrak/Mortoizes_RaidCooldowns_Gundrak.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_HallsOfLightning/Mortoizes_RaidCooldowns_HallsOfLightning.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_HallsOfReflection/Mortoizes_RaidCooldowns_HallsOfReflection.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_HallsOfStone/Mortoizes_RaidCooldowns_HallsOfStone.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_Hyjal/Mortoizes_RaidCooldowns_Hyjal.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_ICC/Mortoizes_RaidCooldowns_ICC.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_Karazhan/Mortoizes_RaidCooldowns_Karazhan.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_MC/Mortoizes_RaidCooldowns_MC.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_Magtheridon/Mortoizes_RaidCooldowns_Magtheridon.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_NAXX/Mortoizes_RaidCooldowns_NAXX.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_ONY/Mortoizes_RaidCooldowns_ONY.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_OS/Mortoizes_RaidCooldowns_OS.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_OldStratholme/Mortoizes_RaidCooldowns_OldStratholme.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_PitofSaron/Mortoizes_RaidCooldowns_PitofSaron.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_RS/Mortoizes_RaidCooldowns_RS.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_Serpentshrine/Mortoizes_RaidCooldowns_Serpentshrine.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_Sunwell/Mortoizes_RaidCooldowns_Sunwell.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_TOC/Mortoizes_RaidCooldowns_TOC.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_TheEye/Mortoizes_RaidCooldowns_TheEye.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_TheNexus/Mortoizes_RaidCooldowns_TheNexus.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_TheOculus/Mortoizes_RaidCooldowns_TheOculus.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_TrialoftheChampion/Mortoizes_RaidCooldowns_TrialoftheChampion.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_ULDUAR/Mortoizes_RaidCooldowns_ULDUAR.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_UtgardeKeep/Mortoizes_RaidCooldowns_UtgardeKeep.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_UtgardePinnacle/Mortoizes_RaidCooldowns_UtgardePinnacle.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_VOA/Mortoizes_RaidCooldowns_VOA.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_VioletHold/Mortoizes_RaidCooldowns_VioletHold.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_Visual/Mortoizes_RaidCooldowns_Visual.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_ZG/Mortoizes_RaidCooldowns_ZG.toc": "0.1.15-RC1",
+          "Mortoizes_RaidCooldowns_ZulAman/Mortoizes_RaidCooldowns_ZulAman.toc": "0.1.15-RC1"
+        },
+        "installed_archive_sha256": "d1af9e1e5ead8b2db6a83f2b8500d2e2ad23a2973656f736c048ac5369a73d38"
+      },
+      "canonical_source": "D:\\WotLK\\Addons\\Development\\Mortoizes_RaidCooldowns\\Source"
     },
     "Mortoizes_Auctions": {
       "repository": "mortoize/Auctions-WOTLK",
