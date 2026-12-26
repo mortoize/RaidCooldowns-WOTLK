@@ -1,4 +1,4 @@
-> Development candidate: `0.1.17-RC1` (not yet published). Dispatch support recovery by task kind. A living Rebirth target cancels an uncast request without claiming a resurrection; reject unknown thresholds and stale unit identity.
+> Release candidate: `0.1.17-RC1`. Dispatch support recovery by task kind. A living Rebirth target cancels an uncast request without claiming a resurrection; reject unknown thresholds and stale unit identity.
 
 <div align="center">
 
