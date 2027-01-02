@@ -54,13 +54,12 @@ end
 function M:BuffCanRefresh(entry)
     if self.raidSetup then return true end
     if entry.spell then
-        local spell=GetSpellInfo(entry.spell)
+        local spell,_,_,_,_,power=GetSpellInfo(entry.spell)
         if not spell then return false,"Spell unavailable" end
         if IsUsableSpell then
             local usable,noPower=IsUsableSpell(spell)
             if not usable then
                 if noPower then
-                    local power=select(6,GetSpellInfo(entry.spell))
                     if type(power)~="number" then power=UnitPowerType and UnitPowerType("player") end
                     local en=({[0]="Not enough mana",[1]="Not enough rage",[2]="Not enough focus",[3]="Not enough energy",[5]="Not enough runes",[6]="Not enough runic power"})[power]
                     local hu=({[0]="Nincs elég mana",[1]="Nincs elég rage",[2]="Nincs elég focus",[3]="Nincs elég energy",[5]="Nincs elég rúna",[6]="Nincs elég runic power"})[power]
@@ -325,6 +324,12 @@ local function watchLabel(region,text)
     if type(region.GetText)=="function" and region:GetText()==text then return end
     region:SetText(text)
 end
+-- IsShown reports local visibility even while the parent panel is hidden.
+-- Read it live so reused regions and external changes cannot leave stale counts.
+local function watchCountVisible(region,show)
+    if type(region.IsShown)=="function" and (not not region:IsShown())==show then return end
+    if show then region:Show() else region:Hide() end
+end
 function M:UpdateBuffWatch()
     if not self.db then return end
     local d=self:BuffSettings();local combat=InCombatLockdown();local frame=self.buffFrame
@@ -407,9 +412,10 @@ function M:UpdateBuffWatch()
                 b.icon:SetTexture(icon or (entry.weapon and "Interface\\Icons\\Ability_Poisons" or "Interface\\Icons\\INV_Misc_QuestionMark"));b.loadedIcon=icon;b:Show()
             end
             if not b.loadedIcon and entry.item and GetItemIcon then local icon=GetItemIcon(entry.item);if icon then b.icon:SetTexture(icon);b.loadedIcon=icon end end
+            local seal
             if combat and entry.seal then
-                local id=self:RecommendedSeal(entry.actor,known,self.raidSetup)
-                if id then entry=self:BuffSealEntry(entry.actor,id) end
+                seal=self:RecommendedSeal(entry.actor,known,self.raidSetup)
+                if seal then entry=self:BuffSealEntry(entry.actor,seal) end
             end
             b.displayEntry=entry
             local phase
@@ -434,7 +440,8 @@ function M:UpdateBuffWatch()
             -- Countdown may speak near expiry, final warning/audio only when missing.
             local dueNow=(status.missing or 0)>0 or status.left and status.left<=0
             if entry.potion then need=self:PotionWanted(entry,status,now) end
-            local recommended=not status.inactive and (not entry.seal or self:RecommendedSeal(entry.actor,known,self.raidSetup)==entry.spell)
+            if not combat and entry.seal and not status.inactive then seal=self:RecommendedSeal(entry.actor,known,self.raidSetup) end
+            local recommended=not status.inactive and (not entry.seal or seal==entry.spell)
             if entry.preparation then recommended=not combat and not self.active and not self.observedEncounter and (self.raidSetup or self.soulstonePreparation) and true or false end
             local awaitingFeast=entry.key=="food" and entry.item==43015 and (status.missing or 0)>0 and self.feastPlaced and now-self.feastPlaced<60
             if entry.key=="food" and (status.missing or 0)==0 then self.feastPlaced=nil end
@@ -456,9 +463,9 @@ function M:UpdateBuffWatch()
             local itemCount=entry.consumable and not entry.potion and entry.item and not self.raidSetup
             if itemCount then
                 local count=GetItemCount and GetItemCount(entry.item,false)
-                watchLabel(b.count,count and tostring(count) or "?");b.count:Show()
+                watchLabel(b.count,count and tostring(count) or "?");watchCountVisible(b.count,true)
                 if not status.unknown and (status.missing or 0)>0 then label="!" end
-            else watchLabel(b.count,"");b.count:Hide() end
+            else watchLabel(b.count,"");watchCountVisible(b.count,false) end
             if entry.potion then
                 b.stateText=status.unknown and "Potion availability unknown" or status.effectLeft and status.effectLeft>0 and "Potion buff active" or status.combatLocked and "Potion already used in combat" or status.count==0 and "No potion in bags" or status.cdLeft and status.cdLeft>0 and "Potion cooldown" or "Potion ready"
                 local left=status.effectLeft and status.effectLeft>0 and status.effectLeft or status.cdLeft or 0
@@ -480,7 +487,7 @@ function M:UpdateBuffWatch()
                 b.sealText:SetText(need and "!" or "");b.sealText:SetAlpha(1)
             end
             if detailed then self.LabFinish(meter,"watch_draw",phase) end
-            if d.alerts and self:BuffEntryAlertsAllowed(entry) and need and dueNow and not entry.preparation and not entry.potion and not self.raidSetup and not UnitIsDeadOrGhost("player") and not warned and not self.buffWarnings[entry.key] and now>=(self.nextBuffWarning or 0) then
+            if d.alerts and need and dueNow and not entry.preparation and not entry.potion and not self.raidSetup and not warned and not self.buffWarnings[entry.key] and now>=(self.nextBuffWarning or 0) and self:BuffEntryAlertsAllowed(entry) and not UnitIsDeadOrGhost("player") then
                 local clock=self.reminderCountdowns and self.reminderCountdowns[entry.key]
                 if clock and clock.due>now then clock.due=now end -- Removed early: the real deadline is now.
                 self.buffWarnings[entry.key]={owner=owner,spell=entry.spell,item=entry.item,unit=entry.unit,slot=entry.slot}

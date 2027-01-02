@@ -393,4 +393,49 @@ local c=m.counts
         b.time.GetText=nil;M:UpdateBuffWatch();assert(writes==10)
         ''',True)
 
+    def test_watch_visibility_seal_and_power(self):
+        self.run_each('''local original=M.BuffCanRefresh
+
+        local calls=0
+        UnitName=function() calls=calls+1;return 'Alpha' end
+        Rows={Aura(11,'Spell11',110),Aura(12,'Spell11',140)}
+        local targets={}
+        for i=1,25 do targets[i]={name='Alpha',unit='raid'..i,online=true} end
+        local noop=function()end
+        local function button()
+            return {icon={SetDesaturated=noop,SetAlpha=noop},time={SetText=noop},
+                count={SetText=noop,Hide=noop}}
+        end
+        M.buffFrame={buttons={button(),button()}}
+        M.buffEntries={}
+        for i=1,2 do M.buffEntries[i]={key='test'..i,ownerGUID='A',auras={11},targets=targets} end
+        M.db={enabled=true}
+        M.BuffSettings=function()return {locked=true,lead=5}end
+        M.BuffScope=function()return true end
+        M.BuffCanRefresh=function()return true end
+        M.RefreshBuffCountdown=nil;M.StopBuffCountdowns=nil
+        InCombatLockdown=function()return true end
+        CooldownFrame_SetTimer=nil
+
+
+        local changes,choices,reads=0,0,0
+        local c=M.buffFrame.buttons[1].count
+        c.IsShown=function(self)return self.visible end
+        c.Show=function(self) changes=changes+1;self.visible=1 end
+        c.Hide=function(self) changes=changes+1;self.visible=nil end
+        local e=M.buffEntries[1]
+        e.item=1;e.consumable=true
+        M:UpdateBuffWatch();M:UpdateBuffWatch();assert(changes==1 and c.visible)
+        c.visible=nil;M:UpdateBuffWatch();assert(changes==2 and c.visible)
+        e.item=nil;e.consumable=nil;e.seal=true;e.actor=targets[1];e.spell=11
+        M.RecommendedSeal=function() choices=choices+1;if choices==1 then return 11 end end
+        M:UpdateBuffWatch();assert(changes==3 and choices==1 and M.buffFrame.buttons[1].recommended)
+        M:UpdateBuffWatch();assert(changes==3 and choices==2 and not M.buffFrame.buttons[1].recommended)
+        GetSpellInfo=function()reads=reads+1;return "Spell11",nil,nil,nil,nil,6 end
+        IsUsableSpell=function()return false,true end
+        M.Text=function(_,en)return en end
+        local ok,reason=original(M,e)
+        assert(not ok and reason=="Not enough runic power" and reads==1)
+        ''',True)
+
 if __name__=='__main__':unittest.main(verbosity=2)

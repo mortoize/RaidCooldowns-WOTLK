@@ -1,3 +1,7 @@
+## 0.1.19-RC5 — 2027-01-02
+
+- Buff Watch resolves each combat Seal choice once per entry and avoids redundant count visibility updates. Alert deadlines and secure actions are unchanged.
+
 ## 0.1.19-RC4 — 2027-01-02
 
 - Buff Watch writes the final timer and count once, skipping labels whose current text already matches. Coverage, alerts and secure clicks remain unchanged.
