@@ -1,4 +1,4 @@
-> Release candidate 0.1.19-RC3. Buff Watch shares resolved spell names and the player name within one panel refresh. Failed lookups are retried. Unit visibility, aura duration and protected actions keep their existing checks.
+> Release candidate 0.1.19-RC4. Buff Watch writes the final timer and count once, skipping labels whose current text already matches. Coverage, alerts and secure clicks remain unchanged.
 
 <div align="center">
 
@@ -18,7 +18,7 @@ Accepted Lua 5.1/LuaJIT optimization **0.1.12-RC1**. Normal operation accepted b
 
 **Coordinate raid cooldowns, assignments and encounter tools from one ElvUI workspace.**
 
-[Download](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.19-RC3/RaidCooldowns-WOTLK-0.1.19-RC3.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidCooldowns-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.19-RC4/RaidCooldowns-WOTLK-0.1.19-RC4.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidCooldowns-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -49,9 +49,9 @@ Original, unmodified native-client capture from an earlier development candidate
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**RC installer** [RaidCooldowns-WOTLK-0.1.19-RC3.zip](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.19-RC3/RaidCooldowns-WOTLK-0.1.19-RC3.zip)
+**RC installer** [RaidCooldowns-WOTLK-0.1.19-RC4.zip](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.19-RC4/RaidCooldowns-WOTLK-0.1.19-RC4.zip)
 
-[Release notes and SHA256 checksums](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/tag/v0.1.19-RC3)
+[Release notes and SHA256 checksums](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/tag/v0.1.19-RC4)
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.

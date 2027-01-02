@@ -319,6 +319,12 @@ function M:StopBuffDrag()
     if p then d.point=p;d.relativePoint=rp;d.x=x;d.y=y end
     frame.position=nil
 end
+-- Compare against the actual FontString, including after reuse or skin changes.
+-- Do not retain frame state or suppress any timer, alert or secure operation.
+local function watchLabel(region,text)
+    if type(region.GetText)=="function" and region:GetText()==text then return end
+    region:SetText(text)
+end
 function M:UpdateBuffWatch()
     if not self.db then return end
     local d=self:BuffSettings();local combat=InCombatLockdown();local frame=self.buffFrame
@@ -444,20 +450,22 @@ function M:UpdateBuffWatch()
             b.stateText=not recommended and "Alternative - not currently recommended" or status.unknown and "Coverage partly unknown" or (status.missing or 0).." / "..status.total.." missing"
             if not usable then b.stateText=unusableReason end
             if awaitingFeast then b.stateText="Fish Feast placed - eat to gain Well Fed" end
-            b.time:SetText(status.unknown and "?" or status.missing and status.missing>0 and tostring(status.missing) or status.left==math.huge and "" or (status.left or 0)<60 and tostring(math.ceil(status.left or 0)).."s" or string.format(__m("%dm"),math.ceil((status.left or 0)/60)))
+            local label
             -- Missing coverage counts players, never bag items. Keep inventory
             -- separate from the buff duration and do not fabricate sample stock.
             local itemCount=entry.consumable and not entry.potion and entry.item and not self.raidSetup
             if itemCount then
                 local count=GetItemCount and GetItemCount(entry.item,false)
-                b.count:SetText(count and tostring(count) or "?");b.count:Show()
-                if not status.unknown and (status.missing or 0)>0 then b.time:SetText("!") end
-            else b.count:SetText("");b.count:Hide() end
+                watchLabel(b.count,count and tostring(count) or "?");b.count:Show()
+                if not status.unknown and (status.missing or 0)>0 then label="!" end
+            else watchLabel(b.count,"");b.count:Hide() end
             if entry.potion then
                 b.stateText=status.unknown and "Potion availability unknown" or status.effectLeft and status.effectLeft>0 and "Potion buff active" or status.combatLocked and "Potion already used in combat" or status.count==0 and "No potion in bags" or status.cdLeft and status.cdLeft>0 and "Potion cooldown" or "Potion ready"
                 local left=status.effectLeft and status.effectLeft>0 and status.effectLeft or status.cdLeft or 0
-                b.time:SetText(left>0 and math.ceil(left)..__m("s") or tostring(status.count or 0))
+                label=left>0 and math.ceil(left)..__m("s") or tostring(status.count or 0)
             end
+            if not label then label=status.unknown and "?" or status.missing and status.missing>0 and tostring(status.missing) or status.left==math.huge and "" or (status.left or 0)<60 and tostring(math.ceil(status.left or 0)).."s" or string.format(__m("%dm"),math.ceil((status.left or 0)/60)) end
+            watchLabel(b.time,label)
             if CooldownFrame_SetTimer then
                 local left=status.left
                 if entry.potion and (not status.effectLeft or status.effectLeft==0) then left=status.cdLeft or 0 end

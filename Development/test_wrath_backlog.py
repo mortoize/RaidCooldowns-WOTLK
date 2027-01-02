@@ -346,4 +346,51 @@ local c=m.counts
         ''',True)
 
 
+    def test_watch_label_reuse_and_external_changes(self):
+        self.run_each('''
+        local calls=0
+        UnitName=function() calls=calls+1;return 'Alpha' end
+        Rows={Aura(11,'Spell11',110),Aura(12,'Spell11',140)}
+        local targets={}
+        for i=1,25 do targets[i]={name='Alpha',unit='raid'..i,online=true} end
+        local noop=function()end
+        local function button()
+            return {icon={SetDesaturated=noop,SetAlpha=noop},time={SetText=noop},
+                count={SetText=noop,Hide=noop}}
+        end
+        M.buffFrame={buttons={button(),button()}}
+        M.buffEntries={}
+        for i=1,2 do M.buffEntries[i]={key='test'..i,ownerGUID='A',auras={11},targets=targets} end
+        M.db={enabled=true}
+        M.BuffSettings=function()return {locked=true,lead=5}end
+        M.BuffScope=function()return true end
+        M.BuffCanRefresh=function()return true end
+        M.RefreshBuffCountdown=nil;M.StopBuffCountdowns=nil
+        InCombatLockdown=function()return true end
+        CooldownFrame_SetTimer=nil
+
+        local writes=0
+        local function set(f,value) writes=writes+1; f.text=value end
+        local function get(f)return f.text end
+        for _,b in ipairs(M.buffFrame.buttons) do
+            b.time.SetText=set;b.time.GetText=get;b.count.GetText=get;b.count.SetText=set;b.count.Show=noop
+        end
+        M:UpdateBuffWatch()
+        local b=M.buffFrame.buttons[1]
+        assert(writes==4 and b.time.text=="40s" and b.count.text=="")
+        M:UpdateBuffWatch();assert(writes==4)
+        b.time.text="skin";M:UpdateBuffWatch();assert(writes==5 and b.time.text=="40s")
+        local e=M.buffEntries[1];e.consumable=true;e.item=123
+        GetItemCount=function()return 5 end
+        M.BuffCoverage=function(_,entry)
+            if entry==e then return {missing=1,total=1,left=0} end
+            return {missing=0,total=1,left=40}
+        end
+        M:UpdateBuffWatch();assert(writes==7 and b.time.text=="!" and b.count.text=="5")
+        M:UpdateBuffWatch();assert(writes==7)
+        e.potion=true
+        M:UpdateBuffWatch();assert(writes==9 and b.time.text=="0" and b.count.text=="")
+        b.time.GetText=nil;M:UpdateBuffWatch();assert(writes==10)
+        ''',True)
+
 if __name__=='__main__':unittest.main(verbosity=2)

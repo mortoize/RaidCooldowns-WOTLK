@@ -1,3 +1,7 @@
+## 0.1.19-RC4 — 2027-01-02
+
+- Buff Watch writes the final timer and count once, skipping labels whose current text already matches. Coverage, alerts and secure clicks remain unchanged.
+
 ## 0.1.19-RC3 — 2027-01-02
 
 - Buff Watch shares resolved spell names and the player name within one panel refresh. Failed lookups are retried. Unit visibility, aura duration and protected actions keep their existing checks.
