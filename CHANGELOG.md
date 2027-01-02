@@ -1,3 +1,7 @@
+## 0.1.19-RC2 — 2027-01-02
+
+- Lua Lab can time Buff Watch coverage, uncached aura scans, refresh decisions and visual updates separately. Player name lookup is shared within each coverage pass. No additional aura reads or changes to protected actions.
+
 ## 0.1.19-RC1 — 2027-01-02
 
 - Opt-in Lua Lab measurements for Ready Buffs, Buff Watch, Mage buffs and combat log callbacks. No new cache or native pilot activation. Legacy behavior is preserved.

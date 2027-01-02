@@ -245,19 +245,24 @@ function M:BuffCoverage(entry,cache)
         local max=UnitPowerMax("player",0) or 0
         if max>0 and (UnitPower("player",0) or 0)<max*.9 then local n=GetSpellInfo(34074);if n then accepted[n]=true end end
     end
+    -- Only reuse within this synchronous entry. Never retain player identity across updates.
+    local playerName
+    local meter=self.LabMeter and self.LabMeter()
     for _,r in ipairs(entry.targets) do if r.online and not r.dead then
         result.total=result.total+1
-        local unit=r.name==UnitName("player") and "player" or r.unit
+        playerName=playerName or UnitName("player")
+        local unit=r.name==playerName and "player" or r.unit
         if not unit or not UnitBuff or UnitIsVisible and not UnitIsVisible(unit) then result.unknown=true
         else
             local a=cache[unit]
-            local meter=self.LabMeter and self.LabMeter()
             if meter then
                 self.LabCount(meter,"watchRequest")
                 self.LabCount(meter,a and "watchHit" or "watchScan")
             end
             local invalid=false
             if not a then
+                local scan
+                if meter and rawget(meter,"watchPhases")==true then scan=self.LabStart(meter,"watch_scan") end
                 a={};local snapshot,why;if self.WrathAuraSnapshot then snapshot,why=self:WrathAuraSnapshot(unit,"HELPFUL",40)end
                 if why=="unit-changed"then result.unknown=true;invalid=true
                 elseif snapshot then
@@ -269,6 +274,7 @@ function M:BuffCoverage(entry,cache)
                     if meter then self.LabCount(meter,"watchRows",rows) end
                     cache[unit]=a
                 end
+                if scan~=nil then self.LabFinish(meter,"watch_scan",scan) end
             end
             if not invalid then
             local best
@@ -331,6 +337,7 @@ function M:UpdateBuffWatch()
         if d.locked then frame.handle:Hide() else frame.handle:Show() end
     end
     local meter=self.LabMeter and self.LabMeter();local started
+    local detailed=meter and rawget(meter,"watchPhases")==true
     if meter then started=self.LabStart(meter,"watch");self.LabCount(meter,"watchPanel") end
     local countdownKeep={};local cache={};local now=GetTime();local known=self.buffKnown or {};local warned=false;self.buffWarnings=self.buffWarnings or {}
     for i,entry in ipairs(self.buffEntries or {}) do
@@ -377,7 +384,13 @@ function M:UpdateBuffWatch()
                 if id then entry=self:BuffSealEntry(entry.actor,id) end
             end
             b.displayEntry=entry
+            local phase
+            if detailed then phase=self.LabStart(meter,"watch_coverage") end
             local status=self:BuffCoverage(entry,cache)
+            if detailed then
+                self.LabFinish(meter,"watch_coverage",phase)
+                phase=self.LabStart(meter,"watch_decide")
+            end
             local owner=entry.ownerGUID or self:BuffActorGUID()
             if not self.raidSetup and not status.preview then
                 local previous=self.buffWarnings[entry.key]
@@ -401,6 +414,10 @@ function M:UpdateBuffWatch()
             if not recommended or not usable then need=false end
             b.recommended=recommended;b.needsRefresh=need
             if self.RefreshBuffCountdown then self:RefreshBuffCountdown(entry,status,recommended,now,countdownKeep) end
+            if detailed then
+                self.LabFinish(meter,"watch_decide",phase)
+                phase=self.LabStart(meter,"watch_draw")
+            end
             b.icon:SetDesaturated(not need);b.icon:SetAlpha(need and 1 or .5)
             b.stateText=not recommended and "Alternative - not currently recommended" or status.unknown and "Coverage partly unknown" or (status.missing or 0).." / "..status.total.." missing"
             if not usable then b.stateText=unusableReason end
@@ -432,6 +449,7 @@ function M:UpdateBuffWatch()
                 b.sealIcon:SetTexture(select(3,GetSpellInfo(entry.spell)));b.sealIcon:SetDesaturated(not need);b.sealIcon:SetAlpha(need and 1 or .5)
                 b.sealText:SetText(need and "!" or "");b.sealText:SetAlpha(1)
             end
+            if detailed then self.LabFinish(meter,"watch_draw",phase) end
             if d.alerts and self:BuffEntryAlertsAllowed(entry) and need and dueNow and not entry.preparation and not entry.potion and not self.raidSetup and not UnitIsDeadOrGhost("player") and not warned and not self.buffWarnings[entry.key] and now>=(self.nextBuffWarning or 0) then
                 local clock=self.reminderCountdowns and self.reminderCountdowns[entry.key]
                 if clock and clock.due>now then clock.due=now end -- Removed early: the real deadline is now.

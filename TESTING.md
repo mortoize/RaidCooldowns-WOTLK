@@ -1,4 +1,6 @@
-## 0.1.19-RC1 optional diagnostics
+## 0.1.19-RC2 optional diagnostics
+
+In Lua Lab profile and raid modes with watchPhases explicitly true, watch includes the whole button loop. Each displayed button measures watch_coverage, watch_decide (including countdown) and watch_draw (visual updates before final alerts). watch_scan is inside watch_coverage and measures each uncached ordinary unit scan including the spell-name table build. Hits and special paths such as potion checks can have zero scans. Layout and final alert work are outside the three per-button timers. Do not add these costs to watch. Disabled and older meters retain the existing scopes.
 
 Run `python -X utf8 -B Development/test_wrath_backlog.py` from source and again with `MRC_TEST_ARCHIVE` set to the installer. Both Lua VMs run. The Lua Lab version 1 meter receives only fixed counters and sampled durations. cleuGetter counts calls to the helper. cleuMatch confirms the adapter output against the callback, including any internal helper fallback. The meter cannot distinguish a fallback inside the unchanged helper. Baseline, candidate and verify retain the same decisions for this addon. Measurement overhead is included. No live performance claim.
 

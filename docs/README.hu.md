@@ -1,17 +1,17 @@
 # RaidCooldowns-WOTLK
 
-> A 0.1.19-RC1 tesztverzió dokumentációja.
+> A 0.1.19-RC2 tesztverzió dokumentációja.
 
 A Lua Lab külön méri a Ready Buffs, Buff Watch és Mage panelek olvasásait, a már meglévő újrafelhasználást és a harci napló feldolgozását. A mérés csak külön indítás után aktív. A döntések és az alapbeállítások változatlanok.
 
 ElvUI → Raid Cooldowns → Mage / Hunter. A raidvezető bossonként és nehézségenként jelölheti ki a Mage-buffokat és a Hunterek sorrendjét. Saurfangnál az Amplify Magic az alapérték. A Dampen Magic a gyógyítást is csökkenti, ezért külön választható. Valithriánál előbb ellenőrizd a célzást az adott realmen. A Tranquilizing Shot jelzése után kézzel lőj a megjelölt célpontra.
 
-Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.1.19-RC1.
+Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.1.19-RC2.
 
 <!-- installer-download:start -->
-**Telepíthető RC ZIP** [RaidCooldowns-WOTLK-0.1.19-RC1.zip](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.19-RC1/RaidCooldowns-WOTLK-0.1.19-RC1.zip)
+**Telepíthető RC ZIP** [RaidCooldowns-WOTLK-0.1.19-RC2.zip](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.19-RC2/RaidCooldowns-WOTLK-0.1.19-RC2.zip)
 
-[Kiadási leírás és SHA256-ellenőrzőösszeg](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/tag/v0.1.19-RC1)
+[Kiadási leírás és SHA256-ellenőrzőösszeg](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/tag/v0.1.19-RC2)
 <!-- installer-download:end -->
 
 

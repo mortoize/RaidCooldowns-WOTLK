@@ -262,4 +262,62 @@ local c=m.counts
         assert(handled==9 and c.cleu==4)
         ''',True)
 
+    def test_watch_panel_phases_nested_safe_and_single_name_per_entry(self):
+        self.run_each('''
+        local calls=0
+        UnitName=function() calls=calls+1;return 'Alpha' end
+        Rows={Aura(11,'Spell11',110),Aura(12,'Spell11',140)}
+        local targets={}
+        for i=1,25 do targets[i]={name='Alpha',unit='raid'..i,online=true} end
+        local noop=function()end
+        local function button()
+            return {icon={SetDesaturated=noop,SetAlpha=noop},time={SetText=noop},
+                count={SetText=noop,Hide=noop}}
+        end
+        M.buffFrame={buttons={button(),button()}}
+        M.buffEntries={}
+        for i=1,2 do M.buffEntries[i]={key='test'..i,ownerGUID='A',auras={11},targets=targets} end
+        M.db={enabled=true}
+        M.BuffSettings=function()return {locked=true,lead=5}end
+        M.BuffScope=function()return true end
+        M.BuffCanRefresh=function()return true end
+        M.RefreshBuffCountdown=nil;M.StopBuffCountdowns=nil
+        InCombatLockdown=function()return true end
+        CooldownFrame_SetTimer=nil
+        local m={version=1,Count=noop}
+        local stack,seen={},{}
+        function m:Start(owner,key)
+            stack[#stack+1]=key
+            if key=='watch_scan' then assert(stack[#stack-1]=='watch_coverage') end
+            return #stack-1
+        end
+        function m:Finish(owner,key,t)
+            assert(owner=='MRC' and stack[#stack]==key and t==#stack-1)
+            stack[#stack]=nil
+            seen[key]=(seen[key]or 0)+1
+        end
+        local function panel()
+            calls=0
+            M:UpdateBuffWatch()
+            assert(calls==2 and #stack==0)
+            for _,b in ipairs(M.buffFrame.buttons) do
+                assert(b.status.total==25 and b.status.missing==0 and b.status.left==40)
+            end
+        end
+        panel();assert(legacyAuraReads==3)
+        MortoizeLabMeter=m
+        panel();assert(legacyAuraReads==6 and seen.watch==1 and not seen.watch_scan and not seen.watch_coverage)
+        m.watchPhases=true
+        panel();assert(legacyAuraReads==9)
+        M:SetWrathAuraPilot(true)
+        panel();assert(nativeAuraReads==3 and legacyAuraReads==9)
+        C_UnitAuras.GetAuraDataByIndex=error
+        panel();assert(legacyAuraReads==12)
+        assert(seen.watch==4 and seen.watch_scan==3 and seen.watch_coverage==6 and seen.watch_decide==6 and seen.watch_draw==6)
+        m.Start=error;m.Finish=error;panel()
+        m.Start=function()return 0 end;panel()
+        m.Finish=nil;panel()
+        ''',True)
+
+
 if __name__=='__main__':unittest.main(verbosity=2)
