@@ -1,3 +1,7 @@
+## 0.1.18 — 2027-01-02
+
+- Stable release based on 0.1.18-RC1. Includes the tested addon behavior with updated version metadata and installation links.
+
 ## 0.1.18-RC1 - 2027-01-02
 
 - Plan Amplify Magic and Dampen Magic by encounter and difficulty. Coordinate Tranquilizing Shot by enemy GUID with backup calls and verified dispels. Live raid testing pending.

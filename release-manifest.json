@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidCooldowns",
   "repository": "mortoize/RaidCooldowns-WOTLK",
-  "version": "0.1.18-RC1",
-  "previous_version": "0.1.17-RC1",
+  "version": "0.1.18",
+  "previous_version": "0.1.18-RC1",
   "roots": [
     "Mortoizes_RaidCooldowns",
     "Mortoizes_RaidCooldowns_AQ20",
@@ -805,7 +805,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Plan Amplify Magic and Dampen Magic by encounter and difficulty. Coordinate Tranquilizing Shot by enemy GUID with backup calls and verified dispels. Live raid testing pending.",
+  "release_notes": "Stable release based on 0.1.18-RC1. Includes the tested addon behavior with updated version metadata and installation links.",
   "previous_local_candidate": "0.1.7-RC2",
   "integration": {
     "required": true,

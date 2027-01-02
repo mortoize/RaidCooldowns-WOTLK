@@ -1,15 +1,15 @@
 # RaidCooldowns-WOTLK
 
-> A `0.1.18-RC1` verzió dokumentációja (RC előkiadás).
+> A 0.1.18 stabil verzió dokumentációja.
 
 ElvUI → Raid Cooldowns → Mage / Hunter. A raidvezető bossonként és nehézségenként jelölheti ki a Mage-buffokat és a Hunterek sorrendjét. Saurfangnál az Amplify Magic az alapérték. A Dampen Magic a gyógyítást is csökkenti, ezért külön választható. Valithriánál előbb ellenőrizd a célzást az adott realmen. A Tranquilizing Shot jelzése után kézzel lőj a megjelölt célpontra.
 
-Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.1.18-RC1.
+Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.1.18.
 
 <!-- installer-download:start -->
-**Telepíthető ZIP letöltése:** [RaidCooldowns-WOTLK-0.1.18-RC1.zip](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.18-RC1/RaidCooldowns-WOTLK-0.1.18-RC1.zip)
+**Telepíthető stabil ZIP** [RaidCooldowns-WOTLK-0.1.18.zip](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.18/RaidCooldowns-WOTLK-0.1.18.zip)
 
-[Kiadási leírás és SHA256 ellenőrzőösszeg](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/tag/v0.1.6-RC2). Ez RC/beta prerelease; a ZIP tartós kiadási melléklet, bejelentkezés nélkül letölthető. A GitHub `releases/latest` rövidítése nem listáz prerelease-t. Az automatikus **Source code (zip)** fejlesztői forrás, nem a telepítő.
+[Kiadási leírás és SHA256-ellenőrzőösszeg](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/tag/v0.1.18)
 <!-- installer-download:end -->
 
 
