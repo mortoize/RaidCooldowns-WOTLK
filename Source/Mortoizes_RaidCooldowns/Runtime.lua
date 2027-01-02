@@ -23,10 +23,14 @@ local function assignedRole(unit, fallback)
     return fallback
 end
 local rosterFields={"name","class","unit","level","rank","role","subgroup","mainTank","online","dead","nativeRole","roleSource"}
-local function sameRoster(a,b)
+local function sameRoster(a,b,checked,oldChecked)
     for guid,r in pairs(a) do
         local previous=b[guid];if not previous then return false end
-        for _,field in ipairs(rosterFields) do if r[field]~=previous[field] then return false end end
+        -- Active and authority rosters normally refer to the same rows.
+        -- Reuse the comparison only for identical references on both sides.
+        if not (checked and oldChecked and rawequal(r,checked[guid]) and rawequal(previous,oldChecked[guid])) then
+            for _,field in ipairs(rosterFields) do if r[field]~=previous[field] then return false end end
+        end
     end
     for guid in pairs(b) do if not a[guid] then return false end end
     return true
@@ -64,7 +68,7 @@ function M:UpdateRoster(onlyChanged)
         end
     end
     local kind=raid>0 and "raid" or GetNumPartyMembers and GetNumPartyMembers()>0 and "party" or "solo"
-    local rosterChanged=not (self.rosterKind==kind and self.leaderGUID==leader and self.selfGUID==UnitGUID("player") and sameRoster(roster,self.roster or {}) and sameRoster(all,self.authorityRoster or {}))
+    local rosterChanged=not (self.rosterKind==kind and self.leaderGUID==leader and self.selfGUID==UnitGUID("player") and sameRoster(roster,self.roster or {}) and sameRoster(all,self.authorityRoster or {},roster,self.roster))
     if onlyChanged and not rosterChanged then return false end
     self.planViewDirty=true
     local changedKind=self.rosterKind and self.rosterKind~=kind

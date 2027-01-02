@@ -36,11 +36,12 @@ function M:HunterAspectCoverage(entry,cache)
     local buffs=cache.player
     if not buffs then
         buffs={};cache.player=buffs
-        for i=1,40 do local n,_,_,_,_,duration,expires=UnitBuff("player",i);if not n then break end;buffs[n]={duration=duration or 0,expires=expires or 0} end
+        for i=1,40 do local n,_,_,_,_,duration,expires=UnitBuff("player",i);if not n then break end;buffs[n]=cache.expiryOnly and (expires or 0) or {duration=duration or 0,expires=expires or 0} end
     end
     local function present(id)
         local b=buffs[GetSpellInfo(id)]
-        return b and (b.expires==0 or b.expires>GetTime()) or false
+        local expires=b and (type(b)=="number" and b or b.expires)
+        return b and (expires==0 or expires>GetTime()) or false
     end
     local d=self:HunterManaSettings();local percent=100*mana/max
     -- Actual Viper holds the recovery phase between the two thresholds.

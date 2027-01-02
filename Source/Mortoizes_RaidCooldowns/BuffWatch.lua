@@ -228,11 +228,17 @@ local function watchName(self,names,id)
     end
     return n
 end
+-- Private panel caches contain only expiry values. External callers and
+-- HunterAspectCoverage may supply the original record tables instead.
+local function watchLeft(buff)
+    local expiry=type(buff)=="number" and buff or buff.expires
+    return expiry==0 and math.huge or math.max(0,expiry-GetTime())
+end
 local function elixirLeft(self,names,auras,ids)
     local remaining
     for _,id in ipairs(ids) do
         local buff=auras[watchName(self,names,id)]
-        if buff then remaining=math.max(remaining or 0,buff.expires==0 and math.huge or math.max(0,buff.expires-GetTime())) end
+        if buff then remaining=math.max(remaining or 0,watchLeft(buff)) end
     end
     return remaining
 end
@@ -287,10 +293,18 @@ function M:BuffCoverage(entry,cache,names)
                 if why=="unit-changed"then result.unknown=true;invalid=true
                 elseif snapshot then
                     if meter then self.LabCount(meter,"watchNative");self.LabCount(meter,"watchRows",#snapshot.records) end
-                    for _,row in ipairs(snapshot.records)do a[row.name]={duration=row.duration or 0,expires=row.expirationTime or 0}end;cache[unit]=a
+                    for _,row in ipairs(snapshot.records) do
+                        a[row.name]=cache.expiryOnly and (row.expirationTime or 0) or {duration=row.duration or 0,expires=row.expirationTime or 0}
+                    end
+                    cache[unit]=a
                 else
                     local rows=0
-                    for i=1,40 do local n,_,_,_,_,duration,expires=UnitBuff(unit,i);if not n then break end;a[n]={duration=duration or 0,expires=expires or 0};if meter then rows=i end end
+                    for i=1,40 do
+                        local n,_,_,_,_,duration,expires=UnitBuff(unit,i)
+                        if not n then break end
+                        a[n]=cache.expiryOnly and (expires or 0) or {duration=duration or 0,expires=expires or 0}
+                        if meter then rows=i end
+                    end
                     if meter then self.LabCount(meter,"watchRows",rows) end
                     cache[unit]=a
                 end
@@ -298,7 +312,7 @@ function M:BuffCoverage(entry,cache,names)
             end
             if not invalid then
             local best
-            for n in pairs(accepted) do local buff=a[n];if buff then local left=buff.expires==0 and math.huge or math.max(0,buff.expires-GetTime());if not best or left>best then best=left end end end
+            for n in pairs(accepted) do local buff=a[n];if buff then local left=watchLeft(buff);if not best or left>best then best=left end end end
             if entry.key=="flask" and not best then
                 local battle=elixirLeft(self,names,a,entry.battleAuras or battleElixirs)
                 local guardian=elixirLeft(self,names,a,entry.guardianAuras or guardianElixirs)
@@ -372,7 +386,7 @@ function M:UpdateBuffWatch()
     local meter=self.LabMeter and self.LabMeter();local started
     local detailed=meter and rawget(meter,"watchPhases")==true
     if meter then started=self.LabStart(meter,"watch");self.LabCount(meter,"watchPanel") end
-    local countdownKeep={};local cache,names={},{};local now=GetTime();local known=self.buffKnown or {};local warned=false;self.buffWarnings=self.buffWarnings or {}
+    local countdownKeep={};local cache,names={expiryOnly=true},{};local now=GetTime();local known=self.buffKnown or {};local warned=false;self.buffWarnings=self.buffWarnings or {}
     for i,entry in ipairs(self.buffEntries or {}) do
         local b=frame.buttons[i]
         if not b and not combat then

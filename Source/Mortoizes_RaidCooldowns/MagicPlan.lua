@@ -45,11 +45,14 @@ function M:MagicStatus(guid,r,choice,now,snapshot,visible)
     if not visible or UnitGUID(r.unit)~=guid then return "unknown" end
     local found,buff
     for kind,list in pairs(ranks) do
-        for _,id in ipairs(list) do
-            local a=snapshot[id]
+        -- Highest live rank won the former ascending scan. Keep checking
+        -- both kinds and the ambiguous name-only fallback after a match.
+        for i=#list,1,-1 do
+            local a=snapshot[list[i]]
             if a and (not a.expires or a.expires==0 or a.expires>now) then
                 if found and found~=kind then return "unknown" end
                 found,buff=kind,a
+                break
             end
         end
         local n=GetSpellInfo(spells[kind])

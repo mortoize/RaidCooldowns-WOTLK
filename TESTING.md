@@ -1,3 +1,7 @@
+## 0.1.19-RC7 · Combat log and raid workloads
+
+Compare combat log fields in batches. Reuse verified roster comparisons, store only expiry in private Watch scans and reduce Ready and Magic work without carrying results to later refreshes. Run python -B -X utf8 Development/test_wrath_backlog.py on both source and installer. Exercise every field including nil holes, the open-ended tail and mismatched counts.
+
 ## 0.1.19-RC6 Watch refresh
 
 Buff Watch reuses the current eligibility result for its countdown and checks expiry before querying group state. Each panel refresh reads eligibility again.

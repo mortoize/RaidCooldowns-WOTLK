@@ -103,7 +103,13 @@ local function spell(id)
     local cached=spellCache[id];if not cached then local name,icon;if M.WrathSpellNameIcon then name,icon=M:WrathSpellNameIcon(id)else local n,_,i=GetSpellInfo(id);name,icon=n,i end;cached={name=name,icon=icon};spellCache[id]=cached end;return cached
 end
 local function findAura(a,ids)
-    for _,id in ipairs(ids or {}) do local name=spell(id).name;if a[id] or name and a[name] then return a[id] or a[name] end end
+    if not ids then return end
+    for i=1,#ids do
+        local id=ids[i]
+        if a[id] then return a[id] end
+        local name=spell(id).name
+        if name and a[name] then return a[name] end
+    end
 end
 function M:ReadyBuffCell(r,def,auras,visible,providers)
     if def.key=="mageMagic" then
@@ -186,7 +192,14 @@ end
 function M:RenderReadyBuffRow(row,r,providers)
     local a,visible=self:ReadyBuffSnapshot(r);r.readyAt=nil;r.readyStates=r.readyStates or {};local uncertain=not visible;local now=GetTime()
     -- Each aura has two aliases. Only its numeric alias contributes deadlines.
-    for key,aura in pairs(a)do if type(key)=="number"then for _,delta in ipairs({300,0})do local at=aura.expires-delta;if at>now and(not r.readyAt or at<r.readyAt)then r.readyAt=at end end end end
+    for key,aura in pairs(a) do
+        if type(key)=="number" and aura.expires>now then
+            -- Only the earliest future transition can wake this row.
+            local at=aura.expires-300
+            if at<=now then at=aura.expires end
+            if not r.readyAt or at<r.readyAt then r.readyAt=at end
+        end
+    end
     for i,def in ipairs(definitions)do local b=row.cells[i];local state,aura=self:ReadyBuffCell(r,def,a,visible,providers);local cell=r.readyStates[i]or {};r.readyStates[i]=cell;cell.state=state;cell.partial=aura and aura.partial;b.state=state;b.aura=aura;b.member=r
         if def.key=="mageMagic" then
             local wanted=self.magicPlan and self.magicPlan[r.guid]

@@ -34,6 +34,22 @@ local function nativeGetterPresent()
 end
 -- The shared helper compares the native packet to this actual callback. It
 -- does not synthesize native-only events or move any MRC context/family gate.
+-- The pcall result starts at offset 2. Compare the common prefix without
+-- repeatedly copying a vararg suffix through select. Lua pads missing formal
+-- arguments with nil. Check arity before entry and retain every extra field.
+local same=rawequal
+local function packetMatches(r,n,a,b,c,d,e,f,g,h,i,j,k,l,m,o,p,q,s,t,u,v,...)
+    if not (same(r[2],a) and same(r[3],b) and same(r[4],c) and same(r[5],d)
+        and same(r[6],e) and same(r[7],f) and same(r[8],g) and same(r[9],h)
+        and same(r[10],i) and same(r[11],j) and same(r[12],k) and same(r[13],l)) then return false end
+    if n<=12 then return true end
+    if not (same(r[14],m) and same(r[15],o) and same(r[16],p) and same(r[17],q)
+        and same(r[18],s) and same(r[19],t) and same(r[20],u) and same(r[21],v)) then return false end
+    for index=21,n do
+        if not same(r[index+1],(select(index-20,...))) then return false end
+    end
+    return true
+end
 function M:HandleCombatLogEvent(...)
     local m=M.LabMeter()
     local t
@@ -49,8 +65,7 @@ function M:HandleCombatLogEvent(...)
     if lib then
         if m then M.LabCount(m,"cleuGetter") end
         local result=pack(pcall(getter,lib,...));local equal=result[1]and result.n==count+1
-        if equal then for i=1,count do if not rawequal(result[i+1],(select(i,...)))then equal=false;break end end end
-        if equal then
+        if equal and packetMatches(result,count,...) then
             self:HandleCombat(unpack(result,2,result.n))
             if m then M.LabCount(m,"cleuMatch");M.LabFinish(m,"cleu",t) end
             return

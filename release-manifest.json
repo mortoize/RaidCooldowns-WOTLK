@@ -1,7 +1,7 @@
 {
   "addon": "Mortoizes_RaidCooldowns",
   "repository": "mortoize/RaidCooldowns-WOTLK",
-  "version": "0.1.19-RC6",
+  "version": "0.1.19-RC7",
   "previous_version": "0.1.18",
   "roots": [
     "Mortoizes_RaidCooldowns",

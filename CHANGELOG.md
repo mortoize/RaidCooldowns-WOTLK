@@ -1,3 +1,7 @@
+## 0.1.19-RC7 · Combat log and raid workloads
+
+Compare combat log fields in batches. Reuse verified roster comparisons, store only expiry in private Watch scans and reduce Ready and Magic work without carrying results to later refreshes.
+
 ## 0.1.19-RC6 — 2027-01-02
 
 - Buff Watch reuses the current eligibility result for its countdown and checks expiry before querying group state. Each panel refresh reads eligibility again.

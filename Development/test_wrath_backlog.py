@@ -490,4 +490,80 @@ local c=m.counts
         assert(checks==11 and groups==5)
         ''',True)
 
+
+    def test_callback_all_fields_nil_holes_and_extra_tail(self):
+        self.run_each('''
+local lib=LibStub:GetLibrary("LibMortoizeWrathAPI-1.0")
+CombatLogGetCurrentEventInfo=function()end
+lib.GetCapability=function()return 'available','native'end
+local counts={}
+MortoizeLabMeter={version=1,Count=function(_,_,k,n)counts[k]=(counts[k]or 0)+n end}
+local function pack(...)return {n=select('#',...),...}end
+local received
+M.HandleCombat=function(_,...)received=pack(...)end
+for n=8,34 do
+ local args={}
+ local mt={__eq=function()return true end}
+ for j=1,n-1 do if j%3~=2 then args[j]=j end end
+ args[4]=setmetatable({},mt)
+ for diff=0,n+1 do
+  lib.GetCombatLogEventInfo=function(_,...)
+   local a=pack(...)
+   if diff==4 then a[4]=setmetatable({},mt)
+   elseif diff>0 then a[diff]=false end
+   return unpack(a,1,diff==n+1 and n-1 or n)
+  end
+  counts={};received=nil
+  M:HandleCombatLogEvent(unpack(args,1,n))
+  assert(received.n==n and counts[diff==0 and 'cleuMatch' or 'cleuFallback']==1)
+  for j=1,n do assert(rawequal(args[j],received[j]))end
+ end
+end
+''')
+
+
+    def test_watch_expiry_storage_all_classes_both_scans_and_hunter(self):
+        self.run_each('''
+        local names={"DRUID","SHAMAN","WARRIOR","PALADIN","PRIEST","HUNTER","MAGE","ROGUE","DEATHKNIGHT","WARLOCK"}
+        GetSpellInfo=function(id)return "Spell"..id end
+        GetTime=function()return 100 end
+        UnitPower=function()return 100 end
+        UnitPowerMax=function()return 100 end
+        M.HunterManaSettings=function()return {enter=10,leave=50} end
+        local target={unit="player",online=true,name="Alpha"}
+        local hunter={spell=11}
+        for _,pilot in ipairs({true,false}) do
+            M:SetWrathAuraPilot(pilot)
+            for _,class in ipairs(names) do
+                target.class=class
+                local entry={targets={target},auras={11}}
+                local flask={targets={target},key="flask",battleAuras={11},guardianAuras={12}}
+                for _,exp in ipairs({0,90,100,150}) do
+                    Rows={Aura(11,nil,300),Aura(12,nil,120),Aura(13,'Spell11',exp)}
+                    local old,compact={},{expiryOnly=true}
+                    for _,e in ipairs({entry,flask})do
+                        assert(Canon(M:BuffCoverage(e,old))==Canon(M:BuffCoverage(e,compact)))
+                    end
+                    assert(old.player.Spell11.expires==exp and compact.player.Spell11==exp)
+                    assert(Canon(M:HunterAspectCoverage(hunter,old))==Canon(M:HunterAspectCoverage(hunter,compact)))
+                    local fresh={expiryOnly=true};M:HunterAspectCoverage(hunter,fresh)
+                    assert(Canon(M:BuffCoverage(flask,old))==Canon(M:BuffCoverage(flask,fresh)))
+                end
+            end
+        end
+        ''',True)
+
+    def test_magic_last_live_rank_and_conflict(self):
+        self.run_each('''
+        local r={unit='player',online=true}
+        local a={[1008]={id=1008,expires=700},[43017]={id=43017,expires=900}}
+        local function state()return M:MagicStatus('A',r,'A',100,a,true)end
+        M.db={magicRefresh=300}
+        local s,b=state();assert(s=='present' and b.id==43017)
+        a[43017].expires=100
+        s,b=state();assert(s=='low' and b.id==1008)
+        a[604]={id=604,expires=0};assert(state()=='unknown')
+        a[604]=nil;a[GetSpellInfo(43015)]={};assert(state()=='unknown')
+        ''',True)
+
 if __name__=='__main__':unittest.main(verbosity=2)
