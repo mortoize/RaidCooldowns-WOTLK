@@ -251,12 +251,24 @@ function M:BuffCoverage(entry,cache)
         if not unit or not UnitBuff or UnitIsVisible and not UnitIsVisible(unit) then result.unknown=true
         else
             local a=cache[unit]
+            local meter=self.LabMeter and self.LabMeter()
+            if meter then
+                self.LabCount(meter,"watchRequest")
+                self.LabCount(meter,a and "watchHit" or "watchScan")
+            end
             local invalid=false
             if not a then
                 a={};local snapshot,why;if self.WrathAuraSnapshot then snapshot,why=self:WrathAuraSnapshot(unit,"HELPFUL",40)end
                 if why=="unit-changed"then result.unknown=true;invalid=true
-                elseif snapshot then for _,row in ipairs(snapshot.records)do a[row.name]={duration=row.duration or 0,expires=row.expirationTime or 0}end;cache[unit]=a
-                else for i=1,40 do local n,_,_,_,_,duration,expires=UnitBuff(unit,i);if not n then break end;a[n]={duration=duration or 0,expires=expires or 0}end;cache[unit]=a end
+                elseif snapshot then
+                    if meter then self.LabCount(meter,"watchNative");self.LabCount(meter,"watchRows",#snapshot.records) end
+                    for _,row in ipairs(snapshot.records)do a[row.name]={duration=row.duration or 0,expires=row.expirationTime or 0}end;cache[unit]=a
+                else
+                    local rows=0
+                    for i=1,40 do local n,_,_,_,_,duration,expires=UnitBuff(unit,i);if not n then break end;a[n]={duration=duration or 0,expires=expires or 0};if meter then rows=i end end
+                    if meter then self.LabCount(meter,"watchRows",rows) end
+                    cache[unit]=a
+                end
             end
             if not invalid then
             local best
@@ -318,6 +330,8 @@ function M:UpdateBuffWatch()
         frame.handle:ClearAllPoints();frame.handle:SetPoint("TOPLEFT",frame,"TOPLEFT",0,0);frame.handle:SetPoint("TOPRIGHT",frame,"TOPRIGHT",0,0)
         if d.locked then frame.handle:Hide() else frame.handle:Show() end
     end
+    local meter=self.LabMeter and self.LabMeter();local started
+    if meter then started=self.LabStart(meter,"watch");self.LabCount(meter,"watchPanel") end
     local countdownKeep={};local cache={};local now=GetTime();local known=self.buffKnown or {};local warned=false;self.buffWarnings=self.buffWarnings or {}
     for i,entry in ipairs(self.buffEntries or {}) do
         local b=frame.buttons[i]
@@ -430,6 +444,7 @@ function M:UpdateBuffWatch()
     end
     if self.StopBuffCountdowns then self:StopBuffCountdowns(countdownKeep) end
     if not combat then for i=#(self.buffEntries or {})+1,#frame.buttons do local b=frame.buttons[i];if b.sealDriver and UnregisterStateDriver then UnregisterStateDriver(b,"visibility");b.sealDriver=nil end;b.sealIcon:SetAlpha(0);b.sealText:SetAlpha(0);b:Hide() end;frame:Show() end
+    if meter then self.LabFinish(meter,"watch",started) end
 end
 function M:BuffOptions()
     local PallyPower,PallyPower_Assignments,PallyPower_NormalAssignments,PallyPower_AuraAssignments,AllPallys=self:PaladinContext()

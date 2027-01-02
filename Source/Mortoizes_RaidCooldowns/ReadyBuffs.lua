@@ -75,20 +75,27 @@ function M:ReadyBuffEvent(event,unit,status)
     end
 end
 function M:ReadyBuffSnapshot(r)
+    local m=self.LabMeter and self.LabMeter()
+    if m then self.LabCount(m,"readyRequest") end
     local a={};local visible=r.unit and UnitGUID(r.unit) and (not UnitIsVisible or UnitIsVisible(r.unit)) and r.online~=false
-    if not visible then return a,false end
+    if not visible then if m then self.LabCount(m,"readyUnknown") end;return a,false end
+    if m then self.LabCount(m,"readyScan") end
     local snapshot,why;if self.WrathAuraSnapshot then snapshot,why=self:WrathAuraSnapshot(r.unit,"HELPFUL",40)end
-    if why=="unit-changed"then return a,false end
+    if why=="unit-changed"then if m then self.LabCount(m,"readyUnknown") end;return a,false end
     if snapshot then
+        if m then self.LabCount(m,"readyNative");self.LabCount(m,"readyRows",#snapshot.records) end
         for _,row in ipairs(snapshot.records)do
             local buff={name=row.name,icon=row.icon,duration=row.duration or 0,expires=row.expirationTime or 0,caster=row.sourceUnit,id=row.spellId}
             a[row.name]=buff;if row.spellId then a[row.spellId]=buff end
         end
         return a,true
     end
+    local last=0
     for i=1,40 do local name,_,icon,_,_,duration,expires,caster,_,_,id=UnitBuff(r.unit,i);if not name then break end
+        if m then last=i end
         local buff={name=name,icon=icon,duration=duration or 0,expires=expires or 0,caster=caster,id=id};a[name]=buff;if id then a[id]=buff end
     end
+    if m then self.LabCount(m,"readyRows",last) end
     return a,true
 end
 local spellCache={}
@@ -215,6 +222,8 @@ function M:PrimeReadyBuffs()
 end
 function M:ReadyBuffTick(now,initial)
     local f=self.readyBuffFrame;if not self.db.enabled or not f or not f:IsShown()or now<(self.readyBuffAt or 0)then return end;self.readyBuffAt=now+.2
+    local m=self.LabMeter and self.LabMeter();local t
+    if m then t=self.LabStart(m,"ready");self.LabCount(m,"readyPanel") end
     if self.readyBuffRosterDirty then
         self.readyBuffRosterDirty=nil;local old={};for _,r in ipairs(self.readyBuffMembers or {})do old[r.guid]=r end
         local members,providers,names={}, {}, {};self.readyBuffDirty=self.readyBuffDirty or {}
@@ -238,4 +247,5 @@ function M:ReadyBuffTick(now,initial)
         if self.readyBuffDirty and self.readyBuffDirty[key]and processed<(initial and 40 or 4) then self.readyBuffDirty[key]=nil;processed=processed+1;local row=f.rows[i]or self:CreateReadyBuffRow(i);self:RenderReadyBuffRow(row,r,self.readyBuffProviders)
         elseif f.rows[i]and f.rows[i].cells[1].member~=r then self.readyBuffDirty[key]=true end
     end
+    if m then self.LabFinish(m,"ready",t) end
 end

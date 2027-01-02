@@ -28,10 +28,16 @@ end
 function M:MagicStatus(guid,r,choice,now,snapshot,visible)
     if not choice or choice=="-" then return "na" end
     if not valid(r) or not r.unit or UnitGUID(r.unit)~=guid then return "unknown" end
+    local meter=self.LabMeter and self.LabMeter()
+    if meter then
+        self.LabCount(meter,"magicRequest")
+        if snapshot then self.LabCount(meter,"magicPassed") end
+    end
     if not snapshot then
         local cache=self.magicScan and self.magicScan[guid]
-        if cache and cache.unit==r.unit and cache.at==now then snapshot,visible=cache.snapshot,cache.visible
+        if cache and cache.unit==r.unit and cache.at==now then snapshot,visible=cache.snapshot,cache.visible;if meter then self.LabCount(meter,"magicHit") end
         else
+            if meter then self.LabCount(meter,"magicScan") end
             snapshot,visible=self:ReadyBuffSnapshot(r)
             if self.magicScan then self.magicScan[guid]={unit=r.unit,at=now,snapshot=snapshot,visible=visible} end
         end
@@ -245,6 +251,8 @@ function M:MagicTick(now)
     self.magicLeader=self.leaderGUID
     if self.tranqState or self.tranqViews then self:TranqTick(now) end
     if now<(self.magicNext or 0) then return end
+    local meter=self.LabMeter and self.LabMeter();local started
+    if meter then started=self.LabStart(meter,"magic");self.LabCount(meter,"magicPanel") end
     self.magicNext=now+1;self.magicScan={}
     if (self.active or select(2,GetInstanceInfo())=='raid') and now>=(self.nextMagicReport or 0) then self:MagicReport(now);self.nextMagicReport=now+10 end
     local combat=self.active or self.observedEncounter or InCombatLockdown()
@@ -259,9 +267,9 @@ function M:MagicTick(now)
             self:ApplyMagicPlan(nil,nil,{},now);self.magicSignature=nil;self.magicPlan=nil;self.magicJobs=nil
         end
     end
-    if not self.magicPlan then return end
+    if not self.magicPlan then if meter then self.LabFinish(meter,"magic",started) end;return end
     if not combat and self.magicUntil<now and not self:IsCoordinator() then
-        self.magicPlan=nil;self.magicJobs=nil;self.buffPlanDirty=true;self.readyBuffRosterDirty=true;return
+        self.magicPlan=nil;self.magicJobs=nil;self.buffPlanDirty=true;self.readyBuffRosterDirty=true;if meter then self.LabFinish(meter,"magic",started) end;return
     end
     local row=self.magicPlan[self.selfGUID]
     if row and not combat and not self.magicConflict and self:MagicStatus(self.selfGUID,self.roster[self.selfGUID],row.kind,now)=="conflict" then
@@ -277,7 +285,7 @@ function M:MagicTick(now)
             end
         end
     end
-    if combat then if self.magicJobs then self.buffPlanDirty=true end;self.magicJobs=nil;self.magicNotice=nil;return end
+    if combat then if self.magicJobs then self.buffPlanDirty=true end;self.magicJobs=nil;self.magicNotice=nil;if meter then self.LabFinish(meter,"magic",started) end;return end
     local jobs=orderedJobs(self,now)
     if #jobs~=#(self.magicJobs or {}) or jobs[1] and (not self.magicJobs or jobs[1].key~=self.magicJobs[1].key) then self.buffPlanDirty=true end
     self.magicJobs=jobs
@@ -286,6 +294,7 @@ function M:MagicTick(now)
         self.magicNotice=self.magicBoss
         self:ShowAlert(jobs[1].name.." ×"..#jobs.." – "..jobs[1].unit,false)
     end
+    if meter then self.LabFinish(meter,"magic",started) end
 end
 function M:MagicSummary()
     local lines={};local done,total=0,0

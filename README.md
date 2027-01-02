@@ -1,4 +1,4 @@
-> Stable release 0.1.18.
+> Release candidate 0.1.19-RC1. Opt-in Lua Lab measurements for Ready Buffs, Buff Watch, Mage buffs and combat log callbacks. No new cache or native pilot activation. Legacy behavior is preserved.
 
 <div align="center">
 
@@ -18,7 +18,7 @@ Accepted Lua 5.1/LuaJIT optimization **0.1.12-RC1**. Normal operation accepted b
 
 **Coordinate raid cooldowns, assignments and encounter tools from one ElvUI workspace.**
 
-[Download](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.18/RaidCooldowns-WOTLK-0.1.18.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidCooldowns-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.19-RC1/RaidCooldowns-WOTLK-0.1.19-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/RaidCooldowns-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -49,9 +49,9 @@ Original, unmodified native-client capture from an earlier development candidate
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Stable installer** [RaidCooldowns-WOTLK-0.1.18.zip](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.18/RaidCooldowns-WOTLK-0.1.18.zip)
+**RC installer** [RaidCooldowns-WOTLK-0.1.19-RC1.zip](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.19-RC1/RaidCooldowns-WOTLK-0.1.19-RC1.zip)
 
-[Release notes and SHA256 checksums](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/tag/v0.1.18)
+[Release notes and SHA256 checksums](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/tag/v0.1.19-RC1)
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.

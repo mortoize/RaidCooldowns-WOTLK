@@ -210,4 +210,56 @@ class Backlog(unittest.TestCase):
         ''')
 
 
+    def test_lab_meter_isolation_last_match_existing_caches_and_exact_cleu(self):
+        self.run_each('''
+        local m={version=1,mode='baseline',counts={},starts={},finishes={}}
+function m:Count(owner,k,n)
+ assert(owner=='MRC' and k:match('^[A-Za-z0-9_]+$') and #k<=24 and type(n)=='number')
+ self.counts[k]=(self.counts[k] or 0)+n
+end
+function m:Start(owner,k)
+ assert(owner=='MRC');self.starts[k]=(self.starts[k] or 0)+1;return 0
+end
+function m:Finish(owner,k,t)
+ assert(owner=='MRC' and t==0);self.finishes[k]=(self.finishes[k] or 0)+1
+end
+MortoizeLabMeter=m
+local c=m.counts
+
+        Rows={Aura(11,'Spell11',110),Aura(12,'Spell11',140),Aura(43017,'Spell43017',0,'raid1')}
+        local r={unit='player',online=true,name='Alpha',guid='A'}
+        local a,v=M:ReadyBuffSnapshot(r)
+        assert(v and a.Spell11.id==12 and a[43017].caster=='raid1')
+        assert(M:MagicStatus('A',r,'A',100,a,v)=='present')
+        assert(c.readyRequest==1 and c.readyRows==3 and c.magicPassed==1 and legacyAuraReads==4)
+        M.magicScan={}
+        for i=1,2 do assert(M:MagicStatus('A',r,'A',100)=='present') end
+        assert(c.magicHit==1 and c.magicScan==1 and c.magicRequest==3 and legacyAuraReads==8)
+        local entry={key='test',auras={11},targets={r}}
+        local cache={}
+        local first=Canon(M:BuffCoverage(entry,cache))
+        assert(first==Canon(M:BuffCoverage(entry,cache)) and c.watchHit==1 and c.watchRequest==2)
+        assert(c.watchScan==1 and c.watchRows==3 and legacyAuraReads==12)
+        r.online=false;local _,visible=M:ReadyBuffSnapshot(r);assert(not visible and c.readyUnknown==1 and legacyAuraReads==12)
+        r.online=true;guid='B';assert(M:MagicStatus('A',r,'A',100)=='unknown')
+        guid='A';Rows={};assert(M:MagicStatus('A',r,'A',101)=='missing')
+        local handled=0;M.HandleCombat=function(self,...)handled=handled+1;assert(select('#',...)==10 and select(10,...)==nil) end
+        CombatLogGetCurrentEventInfo=nil;C_CombatLog=nil
+        local function event()M:HandleCombatLogEvent(100,'SPELL_DAMAGE','source','Name',1,'dest','Other',2,1,nil)end
+        M:HandleCombatLogEvent();event()
+        assert(c.cleu==2 and c.cleuLegacy==1 and c.cleuShort==1 and m.finishes.cleu==2)
+        CombatLogGetCurrentEventInfo=function()end
+        local lib=LibStub:GetLibrary('LibMortoizeWrathAPI-1.0')
+        lib.GetCombatLogEventInfo=function(_,...)return ... end
+        m.mode='candidate';event()
+        lib.GetCombatLogEventInfo=function()error('fault')end
+        m.mode='verify';event()
+        assert(c.cleuMatch==1 and c.cleuGetter==2 and c.cleuFallback==1 and c.cleuError==1)
+        for _,bad in ipairs({true,{},{version=1},{version=2,Count=m.Count},{version=1,Count=error,Start=error,Finish=error}}) do
+            MortoizeLabMeter=bad;event()
+        end
+        MortoizeLabMeter=nil;event()
+        assert(handled==9 and c.cleu==4)
+        ''',True)
+
 if __name__=='__main__':unittest.main(verbosity=2)

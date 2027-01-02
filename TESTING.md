@@ -1,3 +1,9 @@
+## 0.1.19-RC1 optional diagnostics
+
+Run `python -X utf8 -B Development/test_wrath_backlog.py` from source and again with `MRC_TEST_ARCHIVE` set to the installer. Both Lua VMs run. The Lua Lab version 1 meter receives only fixed counters and sampled durations. cleuGetter counts calls to the helper. cleuMatch confirms the adapter output against the callback, including any internal helper fallback. The meter cannot distinguish a fallback inside the unchanged helper. Baseline, candidate and verify retain the same decisions for this addon. Measurement overhead is included. No live performance claim.
+
+Ready snapshot reads include MagicStatus and Tranq requests. MagicPassed is an existing caller-supplied snapshot. MagicHit and WatchHit count pre-existing per-tick cache reuse. Panel timing starts after the throttle and visibility gates. The Ready row already passes its table to MagicStatus. No extra panel sharing is justified without a measured duplicate in an identical binding, revision and filter.
+
 ## Wrath helper callback integration
 
 `python -X utf8 -B Development/test_wrath_helper.py` loads the actual TOC and
