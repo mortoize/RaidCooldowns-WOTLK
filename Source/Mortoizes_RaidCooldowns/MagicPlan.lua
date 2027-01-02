@@ -25,7 +25,9 @@ function M:MagicChoice(cfg,r)
     if choice=="D" and tank(r) and not personal then return "-" end
     return choice
 end
-function M:MagicStatus(guid,r,choice,now,snapshot,visible)
+-- Names are immutable within a single synchronous panel pass. Never
+-- share aura data, eligibility, owner decisions or missing lookups here.
+function M:MagicStatus(guid,r,choice,now,snapshot,visible,passNames)
     if not choice or choice=="-" then return "na" end
     if not valid(r) or not r.unit or UnitGUID(r.unit)~=guid then return "unknown" end
     local meter=self.LabMeter and self.LabMeter()
@@ -55,7 +57,12 @@ function M:MagicStatus(guid,r,choice,now,snapshot,visible)
                 break
             end
         end
-        local n=GetSpellInfo(spells[kind])
+        local id=spells[kind]
+        local n=passNames and passNames[id]
+        if not n then
+            if self.WrathSpellName then n=self:WrathSpellName(id) else n=GetSpellInfo(id) end
+            if passNames and n and n~="" then passNames[id]=n end
+        end
         if n and snapshot[n] and not snapshot[n].id then return "unknown" end
     end
     if not found then return choice=="N" and "present" or "missing" end
@@ -116,9 +123,10 @@ function M:MagicPlan(boss,mode,now)
         return a.name<b.name
     end)
     local same=self.magicBoss==boss and self.magicMode==mode
+    local passNames={}
     for _,g in ipairs(targets) do
         local r,row=self.roster[g],plan[g]
-        row.state=self:MagicStatus(g,r,row.kind,now)
+        row.state=self:MagicStatus(g,r,row.kind,now,nil,nil,passNames)
         if spells[row.kind] and wants(row.state) then
             local previous=same and self.magicPlan and self.magicPlan[g]
             local best
@@ -210,12 +218,12 @@ function M:ReceiveMagic(a,g,now)
     self:ApplyMagicPlan(p.boss,mode,plan,now);return true
 end
 local function orderedJobs(m,now)
-    local list={}
+    local list,passNames={},{}
     for g,row in pairs(m.magicPlan or {}) do
         if row.owner==m.selfGUID and g~="V" then
             local r=m.roster[g]
             if valid(r) then
-                local state=m:MagicStatus(g,r,row.kind,now)
+                local state=m:MagicStatus(g,r,row.kind,now,nil,nil,passNames)
                 if wants(state) then list[#list+1]={key="magic:"..row.kind..":"..g,name=names[row.kind],spell=spells[row.kind],
                     unit=r.name,targets={r},auras=ranks[row.kind],magicKind=row.kind,magicGUID=g,priority=tank(r) and 1 or 2} end
             end
@@ -300,11 +308,11 @@ function M:MagicTick(now)
     if meter then self.LabFinish(meter,"magic",started) end
 end
 function M:MagicSummary()
-    local lines={};local done,total=0,0
+    local lines,passNames={},{};local done,total=0,0
     for _,g in ipairs(ordered(self.magicPlan or {})) do
         local row=self.magicPlan[g];local r=self.roster[g]
         if r then
-            local state=self:MagicStatus(g,r,row.kind,GetTime())
+            local state=self:MagicStatus(g,r,row.kind,GetTime(),nil,nil,passNames)
             total=total+1
             if state=="present" then done=done+1
             else

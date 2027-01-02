@@ -1,7 +1,7 @@
 {
   "addon": "Mortoizes_RaidCooldowns",
   "repository": "mortoize/RaidCooldowns-WOTLK",
-  "version": "0.1.19-RC7",
+  "version": "0.1.19-RC8",
   "previous_version": "0.1.18",
   "roots": [
     "Mortoizes_RaidCooldowns",
@@ -805,7 +805,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Buff Watch reuses the current eligibility result for its countdown and checks expiry before querying group state. Each panel refresh reads eligibility again.",
+  "release_notes": "Ready, Magic and Buff Watch reuse resolved Amplify Magic and Dampen Magic names during each pass. Every target keeps its own aura checks. Missing names are retried.",
   "previous_local_candidate": "0.1.7-RC2",
   "integration": {
     "required": true,

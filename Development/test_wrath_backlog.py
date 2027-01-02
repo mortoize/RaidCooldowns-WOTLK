@@ -553,6 +553,55 @@ end
         end
         ''',True)
 
+    def test_magic_pass_name_reads_are_bounded_and_do_not_cache_evidence(self):
+        self.run_each('''
+        M.db={};M.roster={};UnitGUID=function(unit)return unit end
+        for i=1,25 do
+            local u='raid'..i
+            M.roster[u]={unit=u,guid=u,name=u,role='HEAL',class='PRIEST',online=true}
+        end
+        local calls,native=0,0
+        GetSpellInfo=function(id) calls=calls+1;return 'Spell'..id end
+        C_Spell=nil
+        M.magicPlan=M:MagicPlan('Deathbringer',1,100)
+        assert(calls==2 and legacyAuraReads==25)
+        for i=1,25 do assert(M.magicPlan['raid'..i].state=='missing') end
+        local expected=Canon(M.magicPlan)
+        local text=M:MagicSummary()
+        assert(calls==4 and legacyAuraReads==50)
+        for _,api in ipairs({{}, {GetSpellName=error}, {GetSpellInfo=function()return {name=1}end},
+            {GetSpellName=function(id)native=native+1;return 'Spell'..id end}}) do
+            C_Spell=api;calls=0
+            assert(Canon(M:MagicPlan('Deathbringer',1,100))==expected)
+            assert(M:MagicSummary()==text)
+            assert(calls==(native>0 and 0 or 4))
+        end
+        assert(native==4 and legacyAuraReads==250)
+        local r=M.roster.raid1
+        local names={}
+        local entry={magicGUID='raid1',magicKind='A'}
+        InCombatLockdown=function()return false end
+        assert(M:BuffCoverage(entry,{},names).missing==1)
+        Rows={Aura(43017,nil,10000)}
+        GetTime=function()return 100 end
+        assert(M:BuffCoverage(entry,{},names).missing==0)
+        assert(native==6)
+        local def={key='mageMagic'}
+        local found={[43017]={id=43017,expires=10000}}
+        names={}
+        assert(M:ReadyBuffCell(r,def,found,true,{},names)=='present')
+        assert(M:ReadyBuffCell(r,def,{},true,{},names)=='missing')
+        assert(native==8)
+        r.unit='raid2'
+        assert(M:ReadyBuffCell(r,def,found,true,{},names)=='unknown')
+        r.unit='raid1'
+        names={};C_Spell=nil;GetSpellInfo=function()end
+        assert(M:MagicStatus('raid1',r,'A',100,{},true,names)=='missing')
+        assert(not next(names))
+        GetSpellInfo=function(id)return 'Spell'..id end
+        assert(M:MagicStatus('raid1',r,'A',100,{Spell43017={}},true,names)=='unknown')
+        ''',True)
+
     def test_magic_last_live_rank_and_conflict(self):
         self.run_each('''
         local r={unit='player',online=true}

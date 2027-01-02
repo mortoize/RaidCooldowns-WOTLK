@@ -1,3 +1,7 @@
+## 0.1.19-RC8 · Magic name lookups
+
+Ready, Magic and Buff Watch reuse resolved Amplify Magic and Dampen Magic names during each pass. Every target keeps its own aura checks. Missing names are retried.
+
 ## 0.1.19-RC7 · Combat log and raid workloads
 
 Compare combat log fields in batches. Reuse verified roster comparisons, store only expiry in private Watch scans and reduce Ready and Magic work without carrying results to later refreshes.

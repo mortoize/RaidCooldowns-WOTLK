@@ -245,7 +245,7 @@ end
 function M:BuffCoverage(entry,cache,names)
     if entry.magicGUID then
         if InCombatLockdown() then return {inactive=true,total=1,missing=0,left=math.huge} end
-        local state,aura=self:MagicStatus(entry.magicGUID,self.roster[entry.magicGUID],entry.magicKind,GetTime())
+        local state,aura=self:MagicStatus(entry.magicGUID,self.roster[entry.magicGUID],entry.magicKind,GetTime(),nil,nil,names)
         return {total=1,missing=state=="present" and 0 or 1,unknown=state=="unknown",left=aura and aura.expires and aura.expires-GetTime() or math.huge}
     end
     if entry.potion then return self:PotionCoverage(entry,cache) end

@@ -111,11 +111,11 @@ local function findAura(a,ids)
         if name and a[name] then return a[name] end
     end
 end
-function M:ReadyBuffCell(r,def,auras,visible,providers)
+function M:ReadyBuffCell(r,def,auras,visible,providers,passNames)
     if def.key=="mageMagic" then
         local wanted=self.magicPlan and not self.raidSetup and self.magicPlan[r.guid]
         if not wanted or not self.MagicStatus then return "na" end
-        local state,buff=self:MagicStatus(r.guid,r,wanted.kind,GetTime(),auras,visible)
+        local state,buff=self:MagicStatus(r.guid,r,wanted.kind,GetTime(),auras,visible,passNames)
         if state=="low" or state=="conflict" then state="missing" end
         return state,buff
     end
@@ -189,7 +189,7 @@ function M:CreateReadyBuffRow(index)
     end
     self:LayoutReadyBuffRow(row,index);return row
 end
-function M:RenderReadyBuffRow(row,r,providers)
+function M:RenderReadyBuffRow(row,r,providers,passNames)
     local a,visible=self:ReadyBuffSnapshot(r);r.readyAt=nil;r.readyStates=r.readyStates or {};local uncertain=not visible;local now=GetTime()
     -- Each aura has two aliases. Only its numeric alias contributes deadlines.
     for key,aura in pairs(a) do
@@ -200,7 +200,7 @@ function M:RenderReadyBuffRow(row,r,providers)
             if not r.readyAt or at<r.readyAt then r.readyAt=at end
         end
     end
-    for i,def in ipairs(definitions)do local b=row.cells[i];local state,aura=self:ReadyBuffCell(r,def,a,visible,providers);local cell=r.readyStates[i]or {};r.readyStates[i]=cell;cell.state=state;cell.partial=aura and aura.partial;b.state=state;b.aura=aura;b.member=r
+    for i,def in ipairs(definitions)do local b=row.cells[i];local state,aura=self:ReadyBuffCell(r,def,a,visible,providers,passNames);local cell=r.readyStates[i]or {};r.readyStates[i]=cell;cell.state=state;cell.partial=aura and aura.partial;b.state=state;b.aura=aura;b.member=r
         if def.key=="mageMagic" then
             local wanted=self.magicPlan and self.magicPlan[r.guid]
             self:Visible(b,state~="na")
@@ -254,10 +254,12 @@ function M:ReadyBuffTick(now,initial)
         self.readyBuffMembers=members;self.readyBuffProviders=providers;self.readyBuffProviderNames=names;self:LayoutReadyBuffs();self:ReadyBuffHeaders()
     end
     local processed=0
+    local passNames
     for i,r in ipairs(self.readyBuffMembers or {})do local key=r.unit or r.guid
         if r.readyAt and now>=r.readyAt then self.readyBuffDirty[key]=true;r.readyAt=nil end
         if initial or not f.rows[i]or f.rows[i].cells[1].member~=r then self.readyBuffDirty[key]=true end
-        if self.readyBuffDirty and self.readyBuffDirty[key]and processed<(initial and 40 or 4) then self.readyBuffDirty[key]=nil;processed=processed+1;local row=f.rows[i]or self:CreateReadyBuffRow(i);self:RenderReadyBuffRow(row,r,self.readyBuffProviders)
+        if self.readyBuffDirty and self.readyBuffDirty[key]and processed<(initial and 40 or 4) then self.readyBuffDirty[key]=nil;processed=processed+1;local row=f.rows[i]or self:CreateReadyBuffRow(i);if self.magicPlan and not passNames then passNames={} end
+            self:RenderReadyBuffRow(row,r,self.readyBuffProviders,passNames)
         elseif f.rows[i]and f.rows[i].cells[1].member~=r then self.readyBuffDirty[key]=true end
     end
     if m then self.LabFinish(m,"ready",t) end
