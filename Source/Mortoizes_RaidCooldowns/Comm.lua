@@ -81,6 +81,8 @@ function M:Receive(msg,sender,now)
     if not rate or now-rate.at>=1 then rate={at=now,n=0};self.inRate[guid]=rate end
     rate.n=rate.n+1;if rate.n>25 then return false end
     local a=split(msg)
+    if a[1]=="ZN" and self.TranqDecline then return self:TranqDecline(a,guid,now) end
+    if self.ReceiveMagic and (a[1]=="ZB" or a[1]=="ZC" or a[1]=="ZT") then return self:ReceiveMagic(a,guid,now) end
     if a[1]=="CQ" or a[1]=="CS" then return self:ReceiveRaidPanelState(a,guid,now) end
     if self.ReceiveNavigation and (a[1]=="NH" or a[1]=="NV" or a[1]=="NK" or a[1]=="NQ") then return self:ReceiveNavigation(a,guid,now) end
     if a[1]=="M" and self.ReceiveManualRequest then return self:ReceiveManualRequest(a,guid,now) end

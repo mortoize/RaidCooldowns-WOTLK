@@ -1,3 +1,7 @@
+## 0.1.18-RC1 - 2027-01-02
+
+- Plan Amplify Magic and Dampen Magic by encounter and difficulty. Coordinate Tranquilizing Shot by enemy GUID with backup calls and verified dispels. Live raid testing pending.
+
 ## 0.1.14-RC1 - 2026-12-17
 
 ## 0.1.17-RC1 — 2026-12-26

@@ -150,6 +150,7 @@ function M:InstallOptions()
         E.Options.args.mortoizesRaidCooldowns.args.mana.order=4;E.Options.args.mortoizesRaidCooldowns.args.clock.order=4.1
         local pages=E.Options.args.mortoizesRaidCooldowns.args
         for _,key in ipairs({"clock","launcher"})do local page=pages[key];page.args={layout={type="group",inline=true,name=page.name,order=1,args=page.args}}end
+        if M.MagicOptions then pages.magic=M:MagicOptions() end
         M:LocalizeOptions(E.Options.args.mortoizesRaidCooldowns)
         M:PrepareEditorSections(E.Options.args.mortoizesRaidCooldowns)
         if M.PrepareInputOptions then M:PrepareInputOptions(E.Options.args.mortoizesRaidCooldowns) end

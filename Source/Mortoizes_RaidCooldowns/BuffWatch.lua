@@ -49,7 +49,7 @@ function M:ConsumableAlertsAllowed()
     return GetNumPartyMembers and GetNumPartyMembers()>0 and self:BuffSettings().consumablePartyAlerts or false
 end
 function M:BuffEntryAlertsAllowed(entry)
-    return not entry.consumable or self:ConsumableAlertsAllowed()
+    return not entry.magicGUID and (not entry.consumable or self:ConsumableAlertsAllowed())
 end
 function M:BuffCanRefresh(entry)
     if self.raidSetup then return true end
@@ -213,10 +213,18 @@ function M:BuildBuffEntries()
             entries[#entries+1]={key="poison"..slot,name=(slot==16 and "Main hand: " or "Off hand: ")..(id and self:ConsumableName(id) or "poison"),item=id,iconSpell=definition and definition.spell,slot=slot,weapon=true,unit="player",targets={me}}
         end
     end
+    if not self.raidSetup and self.db.enabled and me.class=="MAGE" then
+        for _,job in ipairs(self.magicJobs or {}) do entries[#entries+1]=job end
+    end
     for _,entry in ipairs(entries) do entry.ownerGUID=guid end
     table.sort(entries,function(a,b) if (a.sort or 20)~=(b.sort or 20) then return (a.sort or 20)<(b.sort or 20) end;return a.key<b.key end);return entries
 end
 function M:BuffCoverage(entry,cache)
+    if entry.magicGUID then
+        if InCombatLockdown() then return {inactive=true,total=1,missing=0,left=math.huge} end
+        local state,aura=self:MagicStatus(entry.magicGUID,self.roster[entry.magicGUID],entry.magicKind,GetTime())
+        return {total=1,missing=state=="present" and 0 or 1,unknown=state=="unknown",left=aura and aura.expires and aura.expires-GetTime() or math.huge}
+    end
     if entry.potion then return self:PotionCoverage(entry,cache) end
     if self.raidSetup then
         if self.buffExpiryTest and self.buffExpiryTest.key==entry.key then
@@ -331,7 +339,7 @@ function M:UpdateBuffWatch()
             if not combat and layout then
                 entry.preview=self.raidSetup~=nil;b.entry=entry;b:ClearAllPoints();b:SetPoint("TOPLEFT",frame,"TOPLEFT",((i-1)%d.columns)*(d.size+d.gap),-(math.floor((i-1)/d.columns)*(d.size+d.gap)+(d.locked and 0 or 20)));b:SetSize(d.size,d.size)
                 if b.sealDriver and UnregisterStateDriver then UnregisterStateDriver(b,"visibility");b.sealDriver=nil end
-                if entry.seal and RegisterStateDriver then RegisterStateDriver(b,"visibility","[combat] hide; show");b.sealDriver=true end
+                if (entry.seal or entry.magicGUID) and RegisterStateDriver then RegisterStateDriver(b,"visibility","[combat] hide; show");b.sealDriver=true end
                 b.sealIcon:ClearAllPoints();b.sealIcon:SetAllPoints(b);b.sealIcon:SetAlpha(0)
                 b.sealText:ClearAllPoints();b.sealText:SetPoint("BOTTOM",b,"BOTTOM",0,0);b.sealText:SetAlpha(0)
                 local coords=entry.class and CLASS_ICON_TCOORDS and CLASS_ICON_TCOORDS[entry.class]

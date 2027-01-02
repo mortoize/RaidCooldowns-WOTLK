@@ -15,6 +15,7 @@ local definitions={
  {key="shadow",ids={48169,48170,976,48943},classes={PRIEST=true,PALADIN=true}},
  {key="armor",ids={48942,465,58754,58753},classes={PALADIN=true,SHAMAN=true}},
  {key="sanctuary",ids={25899,20911},classes={PALADIN=true},tank=true,talent="PROT"},
+ {key="mageMagic",ids={43017,43015},classes={MAGE=true}},
 }
 local colors={present={.35,.8,.48,"+"},expiring={.9,.72,.35,"~"},missing={.9,.25,.25,"!"},unknown={.45,.65,.8,"?"},na={.3,.3,.3,"-"},unavailable={.55,.4,.4,"x"}}
 M.readyBuffDefinitions=definitions
@@ -98,6 +99,13 @@ local function findAura(a,ids)
     for _,id in ipairs(ids or {}) do local name=spell(id).name;if a[id] or name and a[name] then return a[id] or a[name] end end
 end
 function M:ReadyBuffCell(r,def,auras,visible,providers)
+    if def.key=="mageMagic" then
+        local wanted=self.magicPlan and not self.raidSetup and self.magicPlan[r.guid]
+        if not wanted or not self.MagicStatus then return "na" end
+        local state,buff=self:MagicStatus(r.guid,r,wanted.kind,GetTime(),auras,visible)
+        if state=="low" or state=="conflict" then state="missing" end
+        return state,buff
+    end
     if def.tank and not self:IsAssignmentTank(r) then return "na" end
     local mana=r.class~="WARRIOR" and r.class~="ROGUE" and r.class~="DEATHKNIGHT"
     local spec=r.readySpec;if spec==nil then spec=r.spec or self:UtilitySpec(r)end
@@ -146,7 +154,7 @@ function M:LayoutReadyBuffs()
     for bank,headers in ipairs(f.headerBanks)do local base=12+(bank-1)*(bankWidth+12)
         headers.player:ClearAllPoints();headers.player:SetPoint("TOPLEFT",f,"TOPLEFT",base,-25);self:Visible(headers.player,bank<=banks)
         headers.rule:ClearAllPoints();headers.rule:SetPoint("TOPLEFT",f,"TOPLEFT",base,-40);headers.rule:SetWidth(bankWidth);self:Visible(headers.rule,bank<=banks)
-        for i,b in ipairs(headers)do b:SetSize(icon,icon);b:ClearAllPoints();b:SetPoint("TOPLEFT",f,"TOPLEFT",base+132+(i-1)*step+(i>2 and step or 0),-24);self:Visible(b,bank<=banks)end
+        for i,b in ipairs(headers)do b:SetSize(icon,icon);b:ClearAllPoints();b:SetPoint("TOPLEFT",f,"TOPLEFT",base+132+(i-1)*step+(i>2 and step or 0),-24);self:Visible(b,bank<=banks and (definitions[i].key~="mageMagic" or not self.raidSetup and self.magicPlan and next(self.magicPlan)~=nil))end
     end
     for i=count+1,#f.rows do f.rows[i]:Hide()end
     for i,row in ipairs(f.rows)do if i<=count then self:LayoutReadyBuffRow(row,i)end end
@@ -163,7 +171,7 @@ function M:CreateReadyBuffRow(index)
     for j=1,#definitions do local b=CreateFrame("Frame",nil,row);b:EnableMouse(true);b.glow=b:CreateTexture(nil,"BACKGROUND");b.glow:SetAllPoints();b.glow:SetTexture("Interface\\Buttons\\WHITE8X8");b.glow:SetVertexColor(.84,.71,.43,.9);b.glow:Hide()
         b.icon=b:CreateTexture(nil,"ARTWORK");b.icon:SetPoint("LEFT");b.second=b:CreateTexture(nil,"ARTWORK");b.second:SetPoint("RIGHT");b.second:Hide();b.icon:Hide();row.cells[j]=b
         b:SetScript("OnEnter",function()local r=b.member;local aura=b.aura;GameTooltip:SetOwner(b,"ANCHOR_RIGHT");GameTooltip:SetText((r and r.name or "?").."\n"..(aura and aura.name or spell(definitions[j].ids[1]).name or definitions[j].key))
-            GameTooltip:AddLine(tostring(b.state)..(aura and aura.partial and __m(" | Elixir 1/2")or "")..(aura and aura.expires>0 and " | "..math.max(0,math.ceil(aura.expires-GetTime()))..__m("s")or ""),1,1,1,true);GameTooltip:Show()end)
+            if b.magicWanted then GameTooltip:AddLine(b.magicWanted,1,.8,0) end;GameTooltip:AddLine(tostring(b.state)..(aura and aura.partial and __m(" | Elixir 1/2")or "")..(aura and aura.expires>0 and " | "..math.max(0,math.ceil(aura.expires-GetTime()))..__m("s")or ""),1,1,1,true);GameTooltip:Show()end)
         b:SetScript("OnLeave",function()GameTooltip:Hide()end)
     end
     self:LayoutReadyBuffRow(row,index);return row
@@ -173,6 +181,17 @@ function M:RenderReadyBuffRow(row,r,providers)
     -- Each aura has two aliases. Only its numeric alias contributes deadlines.
     for key,aura in pairs(a)do if type(key)=="number"then for _,delta in ipairs({300,0})do local at=aura.expires-delta;if at>now and(not r.readyAt or at<r.readyAt)then r.readyAt=at end end end end
     for i,def in ipairs(definitions)do local b=row.cells[i];local state,aura=self:ReadyBuffCell(r,def,a,visible,providers);local cell=r.readyStates[i]or {};r.readyStates[i]=cell;cell.state=state;cell.partial=aura and aura.partial;b.state=state;b.aura=aura;b.member=r
+        if def.key=="mageMagic" then
+            local wanted=self.magicPlan and self.magicPlan[r.guid]
+            self:Visible(b,state~="na")
+            if wanted and state~="na" then
+                local id=wanted.kind=="A" and 43017 or wanted.kind=="D" and 43015
+                b.magicWanted=id and spell(id).name or self:Text("Neither","Egyik sem")
+                if not b.mark then b.mark=self:EditorLabel(b,"",0,0,16,10);b.mark:ClearAllPoints();b.mark:SetPoint("CENTER") end
+                b.mark:SetText(state=="present" and "|cff55ff55+|r" or state=="unknown" and "?" or "|cffff5555!|r")
+                if not aura and id then aura=spell(id) end
+            end
+        end
         if state=="unknown"then uncertain=true end
         local icon=aura and aura.icon;local second=aura and aura.second
         if b.texture~=icon then b.texture=icon;b.icon:SetTexture(icon);self:Visible(b.icon,icon~=nil)end

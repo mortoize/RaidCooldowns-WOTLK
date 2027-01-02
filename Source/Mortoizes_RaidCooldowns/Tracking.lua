@@ -168,7 +168,7 @@ function M:EndPull(result,now)
         if not t.exported then self:PublishResult(t) end
     end
     if not self.simulation then
-        table.insert(self.history,1,{boss=self.active.boss,mode=self.active.mode,result=result,epoch=self.epoch,tasks=self:Copy(self.tasks),revision=self.active.revision})
+        table.insert(self.history,1,{boss=self.active.boss,mode=self.active.mode,result=result,epoch=self.epoch,tasks=self:Copy(self.tasks),tranq=self:Copy(self.active.tranq),revision=self.active.revision})
         while #self.history>20 do table.remove(self.history) end
     end
     for i=#(self.outbox or {}),1,-1 do if self.autoCallPackets and self.autoCallPackets[self.outbox[i]] then table.remove(self.outbox,i) end end

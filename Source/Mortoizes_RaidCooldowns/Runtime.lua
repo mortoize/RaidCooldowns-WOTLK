@@ -355,6 +355,12 @@ function M:HandleCombat(timestamp,event,source,sname,sflags,target,tname,tflags,
     if event=="SPELL_CAST_SUCCESS" and self.ObserveConsumable then self:ObserveConsumable(event,source,spell,GetTime()) end
     if not self:LiveCooldownContext() then return end
     local engine=self.active and self or self.groupCombat or self
+    if self.TranqEvent and self.active and (event=="UNIT_DIED" or event=="UNIT_DESTROYED" or
+        event=="SPELL_AURA_APPLIED" or event=="SPELL_AURA_REFRESH" or event=="SPELL_AURA_REMOVED" or
+        event=="SPELL_CAST_START" or event=="SPELL_CAST_SUCCESS" or event=="SPELL_MISSED" or
+        event=="SPELL_DISPEL" or event=="SPELL_DISPEL_FAILED" or event=="SPELL_SUMMON") then
+        self:TranqEvent(event,source,target,spell,auraType,GetTime())
+    end
     engine:RecordTransferDamage(event,source,spell,school,auraType)
     -- SWING suffix starts with damage amount, not spellID. Keep DPS evidence,
     -- but never interpret a coincidentally matching damage number as a spell.
@@ -492,6 +498,7 @@ f:SetScript("OnUpdate",function(_,dt)
     if tick<0.1 then return end
     dt=tick
     local now=GetTime()
+    if M.MagicTick then M:MagicTick(now) end
     if M.RaidServicesTick then M:RaidServicesTick(now)end
     if M.pendingRaidToolsUI and ElvUI and ElvUI[1] and ElvUI[1].initialized then M:UpdateRaidToolsUI() end
     if M.GroupRoleTick then M:GroupRoleTick(now);M:FlushAux(now) end

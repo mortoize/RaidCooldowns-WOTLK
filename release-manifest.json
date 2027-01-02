@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_RaidCooldowns",
   "repository": "mortoize/RaidCooldowns-WOTLK",
-  "version": "0.1.17-RC1",
-  "previous_version": "0.1.16-RC1",
+  "version": "0.1.18-RC1",
+  "previous_version": "0.1.17-RC1",
   "roots": [
     "Mortoizes_RaidCooldowns",
     "Mortoizes_RaidCooldowns_AQ20",
@@ -155,6 +155,8 @@
     "Mortoizes_RaidCooldowns/RaidToolsUI.lua": "Source/Mortoizes_RaidCooldowns/RaidToolsUI.lua",
     "Mortoizes_RaidCooldowns/ReadyBuffs.lua": "Source/Mortoizes_RaidCooldowns/ReadyBuffs.lua",
     "Mortoizes_RaidCooldowns/RemoteAvailability.lua": "Source/Mortoizes_RaidCooldowns/RemoteAvailability.lua",
+    "Mortoizes_RaidCooldowns/MagicPlan.lua": "Source/Mortoizes_RaidCooldowns/MagicPlan.lua",
+    "Mortoizes_RaidCooldowns/Tranq.lua": "Source/Mortoizes_RaidCooldowns/Tranq.lua",
     "Mortoizes_RaidCooldowns/Runtime.lua": "Source/Mortoizes_RaidCooldowns/Runtime.lua",
     "Mortoizes_RaidCooldowns/SECURITY.md": "SECURITY.md",
     "Mortoizes_RaidCooldowns/SUPPORT.md": "SUPPORT.md",
@@ -636,6 +638,7 @@
     "Mortoizes_RaidCooldowns/WrathData.lua": "Source/Mortoizes_RaidCooldowns/WrathData.lua"
   },
   "tests": [
+    ["Development/test_magic_tranq.py"],
     [
       "-m",
       "unittest",
@@ -802,7 +805,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Dispatch support recovery by task kind. A living Rebirth target cancels an uncast request without claiming a resurrection; reject unknown thresholds and stale unit identity. Native client/raid/server acceptance remains separate.",
+  "release_notes": "Plan Amplify Magic and Dampen Magic by encounter and difficulty. Coordinate Tranquilizing Shot by enemy GUID with backup calls and verified dispels. Live raid testing pending.",
   "previous_local_candidate": "0.1.7-RC2",
   "integration": {
     "required": true,

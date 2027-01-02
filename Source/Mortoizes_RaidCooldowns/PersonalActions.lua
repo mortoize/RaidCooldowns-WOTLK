@@ -144,6 +144,7 @@ function M:PersonalDisplayRows()
         end
         if sample and self.personalTestUntil and now<=self.personalTestUntil then row.readyNow=true end
     end
+    if self.MagicPersonal then self:MagicPersonal(rows) end
     return rows
 end
 function M:PersonalTooltip(frame)
