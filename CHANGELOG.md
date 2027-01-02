@@ -1,3 +1,7 @@
+## 0.1.19-RC3 — 2027-01-02
+
+- Buff Watch shares resolved spell names and the player name within one panel refresh. Failed lookups are retried. Unit visibility, aura duration and protected actions keep their existing checks.
+
 ## 0.1.19-RC2 — 2027-01-02
 
 - Lua Lab can time Buff Watch coverage, uncached aura scans, refresh decisions and visual updates separately. Player name lookup is shared within each coverage pass. No additional aura reads or changes to protected actions.

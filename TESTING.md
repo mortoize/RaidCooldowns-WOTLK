@@ -1,3 +1,7 @@
+## 0.1.19-RC3 Watch refresh
+
+Buff Watch shares resolved spell names and the player name within one panel refresh. Failed lookups are retried. Unit visibility, aura duration and protected actions keep their existing checks.
+
 ## 0.1.19-RC2 optional diagnostics
 
 In Lua Lab profile and raid modes with watchPhases explicitly true, watch includes the whole button loop. Each displayed button measures watch_coverage, watch_decide (including countdown) and watch_draw (visual updates before final alerts). watch_scan is inside watch_coverage and measures each uncached ordinary unit scan including the spell-name table build. Hits and special paths such as potion checks can have zero scans. Layout and final alert work are outside the three per-button timers. Do not add these costs to watch. Disabled and older meters retain the existing scopes.

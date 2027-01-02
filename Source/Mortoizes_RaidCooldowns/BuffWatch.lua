@@ -219,7 +219,25 @@ function M:BuildBuffEntries()
     for _,entry in ipairs(entries) do entry.ownerGUID=guid end
     table.sort(entries,function(a,b) if (a.sort or 20)~=(b.sort or 20) then return (a.sort or 20)<(b.sort or 20) end;return a.key<b.key end);return entries
 end
-function M:BuffCoverage(entry,cache)
+-- The panel owns this scratch table for one synchronous update. No misses
+-- or unit state persist, and direct coverage callers retain their own scope.
+local function watchName(self,names,id)
+    local n=names[id]
+    if not n then
+        if self.WrathSpellName then n=self:WrathSpellName(id) else n=GetSpellInfo(id) end
+        if n and n~="" then names[id]=n end
+    end
+    return n
+end
+local function elixirLeft(self,names,auras,ids)
+    local remaining
+    for _,id in ipairs(ids) do
+        local buff=auras[watchName(self,names,id)]
+        if buff then remaining=math.max(remaining or 0,buff.expires==0 and math.huge or math.max(0,buff.expires-GetTime())) end
+    end
+    return remaining
+end
+function M:BuffCoverage(entry,cache,names)
     if entry.magicGUID then
         if InCombatLockdown() then return {inactive=true,total=1,missing=0,left=math.huge} end
         local state,aura=self:MagicStatus(entry.magicGUID,self.roster[entry.magicGUID],entry.magicKind,GetTime())
@@ -240,17 +258,20 @@ function M:BuffCoverage(entry,cache)
     end
     if entry.aspect and entry.canViper then return self:HunterAspectCoverage(entry,cache) end
     local result={missing=0,total=0,left=math.huge};local accepted={}
-    for _,id in ipairs(entry.auras or {}) do local n;if self.WrathSpellName then n=self:WrathSpellName(id)else n=GetSpellInfo(id)end;if n then accepted[n]=true end end
+    names=names or {}
+    for _,id in ipairs(entry.auras or {}) do
+        local n=watchName(self,names,id)
+        if n then accepted[n]=true end
+    end
     if entry.aspect and UnitPower and UnitPowerMax then
         local max=UnitPowerMax("player",0) or 0
         if max>0 and (UnitPower("player",0) or 0)<max*.9 then local n=GetSpellInfo(34074);if n then accepted[n]=true end end
     end
-    -- Only reuse within this synchronous entry. Never retain player identity across updates.
-    local playerName
+    local playerName=names.player
     local meter=self.LabMeter and self.LabMeter()
     for _,r in ipairs(entry.targets) do if r.online and not r.dead then
         result.total=result.total+1
-        playerName=playerName or UnitName("player")
+        if not playerName then playerName=UnitName("player");names.player=playerName end
         local unit=r.name==playerName and "player" or r.unit
         if not unit or not UnitBuff or UnitIsVisible and not UnitIsVisible(unit) then result.unknown=true
         else
@@ -280,8 +301,9 @@ function M:BuffCoverage(entry,cache)
             local best
             for n in pairs(accepted) do local buff=a[n];if buff then local left=buff.expires==0 and math.huge or math.max(0,buff.expires-GetTime());if not best or left>best then best=left end end end
             if entry.key=="flask" and not best then
-                local function elixir(ids) local remaining;for _,id in ipairs(ids) do local buff=a[GetSpellInfo(id)];if buff then remaining=math.max(remaining or 0,buff.expires==0 and math.huge or math.max(0,buff.expires-GetTime())) end end;return remaining end
-                local battle,guardian=elixir(entry.battleAuras or battleElixirs),elixir(entry.guardianAuras or guardianElixirs);if battle and guardian then best=math.min(battle,guardian) end
+                local battle=elixirLeft(self,names,a,entry.battleAuras or battleElixirs)
+                local guardian=elixirLeft(self,names,a,entry.guardianAuras or guardianElixirs)
+                if battle and guardian then best=math.min(battle,guardian) end
             end
             if best then result.left=math.min(result.left,best) else result.missing=result.missing+1;result.left=0 end
             end
@@ -339,7 +361,7 @@ function M:UpdateBuffWatch()
     local meter=self.LabMeter and self.LabMeter();local started
     local detailed=meter and rawget(meter,"watchPhases")==true
     if meter then started=self.LabStart(meter,"watch");self.LabCount(meter,"watchPanel") end
-    local countdownKeep={};local cache={};local now=GetTime();local known=self.buffKnown or {};local warned=false;self.buffWarnings=self.buffWarnings or {}
+    local countdownKeep={};local cache,names={},{};local now=GetTime();local known=self.buffKnown or {};local warned=false;self.buffWarnings=self.buffWarnings or {}
     for i,entry in ipairs(self.buffEntries or {}) do
         local b=frame.buttons[i]
         if not b and not combat then
@@ -386,7 +408,7 @@ function M:UpdateBuffWatch()
             b.displayEntry=entry
             local phase
             if detailed then phase=self.LabStart(meter,"watch_coverage") end
-            local status=self:BuffCoverage(entry,cache)
+            local status=self:BuffCoverage(entry,cache,names)
             if detailed then
                 self.LabFinish(meter,"watch_coverage",phase)
                 phase=self.LabStart(meter,"watch_decide")

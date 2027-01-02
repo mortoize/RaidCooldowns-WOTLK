@@ -262,7 +262,33 @@ local c=m.counts
         assert(handled==9 and c.cleu==4)
         ''',True)
 
-    def test_watch_panel_phases_nested_safe_and_single_name_per_entry(self):
+    def test_refresh_names_and_elixirs(self):
+        self.run_each('''
+        local targets={}
+        for i=1,25 do targets[i]={name='P'..i,unit='raid'..i,online=true} end
+        Rows={Aura(11,'B',138),Aura(12,'G',115),Aura(13,'B',170)}
+        local calls=0
+        GetSpellInfo=function(id) calls=calls+1;return id==11 and 'B' or 'G' end
+        C_Spell=nil
+        local e={key='flask',targets=targets,auras={},battleAuras={11},guardianAuras={12}}
+        local s=M:BuffCoverage(e,{})
+        assert(calls==2 and s.total==25 and s.missing==0 and s.left==15)
+        local modern=0
+        C_Spell={GetSpellName=function(id) modern=modern+1;if id==11 then return 'Changed' end;error('partial') end}
+        s=M:BuffCoverage(e,{})
+        assert(modern==2 and calls==3 and s.missing==25)
+        C_Spell={GetSpellInfo=function(id) return {name=id==11 and 'B' or 'G'} end}
+        s=M:BuffCoverage(e,{})
+        assert(calls==3 and s.left==15)
+        local shared={}
+        C_Spell=nil
+        GetSpellInfo=function()return nil end
+        assert(M:BuffCoverage(e,{},shared).missing==25)
+        GetSpellInfo=function(id)return id==11 and 'B' or 'G' end
+        assert(M:BuffCoverage(e,{},shared).missing==0)
+        ''',True)
+
+    def test_watch_panel_phases_nested_safe_and_single_name_per_refresh(self):
         self.run_each('''
         local calls=0
         UnitName=function() calls=calls+1;return 'Alpha' end
@@ -299,7 +325,7 @@ local c=m.counts
         local function panel()
             calls=0
             M:UpdateBuffWatch()
-            assert(calls==2 and #stack==0)
+            assert(calls==1 and #stack==0)
             for _,b in ipairs(M.buffFrame.buttons) do
                 assert(b.status.total==25 and b.status.missing==0 and b.status.left==40)
             end
