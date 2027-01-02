@@ -1,3 +1,7 @@
+## 0.1.19-RC6 — 2027-01-02
+
+- Buff Watch reuses the current eligibility result for its countdown and checks expiry before querying group state. Each panel refresh reads eligibility again.
+
 ## 0.1.19-RC5 — 2027-01-02
 
 - Buff Watch resolves each combat Seal choice once per entry and avoids redundant count visibility updates. Alert deadlines and secure actions are unchanged.

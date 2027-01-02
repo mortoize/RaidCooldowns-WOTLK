@@ -438,4 +438,56 @@ local c=m.counts
         assert(not ok and reason=="Not enough runic power" and reads==1)
         ''',True)
 
+    def test_watch_countdown_decision_scope_and_live_recovery(self):
+        self.run_each('''
+        local calls=0
+        UnitName=function() calls=calls+1;return 'Alpha' end
+        Rows={Aura(11,'Spell11',110),Aura(12,'Spell11',140)}
+        local targets={}
+        for i=1,25 do targets[i]={name='Alpha',unit='raid'..i,online=true} end
+        local noop=function()end
+        local function button()
+            return {icon={SetDesaturated=noop,SetAlpha=noop},time={SetText=noop},
+                count={SetText=noop,Hide=noop}}
+        end
+        M.buffFrame={buttons={button(),button()}}
+        M.buffEntries={}
+        for i=1,2 do M.buffEntries[i]={key='test'..i,ownerGUID='A',auras={11},targets=targets} end
+        M.db={enabled=true}
+        M.BuffSettings=function()return {locked=true,lead=5}end
+        M.BuffScope=function()return true end
+        M.BuffCanRefresh=function()return true end
+
+        InCombatLockdown=function()return true end
+        CooldownFrame_SetTimer=nil
+        local settings,checks,groups=0,0,0
+        local left,usable=40,true
+        M.BuffSettings=function()settings=settings+1;return {locked=true,alerts=true,lead=50} end
+        M.BuffCanRefresh=function()checks=checks+1;return usable end
+        M.BuffEntryAlertsAllowed=function()groups=groups+1;return true end
+        M.NotificationSettings=function()return {bar=false}end
+        M.BuffCoverage=function()return {total=1,missing=0,left=left} end
+        UnitIsDeadOrGhost=function()return false end
+        M:UpdateBuffWatch()
+        assert(settings==1 and checks==2 and groups==2)
+        assert(M.reminderCountdowns.test1.due==140)
+        usable=false;M:UpdateBuffWatch()
+        assert(checks==4 and not next(M.reminderCountdowns))
+        usable=true;left=51;M:UpdateBuffWatch()
+        assert(checks==6 and groups==2 and not next(M.reminderCountdowns))
+        left=50;M:UpdateBuffWatch()
+        assert(M.reminderCountdowns.test2.due==150 and checks==8 and groups==4)
+        M.prepotPull=true;M:UpdateBuffWatch()
+        assert(not next(M.reminderCountdowns) and checks==10 and groups==4)
+        M.prepotPull=nil
+        local keep={}
+        M:RefreshBuffCountdown(M.buffEntries[1],{total=1,left=3},true,100,keep)
+        assert(keep["clock:test1"] and checks==11 and settings==6 and groups==5)
+        for _,status in ipairs({{total=1,left=0},{total=1,left=0/0},{total=1,left=5,unknown=true},
+                                {total=1,left=1,missing=1},{total=0,left=3}}) do
+            M:RefreshBuffCountdown(M.buffEntries[1],status,true,100,{})
+        end
+        assert(checks==11 and groups==5)
+        ''',True)
+
 if __name__=='__main__':unittest.main(verbosity=2)

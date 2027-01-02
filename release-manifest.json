@@ -1,7 +1,7 @@
 {
   "addon": "Mortoizes_RaidCooldowns",
   "repository": "mortoize/RaidCooldowns-WOTLK",
-  "version": "0.1.19-RC5",
+  "version": "0.1.19-RC6",
   "previous_version": "0.1.18",
   "roots": [
     "Mortoizes_RaidCooldowns",
@@ -805,7 +805,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Buff Watch resolves each combat Seal choice once per entry and avoids redundant count visibility updates. Alert deadlines and secure actions are unchanged.",
+  "release_notes": "Buff Watch reuses the current eligibility result for its countdown and checks expiry before querying group state. Each panel refresh reads eligibility again.",
   "previous_local_candidate": "0.1.7-RC2",
   "integration": {
     "required": true,

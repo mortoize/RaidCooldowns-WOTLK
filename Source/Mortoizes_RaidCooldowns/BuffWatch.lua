@@ -448,7 +448,7 @@ function M:UpdateBuffWatch()
             local usable,unusableReason=self:BuffCanRefresh(entry)
             if not recommended or not usable then need=false end
             b.recommended=recommended;b.needsRefresh=need
-            if self.RefreshBuffCountdown then self:RefreshBuffCountdown(entry,status,recommended,now,countdownKeep) end
+            if self.RefreshBuffCountdown then self:RefreshBuffCountdown(entry,status,recommended,now,countdownKeep,d,usable) end
             if detailed then
                 self.LabFinish(meter,"watch_decide",phase)
                 phase=self.LabStart(meter,"watch_draw")

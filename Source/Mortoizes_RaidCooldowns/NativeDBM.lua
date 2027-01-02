@@ -188,15 +188,18 @@ function M:StopBuffCountdowns(keep,barsOnly)
         if state.due and (not keep or not keep[key]) then state.timer:Stop();state.due=nil end
     end
 end
-function M:RefreshBuffCountdown(entry,status,recommended,now,keep)
+function M:RefreshBuffCountdown(entry,status,recommended,now,keep,settings,usable)
+    -- Only reuse inputs from this synchronous panel decision. Standalone
+    -- callers still read the current settings and eligibility themselves.
     if self.encounterTimersEnded and not self.raidSetup then return end
-    local d=self:BuffSettings()
     local left=status.left
-    local enabled=d.alerts and self:BuffCanRefresh(entry) and self:BuffEntryAlertsAllowed(entry) and (not self.raidSetup or self.buffExpiryTest and self.buffExpiryTest.key==entry.key) and recommended and not status.unknown and
-        (status.total or 0)>0 and (status.missing or 0)==0 and left and left>0 and left<=d.lead and
-        not UnitIsDeadOrGhost("player")
-    if not enabled then return end
-    if self.prepotPull then return end
+    if self.prepotPull or not recommended or status.unknown or not ((status.total or 0)>0)
+        or (status.missing or 0)~=0 or not left or not (left>0)
+        or self.raidSetup and not (self.buffExpiryTest and self.buffExpiryTest.key==entry.key) then return end
+    local d=settings or self:BuffSettings()
+    if not d.alerts or not (left<=d.lead) then return end
+    if settings==nil then usable=self:BuffCanRefresh(entry) end
+    if not usable or not self:BuffEntryAlertsAllowed(entry) or UnitIsDeadOrGhost("player") then return end
     local cfg=self:NotificationSettings({notificationKey="buff:"..entry.key,predictive=true})
     self.reminderCountdowns=self.reminderCountdowns or {};local clock=self.reminderCountdowns[entry.key]
     local due=now+left
