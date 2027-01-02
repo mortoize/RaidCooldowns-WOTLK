@@ -37,6 +37,9 @@ end
 -- The pcall result starts at offset 2. Compare the common prefix without
 -- repeatedly copying a vararg suffix through select. Lua pads missing formal
 -- arguments with nil. Check arity before entry and retain every extra field.
+-- LuaJIT optimizes the inline select loop. Avoid the wide call there.
+-- The hint affects cost only, never provider choice or equality semantics.
+local inlineCompare=type(rawget(_G,"jit"))=="table"
 local same=rawequal
 local function packetMatches(r,n,a,b,c,d,e,f,g,h,i,j,k,l,m,o,p,q,s,t,u,v,...)
     if not (same(r[2],a) and same(r[3],b) and same(r[4],c) and same(r[5],d)
@@ -65,7 +68,12 @@ function M:HandleCombatLogEvent(...)
     if lib then
         if m then M.LabCount(m,"cleuGetter") end
         local result=pack(pcall(getter,lib,...));local equal=result[1]and result.n==count+1
-        if equal and packetMatches(result,count,...) then
+        if equal then
+            if inlineCompare then
+                for i=1,count do if not same(result[i+1],(select(i,...))) then equal=false;break end end
+            else equal=packetMatches(result,count,...) end
+        end
+        if equal then
             self:HandleCombat(unpack(result,2,result.n))
             if m then M.LabCount(m,"cleuMatch");M.LabFinish(m,"cleu",t) end
             return
